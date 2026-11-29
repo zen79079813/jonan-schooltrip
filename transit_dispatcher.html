@@ -1,0 +1,2189 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>城南高校 修学旅行 TRANSIT DISPATCHER 2026 交通・鉄道網攻略</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Hiragino Kaku Gothic ProN", "メイリオ", sans-serif; }
+    body, html { width: 100%; min-height: 100%; background: #060913; color: #f8fafc; transition: background 0.25s, color 0.25s; }
+
+    #app-container {
+      display: flex; flex-direction: column; min-height: 100vh; max-width: 1280px; margin: 0 auto;
+    }
+
+
+    /* =====================================================================
+       【① 最上部ヘッダー（統一ナビ・ホーム・EMERGENCY・テーマ切替）】
+       ===================================================================== */
+    .main-header {
+      background: #0f172a;
+      border-bottom: 3px solid #10b981;
+      padding: 10px 14px;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      position: sticky; top: 0; z-index: 1000;
+    }
+    .header-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+    .menu-toggle-btn {
+      background: #10b981; color: #ffffff; border: 1.5px solid #6ee7b7;
+      width: 36px; height: 34px; padding: 0; border-radius: 8px; font-size: 17px; font-weight: bold;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: all 0.15s;
+    }
+    .menu-toggle-btn:hover { background: #059669; border-color: #ffffff; }
+    .brand-area { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .badge-transit { background: #10b981; color: #052e16; font-size: 10.5px; font-weight: bold; padding: 3px 7px; border-radius: 4px; flex-shrink: 0; }
+    .site-title {
+      font-size: 15px; font-weight: bold; color: #ecfdf5; letter-spacing: 0.3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    .header-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; margin-left: auto; }
+    .nav-btn {
+      padding: 7px 10px; font-size: 12px; font-weight: bold; border-radius: 7px; text-decoration: none;
+      cursor: pointer; border: 1.5px solid transparent; transition: all 0.15s;
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .btn-home { background: #38bdf8; color: #0f172a; border-color: #7dd3fc; }
+    .btn-home:hover { background: #7dd3fc; }
+    .btn-emergency { background: #dc2626; color: #ffffff; border-color: #fca5a5; animation: pulse-sos 2.5s infinite; }
+    .btn-emergency:hover { background: #b91c1c; }
+    .btn-theme { background: #1e293b; color: #f8fafc; border-color: #475569; }
+    .btn-theme:hover { background: #334155; }
+
+    @keyframes pulse-sos {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.5); }
+      50% { box-shadow: 0 0 0 5px rgba(220, 38, 38, 0); }
+    }
+
+    /* スライドイン・ページ切替ドロワー（image_22e6df.png 準拠・全ページ共通順番） */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(2px);
+      z-index: 2000; display: none; opacity: 0; transition: opacity 0.2s ease;
+    }
+    .drawer-backdrop.open { display: block; opacity: 1; }
+    .nav-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; width: 320px; max-width: 86vw;
+      background: #0f172a; border-left: 2px solid #38bdf8; z-index: 2001;
+      transform: translateX(100%); transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; flex-direction: column; padding: 16px 14px; overflow-y: auto;
+      box-shadow: -8px 0 28px rgba(0,0,0,0.65);
+    }
+    .nav-drawer.open { transform: translateX(0); }
+    .drawer-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid #334155;
+    }
+    .drawer-title { font-size: 15px; font-weight: bold; color: #f8fafc; display: flex; align-items: center; gap: 6px; }
+    .drawer-close-btn {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #475569; border-radius: 7px;
+      padding: 5px 10px; font-size: 12.5px; font-weight: bold; cursor: pointer;
+    }
+    .drawer-close-btn:hover { background: #334155; }
+    .drawer-list { display: flex; flex-direction: column; gap: 10px; }
+    .drawer-item {
+      display: block; text-decoration: none; background: #1e293b; border: 1.5px solid #334155;
+      border-radius: 10px; padding: 12px 14px; transition: all 0.15s;
+    }
+    .drawer-item:hover { background: #26354d; border-color: #38bdf8; transform: translateX(2px); }
+    .drawer-item.current {
+      background: rgba(16, 185, 129, 0.16); border-color: #10b981;
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.35);
+    }
+    .drawer-item-title { font-size: 14px; font-weight: bold; color: #ffffff; margin-bottom: 3px; }
+    .drawer-item.current .drawer-item-title { color: #6ee7b7; }
+    .drawer-item-sub { font-size: 11.5px; color: #94a3b8; line-height: 1.35; }
+    .drawer-item.current .drawer-item-sub { color: #cbd5e1; }
+
+    /* =====================================================================
+       【② モード＆フィルター操作盤】
+       ===================================================================== */
+    .control-deck {
+      background: #0c1322;
+      padding: 12px 18px 6px;
+    }
+    .mode-selector {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px;
+    }
+    .mode-btn {
+      background: #172236; border: 1.5px solid #2e405b; color: #94a3b8; padding: 10px 8px;
+      border-radius: 8px; font-size: 13px; font-weight: bold; cursor: pointer; text-align: center;
+      transition: all 0.15s; display: flex; flex-direction: column; align-items: center; gap: 2px;
+    }
+    .mode-btn span { font-size: 10.5px; font-weight: normal; opacity: 0.85; }
+    .mode-btn.active-all { background: #059669; border-color: #6ee7b7; color: #ffffff; }
+    .mode-btn.active-tokyo { background: #0284c7; border-color: #7dd3fc; color: #ffffff; }
+    .mode-btn.active-hokkaido { background: #2563eb; border-color: #93c5fd; color: #ffffff; }
+
+    .filter-row {
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .sub-filter-bar { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+    .filter-chip {
+      background: #172236; border: 1px solid #2e405b; color: #cbd5e1; font-size: 12px;
+      padding: 6px 12px; border-radius: 16px; cursor: pointer; font-weight: bold;
+    }
+    .filter-chip.active { background: #10b981; color: #052e16; border-color: #10b981; }
+
+    /* 検索欄を常時右上に固定・スクロール追従させる専用バー */
+    .sticky-search-bar {
+      position: sticky;
+      top: 57px;
+      z-index: 990;
+      background: #0c1322;
+      border-bottom: 2px solid #26354d;
+      padding: 8px 18px;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+    body.light-mode .sticky-search-bar {
+      background: #cbd5e1;
+      border-bottom-color: #94a3b8;
+    }
+    .search-wrap {
+      position: relative; display: flex; align-items: center; width: 380px; max-width: 100%;
+    }
+    .search-box {
+      background: #0f172a; border: 1.5px solid #10b981; color: #f8fafc;
+      padding: 6px 32px 6px 12px; border-radius: 18px; font-size: 12.5px; width: 100%;
+      outline: none;
+    }
+    .search-box::placeholder { color: #64748b; }
+    .search-clear-btn {
+      position: absolute; right: 8px; background: #334155; color: #f8fafc;
+      border: none; border-radius: 50%; width: 18px; height: 18px; font-size: 11px;
+      cursor: pointer; display: none; align-items: center; justify-content: center; line-height: 1;
+    }
+    body.light-mode .search-clear-btn { background: #cbd5e1; color: #0f172a; }
+
+    .search-suggest-box {
+      position: absolute; top: calc(100% + 6px); right: 0; width: 370px; max-width: 92vw;
+      background: #0f172a; border: 2px solid #10b981; border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.65); z-index: 1500; display: none;
+      max-height: 310px; overflow-y: auto;
+    }
+    .suggest-header {
+      padding: 6px 12px; font-size: 11px; font-weight: bold; color: #6ee7b7;
+      background: #1e293b; border-bottom: 1px solid #334155;
+    }
+    .suggest-item {
+      padding: 9px 12px; border-bottom: 1px solid #1e293b; cursor: pointer;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .suggest-item:last-child { border-bottom: none; }
+    .suggest-item:hover { background: #123d30; }
+    .suggest-title { font-size: 13px; font-weight: bold; color: #ffffff; }
+    .suggest-meta { font-size: 11px; color: #94a3b8; }
+    body.light-mode .search-suggest-box { background: #ffffff; border-color: #059669; box-shadow: 0 10px 25px rgba(15,23,42,0.25); }
+    body.light-mode .suggest-header { background: #d1fae5; color: #047857; border-bottom-color: #a7f3d0; }
+    body.light-mode .suggest-item { border-bottom-color: #e2e8f0; }
+    body.light-mode .suggest-item:hover { background: #fef08a; }
+    body.light-mode .suggest-title { color: #0f172a; }
+    body.light-mode .suggest-meta { color: #475569; }
+
+    /* =====================================================================
+       【③ メイン2ペイン（左：詳細シート / 右：路線・移動リスト）】
+       ===================================================================== */
+    .workspace {
+      display: grid; grid-template-columns: 1fr 380px; gap: 18px; padding: 16px 18px; flex: 1;
+    }
+
+    .detail-panel-box {
+      background: #111827;
+      border: 2px solid #334155;
+      border-radius: 12px;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      max-height: calc(100vh - 215px);
+    }
+    .panel-section-bar {
+      background: #1e293b;
+      border-bottom: 2px solid #334155;
+      padding: 9px 15px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: bold; color: #34d399;
+      flex-shrink: 0;
+    }
+    .panel-scroll-hint {
+      font-size: 11px; color: #cbd5e1; background: #0f172a;
+      padding: 2px 9px; border-radius: 4px; border: 1px solid #475569;
+    }
+
+    .detail-scroll-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex; flex-direction: column; gap: 14px;
+      scrollbar-width: auto;
+      scrollbar-color: #10b981 #0f172a;
+    }
+    .detail-scroll-body::-webkit-scrollbar { width: 10px; }
+    .detail-scroll-body::-webkit-scrollbar-track { background: #0f172a; }
+    .detail-scroll-body::-webkit-scrollbar-thumb { background: #10b981; border-radius: 5px; border: 2px solid #0f172a; }
+
+    .header-card {
+      background: #182338;
+      border: 1.5px solid #3b4d6b; border-left: 6px solid #10b981;
+      padding: 14px 16px; border-radius: 8px;
+    }
+    .header-card.deadline-card { border-left-color: #ef4444; background: #261419; }
+    .header-card.flight-card { border-left-color: #f59e0b; }
+    .header-card.bus-card { border-left-color: #06b6d4; }
+    .header-card.network-card { border-left-color: #38bdf8; }
+    .header-card.relay-card { border-left-color: #a855f7; background: #1d152e; }
+
+    .hero-tag { font-size: 12px; color: #34d399; font-weight: bold; margin-bottom: 4px; }
+    .deadline-card .hero-tag { color: #f87171; }
+    .flight-card .hero-tag { color: #fbbf24; }
+    .network-card .hero-tag { color: #38bdf8; }
+    .relay-card .hero-tag { color: #c084fc; }
+    .hero-title { font-size: 20px; font-weight: bold; color: #ffffff; line-height: 1.35; }
+
+    /* =====================================================================
+       3大スペックボックス（車両画像スライドショー維持）
+       ===================================================================== */
+    .boxes-grid { display: grid; grid-template-columns: 1fr 1fr 1.45fr; gap: 10px; }
+    .info-box-card {
+      background: #0f172a; border: 1.5px solid #334155; padding: 12px; border-radius: 8px;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-start; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .info-box-card.highlight { border-color: #f59e0b; background: #1e1810; }
+    .box-label { font-size: 11px; color: #94a3b8; font-weight: bold; margin-bottom: 5px; }
+    .box-val-main { font-size: 17px; font-weight: bold; color: #fde047; line-height: 1.25; }
+    .box-val-sub { font-size: 11.5px; color: #38bdf8; margin-top: 4px; line-height: 1.35; }
+
+    .equip-img-container {
+      width: 100%; height: 135px; margin-top: 8px; position: relative; display: flex; justify-content: center; align-items: center;
+      background: #020617; border-radius: 6px; border: 1.5px solid #0ea5e9; overflow: hidden;
+    }
+    .equip-img {
+      max-width: 100%; max-height: 100%; object-fit: contain;
+      transition: opacity 0.5s ease-in-out;
+    }
+
+    /* 列車編成ビジュアル */
+    .train-cars-wrapper { background: #0b1120; border: 1.5px solid #2e405b; padding: 12px; border-radius: 8px; }
+    .train-cars-grid { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+    .car-unit { flex: 1; min-width: 58px; background: #1e293b; border: 1px solid #475569; padding: 8px 4px; border-radius: 6px; text-align: center; font-size: 11px; font-weight: bold; color: #f8fafc; }
+    .car-unit.useat { background: #78350f; border-color: #fbbf24; color: #fef3c7; }
+    .car-unit.best { border-color: #38bdf8; background: #0c4a6e; color: #e0f2fe; }
+
+    /* 貸切バスLED方向幕 */
+    .led-display-board {
+      background: #020617; border: 2px solid #475569; padding: 12px 14px; border-radius: 8px;
+      font-family: "Courier New", monospace; color: #fbbf24; letter-spacing: 1px;
+    }
+    .led-row { font-size: 13px; font-weight: bold; margin-bottom: 4px; }
+
+    /* スーツ交通風：路線図・乗り換えステップ構造図（SVG / ビジュアル） */
+    .route-diagram-box {
+      background: #0b1221; border: 1.5px solid #0284c7; border-radius: 8px; padding: 14px;
+    }
+    .diagram-title { font-size: 12.5px; font-weight: bold; color: #38bdf8; margin-bottom: 10px; display: flex; align-items: center; gap: 6px; }
+    .step-flow { display: flex; flex-direction: column; gap: 0; }
+    .step-node { display: flex; align-items: flex-start; gap: 10px; position: relative; }
+    .step-line-col { display: flex; flex-direction: column; align-items: center; width: 24px; flex-shrink: 0; }
+    .step-dot { width: 14px; height: 14px; border-radius: 50%; border: 3px solid #fff; z-index: 2; }
+    .step-bar { width: 4px; flex: 1; min-height: 26px; background: #38bdf8; margin: 2px 0; }
+    .step-content { padding-bottom: 12px; flex: 1; }
+    .step-station { font-size: 13.5px; font-weight: bold; color: #ffffff; }
+    .step-desc { font-size: 12px; color: #cbd5e1; margin-top: 2px; line-height: 1.45; }
+    .line-badge { display: inline-block; font-size: 10.5px; font-weight: bold; padding: 1px 7px; border-radius: 4px; color: #fff; margin-right: 5px; }
+
+    /* 詳細説明ブロック */
+    .sec-block { background: #0f172a; border-left: 4px solid #10b981; padding: 13px 15px; border-radius: 0 8px 8px 0; }
+    .sec-block.warning { border-left-color: #ef4444; background: #1f1216; }
+    .sec-block.logic { border-left-color: #38bdf8; background: #0d1b2e; }
+    .sec-title { font-size: 13px; color: #34d399; font-weight: bold; margin-bottom: 6px; }
+    .sec-block.warning .sec-title { color: #f87171; }
+    .sec-block.logic .sec-title { color: #38bdf8; }
+    .sec-content { font-size: 13.5px; color: #f1f5f9; line-height: 1.75; white-space: pre-line; }
+
+    .action-bar { display: flex; flex-wrap: wrap; gap: 10px; }
+    .action-btn {
+      padding: 11px 16px; font-size: 13px; font-weight: bold; border-radius: 8px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-gmap { background: #2563eb; color: #fff; }
+    .btn-tokyo-link { background: #0284c7; color: #fff; }
+
+    /* =====================================================================
+       右ペイン：選ぶリスト箱
+       ===================================================================== */
+    .list-panel-box {
+      background: #0a1428;
+      border: 2.5px solid #10b981;
+      border-radius: 12px;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+      max-height: calc(100vh - 215px);
+    }
+    .list-panel-header {
+      background: #047857;
+      border-bottom: 2px solid #34d399;
+      padding: 9px 14px;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: bold; color: #ffffff;
+      flex-shrink: 0;
+    }
+    .list-scroll-badge {
+      font-size: 11px; background: #064e3b; color: #a7f3d0;
+      padding: 2px 9px; border-radius: 10px; border: 1px solid #6ee7b7;
+    }
+    .item-list-scroll {
+      padding: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+      overflow-y: auto;
+      scrollbar-width: auto;
+      scrollbar-color: #10b981 #070d1a;
+    }
+    .item-list-scroll::-webkit-scrollbar { width: 10px; }
+    .item-list-scroll::-webkit-scrollbar-track { background: #070d1a; }
+    .item-list-scroll::-webkit-scrollbar-thumb { background: #10b981; border-radius: 5px; border: 2px solid #070d1a; }
+
+    .route-card {
+      background: #162238; border: 1.5px solid #2e405b; border-left: 5px solid #10b981;
+      padding: 11px 13px; border-radius: 8px; cursor: pointer;
+    }
+    .route-card.active { background: #123d30; border-color: #6ee7b7; border-left-width: 8px; }
+    .route-card.deadline-item { border-left-color: #ef4444; }
+    .route-card.deadline-item.active { background: #3f151b; border-color: #fca5a5; }
+    .route-card.network-item { border-left-color: #38bdf8; }
+    .route-card.network-item.active { background: #143656; border-color: #7dd3fc; }
+    .route-card.relay-item { border-left-color: #a855f7; }
+    .route-card.relay-item.active { background: #2d1b4e; border-color: #d8b4fe; }
+
+    .route-tag { font-size: 11px; color: #34d399; font-weight: bold; margin-bottom: 2px; display: inline-block; }
+    .deadline-item .route-tag { color: #f87171; }
+    .network-item .route-tag { color: #38bdf8; }
+    .relay-item .route-tag { color: #c084fc; }
+    .route-name { font-size: 13.5px; font-weight: bold; color: #ffffff; line-height: 1.35; }
+    .route-sub { font-size: 11.5px; color: #94a3b8; margin-top: 2px; }
+
+    .main-footer {
+      text-align: center; padding: 12px; font-size: 11px; color: #64748b; border-top: 1px solid #1e293b; background: #060913;
+    }
+
+    /* =====================================================================
+       ☀️ 通常（ライト）モード
+       ===================================================================== */
+    body.light-mode { background: #e2e8f0; color: #0f172a; }
+    body.light-mode .main-header { background: #0f172a; border-bottom: 3px solid #10b981; }
+    body.light-mode .control-deck { background: #cbd5e1; border-bottom-color: #94a3b8; }
+    body.light-mode .mode-btn { background: #ffffff; border-color: #94a3b8; color: #1e293b; }
+    body.light-mode .mode-btn span { color: #475569; opacity: 1; }
+    body.light-mode .mode-btn.active-all { background: #059669; border-color: #047857; color: #ffffff; }
+    body.light-mode .mode-btn.active-tokyo { background: #0284c7; border-color: #0369a1; color: #ffffff; }
+    body.light-mode .mode-btn.active-hokkaido { background: #2563eb; border-color: #1d4ed8; color: #ffffff; }
+    body.light-mode .mode-btn[class*="active-"] span { color: #f8fafc; }
+
+    body.light-mode .filter-chip { background: #ffffff; border-color: #94a3b8; color: #1e293b; }
+    body.light-mode .filter-chip.active { background: #059669; color: #ffffff; border-color: #047857; }
+    body.light-mode .search-box { background: #ffffff; color: #0f172a; border-color: #059669; }
+    body.light-mode .search-box::placeholder { color: #64748b; }
+
+    body.light-mode .detail-panel-box { background: #ffffff; border-color: #94a3b8; }
+    body.light-mode .panel-section-bar { background: #1e293b; color: #ffffff; }
+    body.light-mode .panel-scroll-hint { background: #334155; color: #f8fafc; border-color: #64748b; }
+    body.light-mode .header-card { background: #f8fafc; border-color: #cbd5e1; }
+    body.light-mode .header-card.deadline-card { background: #fef2f2; border-color: #fca5a5; }
+    body.light-mode .header-card.relay-card { background: #faf5ff; border-color: #d8b4fe; }
+    body.light-mode .hero-title { color: #0f172a; }
+    body.light-mode .hero-tag { color: #047857; }
+    body.light-mode .deadline-card .hero-tag { color: #dc2626; }
+    body.light-mode .network-card .hero-tag { color: #0284c7; }
+    body.light-mode .relay-card .hero-tag { color: #7e22ce; }
+
+    body.light-mode .info-box-card { background: #f8fafc; border-color: #cbd5e1; }
+    body.light-mode .info-box-card.highlight { background: #fffbeb; border-color: #f59e0b; }
+    body.light-mode .box-label { color: #475569; }
+    body.light-mode .box-val-main { color: #b45309; }
+    body.light-mode .box-val-sub { color: #0369a1; }
+
+    body.light-mode .train-cars-wrapper { background: #f1f5f9; border-color: #cbd5e1; }
+    body.light-mode .car-unit { background: #ffffff; color: #0f172a; border-color: #94a3b8; }
+    body.light-mode .car-unit.useat { background: #fef3c7; color: #92400e; border-color: #f59e0b; }
+    body.light-mode .car-unit.best { background: #e0f2fe; color: #0369a1; border-color: #0284c7; }
+    body.light-mode #cars-note { color: #b45309 !important; }
+
+    body.light-mode .route-diagram-box { background: #f0f9ff; border-color: #7dd3fc; }
+    body.light-mode .diagram-title { color: #0369a1; }
+    body.light-mode .step-station { color: #0f172a; }
+    body.light-mode .step-desc { color: #334155; }
+
+    body.light-mode .sec-block { background: #f8fafc; border-color: #059669; }
+    body.light-mode .sec-block.warning { background: #fef2f2; border-color: #dc2626; }
+    body.light-mode .sec-block.logic { background: #f0f9ff; border-color: #0284c7; }
+    body.light-mode .sec-title { color: #047857; }
+    body.light-mode .sec-block.warning .sec-title { color: #dc2626; }
+    body.light-mode .sec-block.logic .sec-title { color: #0284c7; }
+    body.light-mode .sec-content { color: #0f172a; }
+
+    body.light-mode .list-panel-box { background: #ecfdf5; border-color: #059669; }
+    body.light-mode .list-panel-header { background: #059669; color: #ffffff; }
+    body.light-mode .route-card { background: #ffffff; border-color: #cbd5e1; }
+    body.light-mode .route-card.active { background: #fef9c3; border-color: #eab308; border-left-color: #059669; }
+    body.light-mode .route-tag { color: #047857; }
+    body.light-mode .deadline-item .route-tag { color: #dc2626; }
+    body.light-mode .network-item .route-tag { color: #0284c7; }
+    body.light-mode .relay-item .route-tag { color: #7e22ce; }
+    body.light-mode .route-name { color: #0f172a; }
+    body.light-mode .route-sub { color: #475569; }
+    body.light-mode .main-footer { background: #cbd5e1; color: #334155; border-top-color: #94a3b8; }
+
+    .header-card.delay-alert-card { border-left-color: #dc2626; background: #2b1116; }
+    .delay-alert-card .hero-tag { color: #fca5a5; }
+    .route-card.delay-alert-item { border-left-color: #dc2626; background: #241217; }
+    .route-card.delay-alert-item.active { background: #45121b; border-color: #fca5a5; }
+    .delay-alert-item .route-tag { color: #f87171; }
+    body.light-mode .header-card.delay-alert-card { background: #fef2f2; border-color: #f87171; }
+    body.light-mode .delay-alert-card .hero-tag { color: #dc2626; }
+    body.light-mode .route-card.delay-alert-item { background: #fff1f2; border-color: #fda4af; }
+    body.light-mode .route-card.delay-alert-item.active { background: #fecdd3; border-color: #e11d48; border-left-color: #dc2626; }
+    body.light-mode .delay-alert-item .route-tag { color: #dc2626; }
+
+    @media (max-width: 900px) {
+      .main-header { padding: 8px 10px; flex-wrap: nowrap; gap: 6px; }
+      .badge-transit { display: none; }
+      .site-title { font-size: 13px; }
+      .header-actions { width: auto; gap: 4px; }
+      .nav-btn { font-size: 11px; padding: 6px 7px; }
+      .menu-toggle-btn { width: 34px; height: 32px; font-size: 16px; }
+
+      .control-deck { padding: 10px 12px 6px; }
+      .sticky-search-bar { top: 51px; padding: 8px 12px; }
+      .mode-selector { grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 8px; }
+      .mode-btn { padding: 8px 6px; font-size: 12px; }
+      .search-wrap { width: 100%; min-width: 0; }
+
+      .workspace {
+        display: flex; flex-direction: column-reverse; padding: 10px 12px; gap: 14px;
+      }
+      .list-panel-box { max-height: 280px; }
+      .detail-panel-box { max-height: none; }
+      .detail-scroll-body { overflow-y: visible; padding: 14px; }
+      .boxes-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Minimal editorial treatment: crisp geometry, quiet colors, generous space. */
+    * { font-family: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif; }
+    .nav-btn, .drawer-item, .mode-btn, .filter-chip, .search-box,
+    .search-suggest-box, .detail-panel-box, .header-card, .info-box-card,
+    .train-cars-wrapper, .led-display-board, .route-diagram-box, .sec-block,
+    .list-panel-box, .route-card, .action-btn, .panel-scroll-hint,
+    .list-scroll-badge, .suggest-item, .car-unit, .equip-img-container {
+      border-radius: 3px !important;
+    }
+    body.light-mode { background: #f7f8f6; color: #202a24; }
+    body.light-mode .main-header {
+      background: rgba(255,255,255,.97); border-bottom: 1px solid #e1e6e2;
+      padding: 16px 26px; box-shadow: 0 6px 24px rgba(27,45,34,.035);
+    }
+    body.light-mode .site-title { color: #202a24; font-weight: 600; letter-spacing: .02em; }
+    body.light-mode .badge-transit { background: #edf2ee; color: #52665a; }
+    body.light-mode .btn-home { background: #edf3ee; color: #344a3b; border-color: #dce5de; }
+    body.light-mode .btn-emergency { background: #fff; color: #8c4a46; border-color: #e8d8d6; animation: none; }
+    body.light-mode .btn-theme { background: #fff; color: #46534b; border-color: #dce3de; }
+    body.light-mode .menu-toggle-btn { background: #304b3a; border-color: #304b3a; }
+    body.light-mode .control-deck { background: #f7f8f6; padding: 26px 26px 12px; }
+    body.light-mode .mode-selector { gap: 12px; margin-bottom: 18px; }
+    body.light-mode .mode-btn {
+      min-height: 74px; padding: 16px; background: #fff; border: 1px solid #e2e7e3;
+      color: #3e4c43; font-weight: 600; box-shadow: 0 5px 18px rgba(27,45,34,.03);
+    }
+    body.light-mode .mode-btn span { color: #7d8981; }
+    body.light-mode .mode-btn.active-all, body.light-mode .mode-btn.active-tokyo,
+    body.light-mode .mode-btn.active-hokkaido {
+      background: linear-gradient(120deg, #edf4ef, #fff); color: #344d3c; border-color: #b6c8ba;
+    }
+    body.light-mode .mode-btn[class*="active-"] span { color: #68776d; }
+    body.light-mode .sub-filter-bar { gap: 8px; }
+    body.light-mode .filter-chip { background: #fff; color: #59665e; border-color: #dfe5e0; padding: 8px 12px; }
+    body.light-mode .filter-chip.active { background: #344e3d; color: #fff; border-color: #344e3d; }
+    body.light-mode .sticky-search-bar { background: rgba(247,248,246,.97); border-bottom: 1px solid #e2e7e3; padding: 11px 26px; }
+    body.light-mode .search-box { background: #fff; color: #202a24; border: 1px solid #dce4de; padding: 9px 34px 9px 14px; }
+    body.light-mode .search-box:focus { border-color: #9db4a3; box-shadow: 0 0 0 3px rgba(104,139,114,.1); }
+    body.light-mode .workspace { gap: 22px; padding: 24px 26px; }
+    body.light-mode .detail-panel-box, body.light-mode .list-panel-box {
+      background: #fff; border: 1px solid #e1e7e2; box-shadow: 0 12px 34px rgba(27,45,34,.04);
+    }
+    body.light-mode .panel-section-bar, body.light-mode .list-panel-header {
+      background: #f6f8f6; color: #52665a; border-bottom: 1px solid #e4e9e5; padding: 13px 17px;
+    }
+    body.light-mode .panel-scroll-hint, body.light-mode .list-scroll-badge { background: #fff; color: #7b8780; border-color: #e0e6e1; }
+    body.light-mode .detail-scroll-body { padding: 25px; gap: 19px; scrollbar-color: #c4d0c7 #f5f7f5; }
+    body.light-mode .header-card, body.light-mode .header-card.deadline-card,
+    body.light-mode .header-card.flight-card, body.light-mode .header-card.bus-card,
+    body.light-mode .header-card.network-card, body.light-mode .header-card.relay-card,
+    body.light-mode .header-card.delay-alert-card {
+      background: linear-gradient(115deg, #f1f5f1, #fff 78%);
+      border: 1px solid #e2e8e3; border-left: 1px solid #e2e8e3; padding: 24px 26px;
+    }
+    body.light-mode .hero-tag, body.light-mode .deadline-card .hero-tag,
+    body.light-mode .flight-card .hero-tag, body.light-mode .network-card .hero-tag,
+    body.light-mode .relay-card .hero-tag, body.light-mode .delay-alert-card .hero-tag {
+      color: #758279; letter-spacing: .07em;
+    }
+    body.light-mode .hero-title { color: #202a24; font-size: clamp(22px, 2.4vw, 30px); font-weight: 600; letter-spacing: -.025em; line-height: 1.45; }
+    body.light-mode .boxes-grid { gap: 12px; }
+    body.light-mode .info-box-card { background: #fbfcfb; border-color: #e4e9e5; padding: 17px 13px; }
+    body.light-mode .info-box-card.highlight { background: linear-gradient(145deg, #f8f6ef, #fff); border-color: #e9e4d7; }
+    body.light-mode .box-label { color: #7b8780; letter-spacing: .04em; }
+    body.light-mode .box-val-main { color: #35473b; font-weight: 600; }
+    body.light-mode .box-val-sub { color: #6b7f71; }
+    body.light-mode .equip-img-container { background: #f7f9f7; border-color: #e2e8e3; }
+    body.light-mode .train-cars-wrapper, body.light-mode .route-diagram-box { background: #f8faf8; border: 1px solid #e2e8e3; padding: 17px; }
+    body.light-mode .diagram-title { color: #5b7162; }
+    body.light-mode .step-bar { background: #cbd6ce !important; }
+    body.light-mode .step-station { color: #2b3b31; }
+    body.light-mode .step-desc { color: #68766d; }
+    body.light-mode .line-badge { background: #718578 !important; }
+    body.light-mode .sec-block, body.light-mode .sec-block.logic, body.light-mode .sec-block.warning {
+      background: #fbfcfb; border: 1px solid #e4e9e5; border-left: 1px solid #e4e9e5; padding: 17px 19px;
+    }
+    body.light-mode .sec-title, body.light-mode .sec-block.logic .sec-title,
+    body.light-mode .sec-block.warning .sec-title { color: #53695a; }
+    body.light-mode .sec-content { color: #4a574f; line-height: 1.9; }
+    body.light-mode .item-list-scroll { padding: 12px; gap: 9px; }
+    body.light-mode .route-card, body.light-mode .route-card.network-item,
+    body.light-mode .route-card.relay-item, body.light-mode .route-card.deadline-item,
+    body.light-mode .route-card.delay-alert-item {
+      background: #fff; border: 1px solid #e3e9e4; border-left: 1px solid #e3e9e4;
+      padding: 14px 15px; transition: background .18s ease, border-color .18s ease;
+    }
+    body.light-mode .route-card:hover { background: #f8faf8; border-color: #ced9d1; transform: none; }
+    body.light-mode .route-card.active, body.light-mode .route-card.network-item.active,
+    body.light-mode .route-card.relay-item.active, body.light-mode .route-card.deadline-item.active,
+    body.light-mode .route-card.delay-alert-item.active {
+      background: linear-gradient(110deg, #eff4f0, #fff); border-color: #b4c6b8; border-left: 1px solid #b4c6b8;
+    }
+    body.light-mode .route-tag, body.light-mode .deadline-item .route-tag,
+    body.light-mode .network-item .route-tag, body.light-mode .relay-item .route-tag,
+    body.light-mode .delay-alert-item .route-tag { color: #78867d; letter-spacing: .035em; }
+    body.light-mode .route-name { color: #2a3a30; font-weight: 600; }
+    body.light-mode .route-sub { color: #7c8880; }
+    body.light-mode .main-footer { background: #f7f8f6; color: #89938c; border-top: 1px solid #e2e7e3; padding: 19px; letter-spacing: .07em; }
+    @media (max-width: 900px) {
+      body.light-mode .main-header { padding: 11px 12px; }
+      body.light-mode .control-deck { padding: 17px 14px 9px; }
+      body.light-mode .sticky-search-bar { padding: 9px 14px; }
+      body.light-mode .workspace { padding: 13px; gap: 13px; }
+      body.light-mode .detail-scroll-body { padding: 15px; gap: 14px; }
+      body.light-mode .header-card { padding: 19px; }
+      body.light-mode .mode-btn { min-height: 66px; }
+    }
+
+    /* モード切替ボタンのレスポンシブ配置修正 */
+    .mode-selector {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      width: 100%;
+    }
+    .mode-btn {
+      width: 100%;
+      min-width: 0;
+      justify-content: center;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 768px) {
+      .mode-selector {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+      .mode-btn {
+        min-height: auto !important;
+        padding: 11px 12px !important;
+        flex-direction: row;
+        justify-content: space-between;
+        text-align: left;
+        gap: 8px;
+      }
+      .mode-btn span {
+        text-align: right;
+        flex-shrink: 1;
+      }
+      .sub-filter-bar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+      }
+      .filter-chip {
+        width: 100%;
+        text-align: center;
+        padding: 8px 6px !important;
+        font-size: 11.5px;
+        line-height: 1.3;
+      }
+      .filter-chip:first-child {
+        grid-column: 1 / -1;
+      }
+    }
+    @media (max-width: 420px) {
+      .mode-btn {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 3px;
+      }
+      .mode-btn span {
+        text-align: left;
+      }
+      .sub-filter-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body class="light-mode">
+
+  <div id="app-container">
+    <!-- レイヤー①：最前面統一ヘッダー（ホーム・EMERGENCY・テーマ切替・右端に☰メニュー） -->
+    <header class="main-header">
+      <div class="header-left">
+        <div class="brand-area">
+          <span class="badge-transit">TRANSIT NAVI</span>
+          <span class="site-title">🚆 交通・乗換ナビ</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <a href="index.html" class="nav-btn btn-home">🏠 ホーム</a>
+        <a href="emergency.html" class="nav-btn btn-emergency">🆘 緊急SOS</a>
+        <button type="button" class="nav-btn btn-theme" id="theme-toggle-btn" onclick="toggleTheme()">☀️ 通常モード</button>
+        <button type="button" class="menu-toggle-btn" onclick="openNavDrawer()" aria-label="ページ切替メニューを開く">☰</button>
+      </div>
+    </header>
+
+    <!-- 統一ページ切替ドロワー（全ページ共通順番・表記） -->
+    <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeNavDrawer()"></div>
+    <nav class="nav-drawer" id="nav-drawer" aria-label="ページ切替メニュー">
+      <div class="drawer-header">
+        <span class="drawer-title">🧭 ページ切替メニュー</span>
+        <button type="button" class="drawer-close-btn" onclick="closeNavDrawer()">✕ 閉じる</button>
+      </div>
+      <div class="drawer-list">
+        <a href="index.html" class="drawer-item">
+          <div class="drawer-item-title">🏠 ホーム（全スポット一覧）</div>
+          <div class="drawer-item-sub">北海道〜東京〜神奈川 総合トップ</div>
+        </a>
+        <a href="transit_dispatcher.html" class="drawer-item current">
+          <div class="drawer-item-title">🚆 交通・乗換ナビ（表示中）</div>
+          <div class="drawer-item-sub">路線・出口・何両目・遅延迂回ルート</div>
+        </a>
+        <a href="tokyo_dispatcher.html" class="drawer-item">
+          <div class="drawer-item-title">🎓 東京・ドリカム企業</div>
+          <div class="drawer-item-sub">12/4 訪問先詳細・集合場所・連絡先</div>
+        </a>
+        <a href="disney_dispatcher.html" class="drawer-item">
+          <div class="drawer-item-title">🏰 ディズニー特設</div>
+          <div class="drawer-item-sub">ランド＆シー攻略・DPA・回り方</div>
+        </a>
+        <a href="otaru_dispatcher.html" class="drawer-item">
+          <div class="drawer-item-title">⛄ 小樽・手宮ガイド</div>
+          <div class="drawer-item-sub">初日2時間効率ルート・歴史・グルメ</div>
+        </a>
+        <a href="guidebook.html" class="drawer-item">
+          <div class="drawer-item-title">📖 首都圏ガイドブック</div>
+          <div class="drawer-item-sub">東京20エリア・神奈川・歴史・お土産</div>
+        </a>
+        <a href="link.html" class="drawer-item">
+          <div class="drawer-item-title">🔗 便利なリンク集</div>
+          <div class="drawer-item-sub">乗換案内・運行情報・公式ガイドまとめ</div>
+        </a>
+        <a href="quest.html" class="drawer-item">
+          <div class="drawer-item-title">🎯 クエスト</div>
+          <div class="drawer-item-sub">修学旅行ミッション・チェックリスト</div>
+        </a>
+        <a href="shiori.html" class="drawer-item">
+          <div class="drawer-item-title">🎨 アート</div>
+          <div class="drawer-item-sub">しおりの表紙解説ページ</div>
+        </a>
+      </div>
+    </nav>
+
+    <!-- レイヤー②：カテゴリー・フィルター操作デッキ -->
+    <section class="control-deck">
+      <div class="mode-selector">
+        <button class="mode-btn active-all" id="tab-all" onclick="selectMode('all')">
+          🗺️ すべての移動・路線
+          <span>鉄道網・ドリカム全31先・北海道・羽田</span>
+        </button>
+        <button class="mode-btn" id="tab-tokyo" onclick="selectMode('tokyo')">
+          🗼 東京鉄道網＆ドリカム
+          <span>舞浜発全ルート・午前→午後ハシゴ</span>
+        </button>
+        <button class="mode-btn" id="tab-hokkaido" onclick="selectMode('hokkaido')">
+          ❄️ 北海道・貸切バス・航空
+          <span>1〜3日目移動・団別フライト・保安検査</span>
+        </button>
+      </div>
+      <div class="filter-row">
+        <div class="sub-filter-bar" id="sub-filter-bar"></div>
+      </div>
+    </section>
+
+    <!-- スクロール追従・位置固定の検索バー -->
+    <div class="sticky-search-bar">
+      <div class="search-wrap" id="search-wrap">
+        <input type="text" class="search-box" id="search-input" placeholder="🔍 企業名・駅名・路線名・車両名で検索（ひらがなOK）..." autocomplete="off"
+          onfocus="showSuggestions()" oninput="handleSearchInput()" onkeyup="handleSearchInput()" onchange="handleSearchInput()">
+        <button type="button" class="search-clear-btn" id="search-clear-btn" onclick="clearSearch()" title="クリア">✕</button>
+        <div class="search-suggest-box" id="search-suggest-box"></div>
+      </div>
+    </div>
+
+    <!-- レイヤー③：メイン2ペイン -->
+    <main class="workspace">
+      <!-- 詳細シート -->
+      <div class="detail-panel-box">
+        <div class="panel-section-bar">
+          <span>🧭 選択中の路線・移動ロジック詳細</span>
+          <span class="panel-scroll-hint">下へスクロールして全文表示</span>
+        </div>
+
+        <div class="detail-scroll-body">
+          <div class="header-card" id="header-card">
+            <div class="hero-tag" id="det-tag">🚆 路線カテゴリ</div>
+            <div class="hero-title" id="det-title">運行路線・フライト名</div>
+          </div>
+
+          <!-- 3大ボックス（車両画像スライドショー維持） -->
+          <div class="boxes-grid">
+            <div class="info-box-card">
+              <div class="box-label">編成 / 車両数</div>
+              <div class="box-val-main" id="det-box-cars">-</div>
+              <div class="box-val-sub" id="det-box-cars-sub">-</div>
+            </div>
+            <div class="info-box-card highlight">
+              <div class="box-label">発車ホーム / 乗り場</div>
+              <div class="box-val-main" id="det-box-platform">-</div>
+              <div class="box-val-sub" id="det-box-platform-sub">-</div>
+            </div>
+            <div class="info-box-card">
+              <div class="box-label">使用車両 / 機材</div>
+              <div class="box-val-main" id="det-box-equip">-</div>
+              <div class="box-val-sub" id="det-box-equip-sub">-</div>
+              <div class="equip-img-container" id="equip-img-container" style="display:none;">
+                <img src="" id="equip-img" class="equip-img" alt="車両・機材画像">
+              </div>
+            </div>
+          </div>
+
+          <!-- 列車編成ビジュアル -->
+          <div class="train-cars-wrapper" id="train-visual-box" style="display:none;">
+            <div class="box-label">▼ 列車編成 ＆ 改札・エレベーター最寄位置</div>
+            <div class="train-cars-grid" id="cars-grid"></div>
+            <div style="font-size: 11.5px; color: #fbbf24; margin-top: 8px; font-weight: bold;" id="cars-note"></div>
+          </div>
+
+          <!-- 貸切バスLED方向幕 -->
+          <div class="led-display-board" id="led-board" style="display:none;">
+            <div class="led-row" id="led-line1"></div>
+            <div class="led-row" id="led-line2"></div>
+            <div class="led-row" id="led-line3"></div>
+          </div>
+
+          <!-- スーツ交通風：乗り換えステップ構造図 -->
+          <div class="route-diagram-box" id="route-diagram-box" style="display:none;">
+            <div class="diagram-title">🗺️ 乗り換え＆経路ステップ図（迷わないための構造理解）</div>
+            <div class="step-flow" id="step-flow-container"></div>
+          </div>
+
+          <div class="sec-block logic" id="logic-block" style="display:none;">
+            <div class="sec-title">🧠 鉄道網の構造・なぜこのルートを選ぶのか（理論解説）</div>
+            <div class="sec-content" id="det-logic"></div>
+          </div>
+
+          <div class="sec-block">
+            <div class="sec-title">💰 運賃・所要時間・タイムライン</div>
+            <div class="sec-content" id="det-fare"></div>
+          </div>
+
+          <div class="sec-block warning">
+            <div class="sec-title">⚠️ 迷いやすいポイント ＆ おすすめ迂回ルート・最寄改札</div>
+            <div class="sec-content" id="det-trap"></div>
+          </div>
+
+          <div class="sec-block">
+            <div class="sec-title">🎒 サービス / 手荷物 / 設備案内</div>
+            <div class="sec-content" id="det-service"></div>
+          </div>
+
+          <div class="action-bar">
+            <a href="#" target="_blank" rel="noopener" class="action-btn" style="background:#059669; color:#fff;" id="btn-ekispert">🚆 駅すぱあとで経路検索</a>
+            <a href="#" target="_blank" rel="noopener" class="action-btn" style="background:#ef4444; color:#fff;" id="btn-yahoo-transit">🚃 Yahoo!乗換案内で検索</a>
+            <a href="https://elesite-next.com/" target="_blank" rel="noopener" class="action-btn" style="background:#6366f1; color:#fff;" id="btn-elesite">📡 えれサイト4（運用・列車位置）</a>
+            <a href="#" target="_blank" rel="noopener" class="action-btn btn-gmap" id="btn-gmap">🗺️ Googleマップで駅・乗り場を見る</a>
+            <a href="tokyo_dispatcher.html" class="action-btn btn-tokyo-link">🎓 東京・ドリカム企業ページへ</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右ペイン：一覧リスト -->
+      <aside class="list-panel-box">
+        <div class="list-panel-header">
+          <span>📋 路線・移動ルート一覧（タップで切替）</span>
+          <span class="list-scroll-badge" id="list-count-badge">↕ スクロール可</span>
+        </div>
+        <div class="item-list-scroll" id="route-list"></div>
+      </aside>
+    </main>
+
+    <footer class="main-footer">
+      JONAN HIGH SCHOOL TRIP 2026 — TRANSIT & RAILWAY NAVIGATION SYSTEM
+    </footer>
+  </div>
+
+  <script>
+
+    function openNavDrawer() {
+      document.getElementById('drawer-backdrop').classList.add('open');
+      document.getElementById('nav-drawer').classList.add('open');
+    }
+    function closeNavDrawer() {
+      document.getElementById('drawer-backdrop').classList.remove('open');
+      document.getElementById('nav-drawer').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeNavDrawer();
+      }
+    });
+
+    function applyTheme(isLight) {
+      const btn = document.getElementById('theme-toggle-btn');
+      if (isLight) {
+        document.body.classList.add('light-mode');
+        document.body.classList.remove('dark-mode');
+        if (btn) btn.textContent = '🌙 ダークモード';
+      } else {
+        document.body.classList.remove('light-mode');
+        document.body.classList.add('dark-mode');
+        if (btn) btn.textContent = '☀️ 通常モード';
+      }
+    }
+
+    function toggleTheme() {
+      const nextLight = !document.body.classList.contains('light-mode');
+      localStorage.setItem('jonan_trip_light_mode', nextLight ? 'true' : 'false');
+      localStorage.setItem('theme', nextLight ? 'light' : 'dark');
+      applyTheme(nextLight);
+    }
+
+    (function initTheme() {
+      const savedLight = localStorage.getItem('jonan_trip_light_mode');
+      const savedTheme = localStorage.getItem('theme');
+      const isLight = savedLight !== null ? (savedLight === 'true') : (savedTheme !== 'dark');
+      applyTheme(isLight);
+    })();
+
+    // =========================================================================
+    // 交通・鉄道網データ（鉄道・移動専用に全ドリカム訪問先＆ハシゴ移動を完全網羅）
+    // =========================================================================
+    const transitData = [
+      // =======================================================================
+      // 0. 【最優先・遅刻ゼロ防衛】人身事故・強風遅延サバイバル＆全迂回ルート
+      // =======================================================================
+      {
+        id: "delay_emergency_survival", mode: "tokyo", subCat: "network", isNetwork: true, isDelayAlert: true,
+        name: "🚨 【ドリカム遅刻防止】人身事故・強風遅延時の迂回ルート",
+        tag: "🚨 緊急遅延・運転見合わせ対策",
+        cars: "平均60分停止", carsSub: "復旧待ちは絶対NG！即迂回",
+        platform: "舞浜(強風) / 中央線(人身) / 東西線", platformSub: "⏰ ホテル出発は目標到着の＋25分前！",
+        equip: "地下鉄・私鉄バイパス網", equipSub: "ICカード残高3,000円必須",
+        images: ["images京葉線E233.jpg", "images/丸ノ内線2000.jpg", "images/日比谷線13000.jpg", "images/東西線15000.jpg"],
+        steps: [
+          { color: "#dc2626", badge: "鉄則①：復旧を待たない", station: "人身事故＝平均50〜80分停止。ホームで待たず即座に別会社へ！", desc: "「まもなく運転再開」のアナウンスを信じて待つと確実に遅刻します。改札を出て地下鉄・私鉄へ切り替えること。" },
+          { color: "#ea580c", badge: "鉄則②：京葉線が止まったら", station: "舞浜駅南口バス停 ➔ 東京ベイシティバスで「浦安駅（東西線）」へ脱出！", desc: "荒川・江戸川の強風で京葉線・武蔵野線が止まったら、舞浜駅南口から路線バス（約15分・IC 220円）で東京メトロ東西線「浦安駅」へ逃げれば日本橋・大手町・九段下・高田馬場へ直通！" },
+          { color: "#2563eb", badge: "鉄則③：中央線・山手線が止まったら", station: "東京メトロ（丸ノ内線・銀座線・日比谷線・千代田線）へ即避難", desc: "JRが止まっても地下鉄は地下を走っているため強風や踏切事故の影響を受けません。SUICAでそのままタッチして地下鉄に乗ること。" },
+          { color: "#059669", badge: "鉄則④：即連絡のルール", station: "10分以上の遅延が見えた瞬間に「引率先生＆企業緊急連絡先」へ電話", desc: "「〇〇線が運転見合わせのため、〇〇線へ迂回中で〇分遅れます」と事前に一報を入れること。無断遅刻は学校として厳禁！" }
+        ],
+        logic: "【なぜ東京の朝は遅れやすいのか？＆学校として遅刻をゼロにする防衛策】\n東京の朝8:00〜9:30は2分間隔で電車が走る過密ダイヤのため、1件の急病人救護や荷物挟まりでも全線に10〜20分の玉突き遅延が発生します。\n\n【絶対に遅刻しないための「＋25分バッファ」ルール】\n・乗換案内アプリで出る所要時間に【＋25分】を足した時刻にホテル（舞浜）を出発してください。\n・特に「SUBARU（三鷹）」「敬誠（北柏）」「ネオクレスト（亀有）」「明治安田（9:40集合）」の班は、朝7:45〜8:00にはホテルを出発する計画にすること！\n・振替輸送の紙（振替乗車票）をもらう行列に並ぶと15分ロスします。ICカード（Suica/PASMO）に3,000円以上入れておき、別路線へ自腹で即タッチして乗り換えるのが鉄則です。",
+        fare: "・迂回用ICカード予備費：必ず朝のうちに【3,000円以上】チャージしておくこと\n・舞浜駅 ➔ 浦安駅（東京ベイシティバス）：IC 220円（約15分）",
+        trap: "🚨 【最危険ワースト3】\n① JR京葉線・武蔵野線の強風遅延（川を渡る鉄橋が多いため）\n② JR中央線快速の朝の人身事故（SUBARU・四ツ谷班は丸ノ内線・京王線迂回を即発動！）\n③ 朝の通勤ラッシュによる「ドア挟まり・電車見送り」（8:00〜9:00は1〜2本見送る前提で早めに出ること）",
+        service: "・Yahoo!乗換案内アプリの「運行情報」タブを朝7:00に必ずチェックし、遅延マークが出ていたら出発を15分前倒しすること。",
+        nav: "舞浜駅"
+      },
+      {
+        id: "delay_corp_bypass_matrix", mode: "tokyo", subCat: "network", isNetwork: true, isDelayAlert: true,
+        name: "🛡️ 【訪問先別】電車が止まった時の「迂回ルート」全一覧",
+        tag: "🛡️ 訪問先別 緊急迂回ルート",
+        cars: "全13エリア対応", carsSub: "JR停止時の地下鉄・私鉄代替",
+        platform: "舞浜➔浦安(東西線) / 新木場(有楽町線)", platformSub: "JRが止まっても地下鉄で到達可能！",
+        equip: "東西線 / 有楽町線 / 京王線 / 東武線", equipSub: "代替ルート早見表",
+        images: ["images/丸ノ内線2000.jpg", "images/京王線8000.jpg", "images/京王線9000.jpg", "images/東西線15000.jpg"],
+        steps: [
+          { color: "#f62e36", badge: "➔ SUBARU(三鷹)迂回", station: "中央線が止まったら：新宿から「京王線(特急/急行)」で調布駅 ➔ 小田急バス(富士重工前)", desc: "JR中央線快速は人身事故が非常に多い路線です。止まったら即座に京王線（新宿駅西口）へ逃げ、調布駅北口から小田急バス（約15分）でSUBARUへ！" },
+          { color: "#009bbf", badge: "➔ 丸の内・日本橋・四ツ谷・落合迂回", station: "京葉線が止まったら：舞浜南口バス ➔ 浦安駅（東西線）で大手町・日本橋・九段下・落合へ直通！", desc: "東西線は浦安から都心のど真ん中を貫通しているため、京葉線が強風で止まった時の最強の命綱になります。" },
+          { color: "#00bb85", badge: "➔ 敬誠(北柏)・ネオクレスト(亀有)迂回", station: "武蔵野線・日比谷線が止まったら：浦安(東西線) ➔ 大手町(千代田線直通) ➔ 亀有・北柏へ1本！", desc: "大手町駅から東京メトロ千代田線（JR常磐線各駅停車直通・我孫子/取手行き）に乗れば、北千住・亀有・新松戸・北柏まで乗り換えなしで直通！" },
+          { color: "#00a650", badge: "➔ 大崎・品川・外苑前・秋葉原迂回", station: "JR山手線が止まったら：大崎(りんかい線) / 品川(京急・浅草線) / 外苑前(銀座線) / 秋葉原(日比谷線)", desc: "都心部は地下鉄が網の目のように走っているため、JR山手線・京浜東北線が止まっても地下鉄だけで全訪問先に到達できます。" }
+        ],
+        logic: "【午後のハシゴ移動（13:00集合）で遅延に巻き込まれたら】\n・午前の研修が終わった時点で遅延情報が流れていたら、昼食はお店に入らず「コンビニのおにぎり・パン」を買って移動しながら食べてください。\n・特に午後の【SUBARU（13:00）】【明治安田生命（12:40）】【日立製作所（13:00）】【歌野晶午さん（13:00）】は、午前終了から1時間しか余裕がないため、1分の判断の遅れが遅刻に直結します。",
+        fare: "・迂回時もICカードでそのまま改札を通り、領収書が必要な場合は券売機で履歴印字を行ってください。",
+        trap: "⚠️ 「どの路線に乗ればいいか分からない！」となったら、その場でGoogleマップまたはYahoo!乗換案内を開き、現在地から目的地を再検索すれば今動いている路線だけでルートを組んでくれます。",
+        service: "・緊急時は班長が一人で抱え込まず、必ず引率の先生（緊急連絡先）へ電話連絡を入れて指示を仰ぐこと。",
+        nav: "大手町駅"
+      },
+
+      // =======================================================================
+      // 1. 東京鉄道網の骨格＆裏ルートロジック（3件）
+      // =======================================================================
+      {
+        id: "tokyo_net_master", mode: "tokyo", subCat: "network", isNetwork: true,
+        name: "🧠 東京鉄道網の「骨格」完全理解（環状線＋放射路線＋地下鉄）",
+        tag: "🧠 東京鉄道網ロジック",
+        cars: "4層構造", carsSub: "JR・メトロ・都営・私鉄",
+        platform: "山手線が基準の輪", platformSub: "内回り(反時計)・外回り(時計)",
+        equip: "E235系 / メトロ各線", equipSub: "路線カラーと駅番号を追う",
+        images: ["images/山手線E235.jpg", "images/丸ノ内線2000.jpg", "images/日比谷線13000.jpg"],
+        steps: [
+          { color: "#9acd32", badge: "① JR山手線（黄緑）", station: "東京・上野・秋葉原・池袋・新宿・渋谷・品川", desc: "東京の骨格となる巨大な円（1周約60分）。迷ったら山手線に乗れば必ず主要ターミナルに戻れる。" },
+          { color: "#f62e36", badge: "② JR中央線（オレンジ）", station: "東京 ⇔ 四ツ谷 ⇔ 新宿 ⇔ 三鷹", desc: "山手線の円の真ん中を東西に貫く串団子の串。東京〜新宿間を山手線より圧倒的に速く（約14分）結ぶ。" },
+          { color: "#ff9500", badge: "③ 東京メトロ銀座線（橙）", station: "浅草 ⇔ 上野 ⇔ 日本橋 ⇔ 銀座 ⇔ 新橋 ⇔ 赤坂見附 ⇔ 外苑前 ⇔ 渋谷", desc: "日本の観光地とオフィス街を1本で結ぶ最強の地下鉄。浅草〜渋谷まで乗り換えなしで移動可能。" },
+          { color: "#b5b5ac", badge: "④ 東京メトロ日比谷線（銀）", station: "上野 ⇔ 秋葉原 ⇔ 茅場町 ⇔ 八丁堀 ⇔ 築地 ⇔ 銀座 ⇔ 六本木 ⇔ 恵比寿", desc: "舞浜（JR京葉線）から「八丁堀駅」で接続する最重要路線。東京駅を通らず都心北側・南側へ直行できる。" }
+        ],
+        logic: "【なぜ東京の電車は難しく見えるのか？】\n東京の鉄道は「①JR線」「②東京メトロ（9路線）」「③都営地下鉄（4路線）」「④私鉄（京急・東武・ゆりかもめ・りんかい線・西武線等）」の4つの事業者が地下で立体交差しているためです。\n\n【絶対に迷わない3つの鉄則】\n1. 「路線名」ではなく「丸い色マークとアルファベット（G・M・H・C・T・JEなど）」を見る。\n2. 駅の「ナンバリング（例：G01渋谷 ➔ G19浅草）」の数字が増えるか減るかで進行方向を確認する。\n3. 「東京メトロ」と「都営地下鉄」は別会社なので、乗り換えると運賃が二重にかかる。乗換案内アプリで「メトロのみ」または「JR＋メトロ」のルートを選ぶのが最安・最短。",
+        fare: "・JR初乗り：IC 146円〜167円\n・東京メトロ初乗り：IC 178円（都営地下鉄はIC 178円で別料金）\n・Suica / PASMOなどの交通系ICカードに朝のうちに3,000円以上チャージしておくこと。",
+        trap: "⚠️ 「東京メトロ」と「都営地下鉄」の同じ名前の駅（新宿駅・日本橋駅・大手町駅・日比谷駅など）は地下通路が長く別改札。\n⚠️ 駆け込み乗車は厳禁！1人だけ乗れて班員がホームに残される事故が一番多い。次の電車は2〜4分後に来る。",
+        service: "・主要駅はすべてフリーWi-Fiおよび全キャリア5G対応。\n・Yahoo!乗換案内またはGoogleマップで「ICカード優先」「乗換回数順」で検索すること。",
+        nav: "東京駅"
+      },
+      {
+        id: "tokyo_keiyo_hack", mode: "tokyo", subCat: "network", isNetwork: true,
+        name: "⚡ 舞浜（ホテル）⇔ 都心「京葉線4大バイパス迂回ルート」",
+        tag: "⚡ 舞浜脱出バイパス",
+        cars: "10両 / 8両", carsSub: "JR京葉線・武蔵野線直通",
+        platform: "舞浜駅 2番線（東京方面）", platformSub: "東京駅での乗り換えは原則回避！",
+        equip: "E233系5000番台 / りんかい線", equipSub: "新木場・八丁堀・西船橋バイパス",
+        images: ["images/京葉線E233.jpg", "images/りんかい線70000.jpg", "images/日比谷線13000.jpg", "images/武蔵野線E231.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "出発：JR京葉線", station: "舞浜駅（シェラトン・ベイエリア最寄り）", desc: "朝の通勤ラッシュ時間帯（7:30〜9:00）は混み合うため、班員全員で同じドアから乗車する。" },
+          { color: "#00a650", badge: "迂回ルートA：新木場乗換", station: "新木場駅 ➔ お台場・大崎・渋谷・新宿・池袋・赤羽方面", desc: "大崎・渋谷・新宿・赤羽へ行くなら東京駅まで行かず「新木場駅」でりんかい線（JR埼京線直通）へ！乗換なし1本で大崎・渋谷・新宿・赤羽まで直通。" },
+          { color: "#b5b5ac", badge: "迂回ルートB：八丁堀乗換", station: "八丁堀駅 ➔ 茅場町・秋葉原・上野・銀座・六本木方面", desc: "東京駅の1つ手前「八丁堀駅」で東京メトロ日比谷線へ乗り換え。徒歩わずか2分で茅場町・秋葉原・上野・銀座へ直行。" },
+          { color: "#f15a22", badge: "迂回ルートC：西船橋乗換", station: "舞浜 ➔（武蔵野線）➔ 西船橋駅 ➔ 北柏・亀有・東所沢", desc: "舞浜駅2番線から反対方向（西船橋・府中本町方面）の武蔵野線に乗ると、東京を通らず直接「東所沢」や「新松戸（常磐線接続）」へ抜けられる！" },
+          { color: "#c9242f", badge: "終点：東京駅京葉地下", station: "東京駅（丸の内・二重橋前・大手町・四ツ谷・三鷹方面のみ利用）", desc: "東京駅の京葉線ホームは地下4階（有楽町駅寄り）にあり他路線まで徒歩15分かかる。丸の内・中央線方面の時だけ終点まで乗る。" }
+        ],
+        logic: "【なぜ東京駅で京葉線に乗り換えてはいけないのか？】\nJR京葉線はもともと貨物線として計画された地下深いトンネルを通っているため、東京駅のホームが他のJR線（山手線・中央線）から約500m以上離れた「有楽町駅の隣」にあります。\n乗換案内アプリで「東京駅 乗換5分」と出ても、修学旅行生の集団では絶対に15分かかります。手前の「新木場駅」「八丁堀駅」、または逆方向の「西船橋・新松戸ルート」を使うのが鉄道通の鉄則です。",
+        fare: "・舞浜 ➔ 八丁堀（JR）：IC 230円（約13分）\n・舞浜 ➔ 新木場 ➔ 大崎・渋谷（JR＋りんかい線直通）：IC 670円（約35〜40分）\n・舞浜 ➔ 東所沢（武蔵野線直通）：IC 740円（約1時間15分）",
+        trap: "⚠️ 舞浜駅2番線（東京方面）には「京葉線（東京行き）」と「武蔵野線直通（東京行き）」が来ますが、どちらも新木場・八丁堀・東京へ到着します！\n⚠️ 逆の1番線（蘇我・西船橋方面）は「武蔵野線直通（府中本町行き・東所沢行き）」のみ東所沢・新松戸方面へ行きます。",
+        service: "・新木場駅はJR京葉線・東京メトロ有楽町線・りんかい線の3路線が集まる巨大乗換ハブで非常に分かりやすい構造です。",
+        nav: "新木場駅"
+      },
+      {
+        id: "tokyo_shinjuku_shibuya", mode: "tokyo", subCat: "network", isNetwork: true,
+        name: "🧭 主要ターミナル「新宿・渋谷・品川・大手町」乗り換えガイド",
+        tag: "🧭 巨大駅攻略ロジック",
+        cars: "出口200超", carsSub: "地下迷宮の法則",
+        platform: "JR改札を基準点にする", platformSub: "迷ったら階段で「地上」へ出る",
+        equip: "山手線E235系 / 京急2100形", equipSub: "連絡改札の正しい使い方",
+        images: ["images/山手線E235.jpg", "images/丸ノ内線2000.jpg", "images/半蔵門線18000.jpg", "images/京急2100.jpg"],
+        steps: [
+          { color: "#9acd32", badge: "新宿駅の法則", station: "東口（歌舞伎町・新大久保） / 西口（都庁） / 南口（バスタ）", desc: "地下街に潜ると方角を失う。まず「JRの改札階」へ上がり、東西南北の看板を見て地上へ出るのが最短。" },
+          { color: "#9acd32", badge: "渋谷駅の法則", station: "ハチ公改札（交差点・109） / 宮益坂口（宮下パーク）", desc: "渋谷駅は谷底にあり、地下鉄銀座線は地上3階、副都心線は地下5階にある。縦移動が激しいので案内表示の「出口番号（A1〜B7）」を見る。" },
+          { color: "#009944", badge: "大手町・二重橋前の法則", station: "東京駅京葉地下 ➔ 国際フォーラム出口 ➔ 地下通路で二重橋前", desc: "京葉線東京駅から丸の内（明治安田生命・トーマツ）へ行く場合、京葉地下丸の内口の改札を出てから地下通路を歩けば、雨に濡れず二重橋前駅・明治安田ビルまで直結！" },
+          { color: "#e50012", badge: "品川駅の法則（5日目重要）", station: "JR山手線 ➔ 「京急線連絡改札」 ➔ 羽田空港行き", desc: "5日目に原宿・渋谷・新宿方面から羽田へ向かう際、品川駅では「外の出口」に出ず、構内の【京急線連絡改札】にSuicaをタッチすれば1分で羽田行きホームへ行ける！" }
+        ],
+        logic: "【巨大駅で班がはぐれないためのルール】\n・新宿駅や渋谷駅で「改札前で集合」と決めると、改札が10箇所以上あるため100%すれ違います。\n・必ず「JR山手線 ハチ公改札の切符売り場前」「新宿駅東口アルタ前」のように【路線名＋改札名＋目印】の3点セットで集合場所を決めてください。",
+        fare: "・新宿 ➔ 新大久保（JR山手線）：IC 146円（2分・徒歩でも12分）\n・渋谷 ➔ 原宿（JR山手線）：IC 146円（2分・キャットストリート徒歩でも15分）",
+        trap: "⚠️ 品川駅で一度JRの改札の外（自由通路）に出てしまうと、京急線の乗り場まで遠回りになります。必ず構内の「京急線乗り換え専用改札」を通ること！",
+        service: "・駅構内のトイレは混み合うため、駅直結の商業ビル（渋谷ヒカリエ、新宿ルミネ、アトレ品川等）のトイレを利用するのが快適です。",
+        nav: "品川駅"
+      },
+
+      // =======================================================================
+      // 2. ドリカム研修【個別企業・官公庁】全15エリア完全網羅（舞浜発）
+      // =======================================================================
+      {
+        id: "dk_route_kitakashiwa", mode: "tokyo", subCat: "dorikamu_corp", icon: "🏢",
+        name: "【敬誠(株)】舞浜 ➔ 北柏駅（9:50南口集合・千代田線直通）",
+        tag: "🚆 ドリカム企業（千葉・我孫子）",
+        cars: "8両 10両", carsSub: "武蔵野線➔常磐線各停",
+        platform: "舞浜 ➔ 新松戸 ➔ 北柏駅南口", platformSub: "⏰ 9:50集合（所要約55分）",
+        equip: "E231系 / E233系2000番台", equipSub: "常磐線「各駅停車」のみ停車！",
+        images: ["images/武蔵野線E231.jpg", "images/常磐線E233.jpg"],
+        steps: [
+          { color: "#f15a22", badge: "JR武蔵野線", station: "舞浜駅 1番線 ➔ 新松戸駅（約32分）", desc: "西船橋・府中本町方面の武蔵野線直通電車に乗車し、新松戸駅で下車。" },
+          { color: "#00bb85", badge: "JR常磐線各停", station: "新松戸駅 ➔ 北柏駅（約12分・4駅）", desc: "常磐線各駅停車（東京メトロ千代田線直通・取手/我孫子行き）に乗り換え、北柏駅へ。" },
+          { color: "#0284c7", badge: "集合・送迎", station: "北柏駅「南口階段下」9:50集合", desc: "社有車でお迎えあり。事前に電車到着時刻を担当者（080-9706-6366）へ連絡すること。" }
+        ],
+        logic: "【なぜ東京駅経由ではなく武蔵野線（新松戸経由）なのか？】\n東京駅・上野駅経由で行くと距離が大きく遠回りになるうえ、朝の上野東京ライン・千代田線乗り換えで迷いやすいためです。舞浜から武蔵野線で千葉側を北上し「新松戸駅」で常磐線各駅停車に乗り換えるのが最短・最安・最速ルートです。",
+        fare: "・運賃：IC 660円\n・所要時間：約50〜55分（8:35頃には舞浜駅を出発すること）",
+        trap: "🚨 【超重要罠】JR常磐線の「快速電車（緑色の帯）」は北柏駅を通過します！必ずエメラルドグリーン帯の「各駅停車（千代田線直通）」に乗ること！\n⏰ 【遅刻ゼロ出発目安】ホテル発 8:15厳守（9:50北柏駅南口集合）。\n🛡️ 【遅延迂回】武蔵野線が止まったら「舞浜➔八丁堀(日比谷線)➔北千住(千代田線)➔北柏」または「舞浜バス➔浦安(東西線)➔大手町(千代田線直通)➔北柏」へ即切替！",
+        service: "・研修終了後は役員様との会食があり、その後再び北柏駅まで社有車で送っていただけます。",
+        nav: "北柏駅"
+      },
+      {
+        id: "dk_route_kameari", mode: "tokyo", subCat: "dorikamu_corp", icon: "🏢",
+        name: "【ネオクレスト】舞浜 ➔ 亀有駅（10:00集合・葛飾区亀有）",
+        tag: "🚆 ドリカム企業（葛飾区）",
+        cars: "10両 10両", carsSub: "京葉線➔日比谷線➔千代田線",
+        platform: "舞浜 ➔ 八丁堀 ➔ 北千住 ➔ 亀有", platformSub: "⏰ 10:00集合（所要約55分）",
+        equip: "メトロ13000系 / 16000系", equipSub: "常磐線「各駅停車」のみ停車！",
+        images: ["images/日比谷線13000.jpg", "images/千代田線16000.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 八丁堀駅（約13分）", desc: "東京方面の電車に乗り、八丁堀駅で下車。" },
+          { color: "#b5b5ac", badge: "日比谷線", station: "八丁堀駅 ➔ 北千住駅（約21分）", desc: "東京メトロ日比谷線（北千住・東武線方面）で終点の北千住駅へ。" },
+          { color: "#00bb85", badge: "千代田線・常磐線各停", station: "北千住駅（地下ホーム） ➔ 亀有駅（約6分・2駅）", desc: "北千住駅で地下の千代田線（JR常磐線各駅停車直通・我孫子/取手行き）に乗り換え、2駅目の亀有駅下車。徒歩約8分。" }
+        ],
+        logic: "【日比谷線➔千代田線（北千住乗換）のメリット】\nJRだけで行こうとすると「東京駅（京葉地下）➔上野駅➔北千住駅（地上）➔亀有駅（地下）」と3回も乗り換えが発生します。八丁堀から日比谷線1本で北千住まで行き、地下ホームで千代田線に乗り換えるのが圧倒的に楽です。",
+        fare: "・運賃：IC 610円\n・所要時間：約55分（徒歩含む）",
+        trap: "🚨 常磐線「快速」は亀有駅に止まりません！北千住駅では地上ホームではなく【地下の千代田線ホーム（1・2番線）】から乗ること！\n⏰ 【遅刻ゼロ出発目安】ホテル発 8:25厳守（10:00亀有駅集合）。\n🛡️ 【遅延迂回】JRが止まっても「舞浜➔八丁堀(日比谷線)➔北千住(千代田線)➔亀有」または「浦安(東西線)➔大手町(千代田線直通)➔亀有」で地下鉄のみで到達可能！",
+        service: "・亀有駅南口には「両さん像」があり、駅から徒歩約8分で到着します（藤上先生引率）。",
+        nav: "亀有駅"
+      },
+      {
+        id: "dk_route_ochiai", mode: "tokyo", subCat: "dorikamu_corp", icon: "✒️",
+        name: "【歌野晶午さん】都心・舞浜 ➔ 落合・中井駅（13:00集合・上落合）",
+        tag: "🚆 ドリカム同窓生（午後枠）",
+        cars: "10両 10両", carsSub: "東京メトロ東西線 / 大江戸線",
+        platform: "大手町・飯田橋・高田馬場 ➔ 落合駅", platformSub: "⏰ 13:00集合（上落合2-26-29）",
+        equip: "東京メトロ15000系 / 05系", equipSub: "東西線「落合駅」2b出口徒歩5分",
+        images: ["images/東西線15000.jpg", "images/大江戸線12600.jpg"],
+        steps: [
+          { color: "#009bbf", badge: "東京メトロ東西線", station: "大手町・九段下・飯田橋・高田馬場 ➔ 落合駅", desc: "東西線（中野・三鷹方面）に乗り「落合駅」下車。2b出口または1番出口から北へ徒歩約5分。" },
+          { color: "#b6007a", badge: "都営大江戸線（別ルート）", station: "新宿西口・東中野 ➔ 中井駅（徒歩約5分）", desc: "新宿・六本木・本郷三丁目方面から行く場合は、都営大江戸線「中井駅」A1出口からも徒歩約5分。" },
+          { color: "#0284c7", badge: "現地到着", station: "Glanz T1 203号室（13:00集合）", desc: "建物入口のインターホンで「203」を呼び出して入室。" }
+        ],
+        logic: "【落合駅と中井駅の使い分け】\n訪問先の「新宿区上落合2-26-29」は、東京メトロ東西線「落合駅」と都営大江戸線・西武新宿線「中井駅」のちょうど中間に位置しています。午前の研修場所が丸の内・日本橋・九段下・飯田橋方面なら【東西線・落合駅】、新宿・六本木・東大（本郷三丁目）方面なら【大江戸線・中井駅】を使うと乗り換えなしで到着します。",
+        fare: "・大手町 ➔ 落合（東西線）：IC 209円（約15分）\n・本郷三丁目 ➔ 中井（大江戸線）：IC 220円（約16分）",
+        trap: "⚠️ 住宅街の中のマンション（Glanz T1）なので、Googleマップでピンを立てて早めに向かい、12:55頃には建物前に到着しておくこと。質問の準備も必須！\n⏰ 【遅刻ゼロ出発目安】午後枠（13:00集合）は12:00までに高田馬場・中野・落合周辺へ移動完了すること。\n🛡️ 【遅延迂回】東西線「落合駅」・大江戸線「中井駅」・JR総武線「東中野駅」の3路線が使えるため、1路線が止まっても残り2路線で到達できます。",
+        service: "・落合駅・中井駅周辺や高田馬場・新宿で12:00頃までに昼食を済ませておきましょう。",
+        nav: "東京都新宿区上落合2-26-29"
+      },
+      {
+        id: "dk_route_marunouchi", mode: "tokyo", subCat: "dorikamu_corp", icon: "🏢",
+        name: "【明治安田生命・トーマツ】舞浜 ➔ 東京駅・二重橋前（丸の内）",
+        tag: "🚆 ドリカム企業（丸の内エリア）",
+        cars: "10両編成", carsSub: "JR京葉線 終点まで直通",
+        platform: "舞浜駅 2番線 ➔ 東京駅京葉地下", platformSub: "⏰ 明治安田 9:40/12:40・トーマツ 10:00",
+        equip: "JR京葉線 E233系5000番台", equipSub: "地下通路でビル直結（徒歩7〜10分）",
+        images: ["images/京葉線E233.jpg", "images/丸ノ内線2000.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 2番線 ➔ 終点・東京駅（約15分）", desc: "快速・各停どちらでもOK。終点の東京駅（地下4階）まで乗車。" },
+          { color: "#0284c7", badge: "京葉地下丸の内口", station: "改札を出たら「東京国際フォーラム・丸の内」方面へ", desc: "八重洲側ではなく【丸の内側】の改札を出て地下通路を進むと、地上に出ず二重橋前駅・明治安田ビル・丸の内二重橋ビルへ直結！" },
+          { color: "#059669", badge: "1階受付集合", station: "明治安田生命ビル（9:40/12:40） / 丸の内二重橋ビル（10:00）", desc: "両ビルは皇居のお堀（馬場先濠）沿いに隣り合って建っています。" }
+        ],
+        carsDetail: [
+          { num: "1〜3号車", label: "有楽町・丸の内側", note: "★丸の内口最寄", isBest: true },
+          { num: "4〜7号車", label: "中間車両", note: "八重洲連絡通路側" },
+          { num: "8〜10号車", label: "蘇我・舞浜寄り", note: "後方車両" }
+        ],
+        carsNote: "※東京駅では進行方向一番前（1号車寄り）に乗ると「京葉地下丸の内口」改札の目の前に出られます。",
+        logic: "【なぜ京葉線東京駅が逆に便利なのか？】\n京葉線の東京駅ホームは「有楽町・丸の内南側」の地下にあるため、丸の内2丁目（明治安田生命ビル）と丸の内3丁目（監査法人トーマツ＝丸の内二重橋ビル）にとっては、実はJR山手線の東京駅よりもずっと近い位置にあります！",
+        fare: "・運賃：IC 230円（舞浜 ➔ 東京）\n・所要時間：電車約15分＋地下徒歩約8分＝計約25分",
+        trap: "🚨 明治安田生命は研修開始20分前集合（午前9:40／午後12:40）です！またメディア取材が入る可能性があるため服装・身だしなみを整えておくこと。\n⏰ 【遅刻ゼロ出発目安】午前班はホテル発 8:25厳守（9:40集合）。\n🛡️ 【遅延迂回】京葉線が強風で止まったら、舞浜駅南口から路線バスで「浦安駅（東西線）」へ逃げ、大手町駅で下車すれば地下通路で丸の内・二重橋前へ直結！",
+        service: "・終了後は東京駅丸の内・有楽町・銀座・皇居外苑が目の前です。",
+        nav: "明治安田生命ビル"
+      },
+      {
+        id: "dk_route_nihonbashi", mode: "tokyo", subCat: "dorikamu_corp", icon: "💊",
+        name: "【中外製薬・西日本シティ銀行】舞浜 ➔ 日本橋・三越前駅",
+        tag: "🚆 ドリカム企業（日本橋エリア）",
+        cars: "10両 10両", carsSub: "JR京葉線➔東西線/銀座線",
+        platform: "舞浜 ➔ 東京（徒歩）or 茅場町乗換", platformSub: "⏰ 中外 10:00/13:00・西日本シティ要確認",
+        equip: "銀座線1000系 / 東西線15000系", equipSub: "日本橋駅B9直結 / 三越前駅直結",
+        images: ["images/銀座線1000.jpg", "images/東西線15000.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 八丁堀駅（13分）または東京駅（15分）", desc: "【中外製薬（三越前）】は東京駅日本橋口から徒歩9分（または銀座線三越前駅直結）。【西日本シティ銀行（日本橋）】は八丁堀➔茅場町（日比谷線）➔日本橋駅（東西線）B9出口直結。" },
+          { color: "#ff9500", badge: "現地ビル入館", station: "日本橋三井タワー12階 / 日鉄日本橋ビル4階", desc: "中外製薬はオフィス用EVで12階受付へ。西日本シティ銀行は4階受付の電話で東京事務所を呼び出す。" }
+        ],
+        logic: "【日本橋エリアの2社は徒歩5分圏内】\n中外製薬（日本橋室町2-1-1 日本橋三井タワー）と西日本シティ銀行（日本橋1-13-1 日鉄日本橋ビル）は、日本橋の橋を挟んで徒歩5分の距離にあります。東京駅八重洲口・日本橋口からも徒歩7〜9分で歩ける距離です。",
+        fare: "・舞浜 ➔ 東京駅（徒歩）：IC 230円（約25分）\n・舞浜 ➔ 八丁堀 ➔ 茅場町 ➔ 日本橋：IC 390円（約25分）",
+        trap: "🚨 西日本シティ銀行は資料の研修時間欄「10:00〜12:00」に対し集合時間欄「12:55」と記載されています。必ず事前に先生または緊急連絡先（080-8969-1624）へ集合時間を確認すること！\n⏰ 【遅刻ゼロ出発目安】午前班はホテル発 8:40厳守（10:00集合）。\n🛡️ 【遅延迂回】京葉線が止まったら、舞浜駅南口バスで「浦安駅（東西線）」へ乗れば、日本橋駅・大手町駅（三越前隣接）へ乗り換えなし1本で直行できます！",
+        service: "・コレド室町や日本橋高島屋、東京駅一番街が近く、ランチに困りません。",
+        nav: "日本橋三井タワー"
+      },
+      {
+        id: "dk_route_hongo", mode: "tokyo", subCat: "dorikamu_corp", icon: "💻",
+        name: "【日立製作所（東大ラボ）】舞浜 ➔ 本郷三丁目・東大前駅",
+        tag: "🚆 ドリカム企業（文京区本郷）",
+        cars: "10両 6両", carsSub: "JR京葉線➔丸ノ内線/南北線",
+        platform: "舞浜 ➔ 東京 ➔ 本郷三丁目駅", platformSub: "⏰ 午前10:00 / 午後13:00（工学部3号館）",
+        equip: "丸ノ内線2000系 / 南北線9000系", equipSub: "赤門または正門からキャンパス内へ",
+        images: ["images/丸ノ内線2000.jpg", "images/南北線9000.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 東京駅（約15分）", desc: "東京駅まで乗車し、赤いMマークの東京メトロ丸ノ内線へ乗り換え。" },
+          { color: "#f62e36", badge: "丸ノ内線", station: "東京駅 ➔ 本郷三丁目駅（約9分・4駅）", desc: "丸ノ内線（池袋方面）に乗り、本郷三丁目駅下車。本郷通りを北へ徒歩約8分で東大赤門・正門。" },
+          { color: "#0284c7", badge: "東大構内移動", station: "東京大学 工学部3号館 103号室（日立東大ラボ）", desc: "正門を入って左手（工学部エリア）にある「工学部3号館」1階の103号室へ。" }
+        ],
+        logic: "【東京大学本郷キャンパス内の移動時間に注意】\n東京大学本郷キャンパスは東京ドーム約12個分の広さがあり、駅に着いてから建物にたどり着くまで10〜15分かかります。10:00集合なら9:35、13:00集合なら12:35には本郷三丁目駅（または南北線・東大前駅）に着くように行動してください。",
+        fare: "・運賃：IC 410円（舞浜 ➔ 東京 ➔ 本郷三丁目）\n・所要時間：約45〜50分（キャンパス内徒歩含む）",
+        trap: "⚠️ 活動紹介は「日立〈京大〉ラボ」ですが、研修会場は東京大学本郷キャンパス内の「日立〈東大〉ラボ（工学部3号館103号室）」です。キャンパスを間違えないこと！\n⏰ 【遅刻ゼロ出発目安】午前班はホテル発 8:25厳守（10:00集合・キャンパス内徒歩10分考慮）。\n🛡️ 【遅延迂回】丸ノ内線が混む朝は「舞浜➔八丁堀(日比谷線)➔秋葉原/上野」または「大手町(三田線)➔春日駅（東大徒歩8分）」も使えます。",
+        service: "・丸の内・日本橋・四ツ谷（丸ノ内線沿線）から午後の日立製作所へ移動する場合は、丸ノ内線1本で本郷三丁目駅へ直行できます。",
+        nav: "東京大学工学部3号館"
+      },
+      {
+        id: "dk_route_subaru", mode: "tokyo", subCat: "dorikamu_corp", icon: "🚗",
+        name: "【SUBARU 東京事業所】舞浜 ➔ 三鷹駅＋小田急バス（バス必須！）",
+        tag: "🚌 ドリカム企業（三鷹市大沢）",
+        cars: "10両 ＋ 路線バス", carsSub: "JR中央線快速＋小田急バス",
+        platform: "舞浜 ➔ 東京 ➔ 三鷹駅南口バス", platformSub: "⏰ 午前10:00 / 午後13:00（バス約18分）",
+        equip: "JR中央線E233系 / 小田急バス", equipSub: "「富士重工前」バス停下車すぐ！",
+        images: ["images/中央線E233.jpg", "images/小田急バス.jpg", "images/京王線8000.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 東京駅（約15分）", desc: "東京駅到着後、オレンジ色の「JR中央線（1・2番線）」ホームへ移動（徒歩約12分）。" },
+          { color: "#f62e36", badge: "JR中央線快速", station: "東京駅 ➔ 三鷹駅（快速・特快で約28〜33分）", desc: "中央線（高尾・立川・武蔵小金井方面）の快速または特別快速に乗車し、三鷹駅下車。" },
+          { color: "#059669", badge: "小田急バス（必須）", station: "三鷹駅南口バス乗り場 ➔ 「富士重工前」下車（約18分）", desc: "三鷹駅南口（7番乗り場等・調布駅北口行き/榊原記念病院行き等）からバスに乗り「富士重工前」下車すぐ！事務本館1階エントランスへ。" }
+        ],
+        logic: "【なぜバス移動が絶対に必要なのか？】\nSUBARU東京事業所（三鷹市大沢3-9-6）は、JR三鷹駅・JR武蔵境駅・京王線調布駅のちょうど真ん中（野川公園・調布飛行場の隣）にあり、どの駅からも徒歩だと40分以上かかります。必ず三鷹駅南口（または調布駅北口）から小田急バスに乗ってください。",
+        fare: "・運賃：JR（舞浜➔三鷹）IC 660円 ＋ 小田急バス IC 230円 ＝ 計890円\n・所要時間：約1時間25分〜1時間35分（バス渋滞考慮）",
+        trap: "🚨 朝の三鷹駅南口バスは道路渋滞で遅れることがあります！午前枠（10:00集合）は【8:00前に舞浜出発】、午後枠（13:00集合）は【12:10には三鷹駅南口バス停に並ぶ】こと！\n⏰ 【遅刻ゼロ出発目安】午前班は【ホテル発 7:45厳守】（10:00集合・バス渋滞考慮）。\n🛡️ 【遅延迂回・超重要】JR中央線快速は朝の人身事故が最も多い路線です！中央線が止まったら即座に新宿から【京王線（特急・急行）】で「調布駅」へ逃げ、調布駅北口から小田急バス（約15分・富士重工前下車）に切り替えてください！",
+        service: "・バス停名は旧社名の「富士重工前」です。降車ボタンを押す目安にしてください。",
+        nav: "東京都三鷹市大沢3-9-6"
+      },
+      {
+        id: "dk_route_skeb", mode: "tokyo", subCat: "dorikamu_corp", icon: "🎨",
+        name: "【株式会社スケブ】舞浜 ➔ 秋葉原駅（10:00/13:00集合・黒いドア目印）",
+        tag: "🚆 ドリカム企業（秋葉原）",
+        cars: "10両 7両", carsSub: "JR京葉線➔日比谷線バイパス",
+        platform: "舞浜 ➔ 八丁堀 ➔ 秋葉原駅", platformSub: "⏰ 午前10:00 / 午後13:00（徒歩2分）",
+        equip: "メトロ13000系 / 山手線E235系", equipSub: "グランヴィスタ神田練塀町1910号室",
+        images: ["images/日比谷線13000.jpg", "images/山手線E235.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 八丁堀駅（約13分）", desc: "東京駅の1つ手前「八丁堀駅」で下車。" },
+          { color: "#b5b5ac", badge: "日比谷線", station: "八丁堀駅 ➔ 秋葉原駅（約8分・4駅）", desc: "日比谷線（北千住方面）で秋葉原駅へ。2番出口（昭和通り北側）から徒歩2分。" },
+          { color: "#0284c7", badge: "入館目印", station: "住友不動産秋葉原駅前ビル 北東の「黒いドア」", desc: "「Skeb」の消火栓標識広告が目印の黒いドアから入り、インターホンで「1910」を押して19階へ。" }
+        ],
+        logic: "【八丁堀バイパスで乗り換え時間1/5】\n東京駅まで行って山手線・京浜東北線に乗り換えると20分近く歩きますが、八丁堀駅で日比谷線に乗り換えれば秋葉原駅までわずか20分台で到着します。",
+        fare: "・運賃：IC 390円（舞浜 ➔ 八丁堀 ➔ 秋葉原）\n・所要時間：約30分",
+        trap: "⚠️ ビル名は「住友不動産秋葉原駅前ビル（グランヴィスタ神田練塀町）」で、メインのオフィスエントランスではなく【建物北東の黒いドア】が入口です！\n⏰ 【遅刻ゼロ出発目安】午前班はホテル発 8:40厳守（10:00集合）。\n🛡️ 【遅延迂回】JR山手線・京浜東北線が止まっていても、東京メトロ日比谷線「秋葉原駅」や銀座線「末広町駅」から徒歩数分で到達できます。",
+        service: "・秋葉原駅のすぐ横なので、研修後の自由行動・ランチにそのまま直結します。",
+        nav: "住友不動産秋葉原駅前ビル"
+      },
+      {
+        id: "dk_route_shimbashi", mode: "tokyo", subCat: "dorikamu_corp", icon: "🤝",
+        name: "【合同会社ミツイ・消防環境NW】舞浜 ➔ 御成門・内幸町・新橋駅",
+        tag: "🚆 ドリカム企業（新橋・御成門）",
+        cars: "10両 6両", carsSub: "京葉線➔日比谷線/三田線/銀座線",
+        platform: "舞浜 ➔ 八丁堀 ➔ 日比谷(三田線) or 新橋", platformSub: "⏰ 10:00集合（ミツイ午後13:00もあり）",
+        equip: "都営三田線6500形 / 銀座線1000系", equipSub: "御成門A4徒歩2分 / 内幸町徒歩4分",
+        images: ["images/都営三田線6500.jpg", "images/銀座線1000.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 八丁堀駅（約13分）", desc: "八丁堀駅で東京メトロ日比谷線（中目黒方面）に乗り換え。" },
+          { color: "#b5b5ac", badge: "日比谷線", station: "八丁堀駅 ➔ 日比谷駅（約6分・3駅）", desc: "日比谷駅で都営三田線（目黒・日吉方面）に乗り換えると1駅目が【内幸町（消防環境NW）】、2駅目が【御成門（合同会社ミツイ）】！" },
+          { color: "#006ab6", badge: "都営三田線", station: "内幸町駅（徒歩4分） / 御成門駅A4出口（徒歩2分）", desc: "JR新橋駅からもどちらも徒歩8〜9分で歩けます（メトロのみで行くなら銀座線「新橋駅」「虎ノ門駅」利用）。" }
+        ],
+        logic: "【都営三田線を使うと現地目の前に出られる】\nJR新橋駅から歩くと10分近くかかりますが、日比谷駅から都営三田線に2〜4分乗れば「内幸町駅」「御成門駅」の出口から徒歩2〜4分で到着します。",
+        fare: "・舞浜 ➔ 八丁堀 ➔ 日比谷 ➔ 御成門：IC 550円（約32分）\n・舞浜 ➔ 東京 ➔ 新橋（JRのみ）：IC 230円（約25分＋徒歩9分）",
+        trap: "⚠️ 合同会社ミツイの集合場所は店舗前の【セブンイレブン御成門駅北店】です。消防環境ネットワークは【西新橋2-18-2 NKKビル4階（古賀先生引率）】です。\n⏰ 【遅刻ゼロ出発目安】午前班はホテル発 8:35厳守（10:00集合）。\n🛡️ 【遅延迂回】JR線が止まっていても、東京メトロ日比谷線・銀座線・都営三田線・都営浅草線の4路線が集中するエリアなので地下鉄だけで確実に到着できます。",
+        service: "・東京タワー・増上寺・新橋駅周辺がすぐ近くです。",
+        nav: "セブンイレブン御成門駅北店"
+      },
+      {
+        id: "dk_route_akabane", mode: "tokyo", subCat: "dorikamu_corp", icon: "🏘️",
+        name: "【URまちとくらしのミュージアム】舞浜 ➔ 赤羽駅（10:00集合）",
+        tag: "🚆 ドリカム施設（北区赤羽台）",
+        cars: "10両 15両", carsSub: "京葉線➔上野東京ライン/京浜東北",
+        platform: "舞浜 ➔ 東京 ➔ 赤羽駅西口（徒歩8分）", platformSub: "⏰ 10:00集合（受付で学校名を伝える）",
+        equip: "上野東京ラインE231系 / E233系", equipSub: "東京〜赤羽は上野東京ラインで2駅16分！",
+        images: ["images/上野東京ラインE231.jpg", "images/京浜東北線E233.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 東京駅（約15分）", desc: "東京駅到着後、JR上野東京ライン（7・8番線）または京浜東北線（3番線）へ移動。" },
+          { color: "#ff6600", badge: "JR上野東京ライン", station: "東京駅 ➔ 上野 ➔ 尾久 ➔ 赤羽駅（約16分・3駅）", desc: "宇都宮線・高崎線直通の「上野東京ライン」なら東京駅からわずか3駅16分で赤羽駅に到着（京浜東北線だと23分）。" },
+          { color: "#0284c7", badge: "赤羽駅西口", station: "赤羽駅「西口」 ➔ 徒歩約8分でミュージアム到着", desc: "西口を出て坂道を上がった赤羽台団地跡地にあります。" }
+        ],
+        logic: "【別ルート：新木場経由・JR埼京線直通も使える】\n舞浜 ➔ 新木場 ➔（りんかい線・埼京線直通）➔ 赤羽駅というルートも乗り換え1回・45分で到着します。東京駅の乗り換えが不安な班は新木場ルートも有力です。",
+        fare: "・舞浜 ➔ 東京 ➔ 赤羽（JRのみ）：IC 410円（約45分）",
+        trap: "⚠️ 質問は「ミュージアムで働く方向け」のみ可能で、UR都市機構本体への質問は不可となっています。\n⏰ 【遅刻ゼロ出発目安】ホテル発 8:30厳守（10:00集合）。\n🛡️ 【遅延迂回】JR上野東京ラインが止まったら「舞浜➔新木場(りんかい線・埼京線直通)➔赤羽」または「大手町(南北線)➔赤羽岩淵駅（徒歩10分）」へ即切替！",
+        service: "・赤羽駅はJR4路線が交差するハブ駅なので、終了後は池袋・新宿・上野・東京どこへでも15〜20分で出られます。",
+        nav: "URまちとくらしのミュージアム"
+      },
+      {
+        id: "dk_route_osaki", mode: "tokyo", subCat: "dorikamu_corp", icon: "🥫",
+        name: "【東洋製罐グループ】舞浜 ➔ 大崎駅（10:00集合・新木場直通ルート）",
+        tag: "🚆 ドリカム企業（大崎・新原先生引率）",
+        cars: "10両 10両", carsSub: "JR京葉線➔りんかい線直通",
+        platform: "舞浜 ➔ 新木場 ➔ 大崎駅東口（徒歩5分）", platformSub: "⏰ 10:00集合（※タイムカプセル小物持参）",
+        equip: "りんかい線70-000形 / JR E233系", equipSub: "新木場乗換1回・東京駅を通らず直行！",
+        images: ["images/りんかい線70000.jpg", "images/山手線E235.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 新木場駅（約6分・2駅）", desc: "東京駅まで行かず、2駅目の新木場駅で下車。" },
+          { color: "#00a650", badge: "りんかい線", station: "新木場駅 ➔ 大崎駅（約18分・乗り換えなし）", desc: "りんかい線（大崎・埼京線直通・新宿/川越方面行き）に乗れば、お台場・天王洲アイルを抜けて大崎駅まで1本！" },
+          { color: "#0284c7", badge: "大崎駅東口", station: "大崎フォレストビルディング 1階ミュージアム正面", desc: "大崎駅東口から歩行者デッキ経由で徒歩約5分（新原先生引率）。" }
+        ],
+        logic: "【りんかい線（新木場➔大崎）が最適なルートである理由】\n東京駅経由で山手線に乗ると、東京駅の京葉線ホームから15分歩いた上に山手線で15分かかります。新木場駅から「りんかい線」を使えば、大崎駅までわずか18分で直結します！",
+        fare: "・運賃：IC 570円（舞浜 ➔ 新木場 ➔ 大崎）\n・所要時間：約32分",
+        trap: "🚨 【持ち物注意】タイムカプセル制作のため「写真や小物（10cm×6.5cm以内・食べ物不可）」を必ず持参すること！\n⏰ 【遅刻ゼロ出発目安】ホテル発 8:40厳守（10:00集合）。\n🛡️ 【遅延迂回】JR山手線が止まっていても「舞浜➔新木場➔りんかい線➔大崎駅」ならJR山手線を使わずに大崎駅へ直結します！",
+        service: "・大崎駅からは山手線で渋谷（9分）・原宿（11分）・品川（3分）、りんかい線でお台場（10分）へ直結します。",
+        nav: "大崎フォレストビルディング"
+      },
+      {
+        id: "dk_route_shinagawa", mode: "tokyo", subCat: "dorikamu_corp", icon: "🐈‍⬛",
+        name: "【クロネコヤマト・NGP】舞浜 ➔ 品川駅港南口（10:00集合）",
+        tag: "🚆 ドリカム企業（品川港南エリア）",
+        cars: "10両 11両", carsSub: "JR京葉線➔山手線/京浜東北/上野東京",
+        platform: "舞浜 ➔ 東京 ➔ 品川駅「港南口（東口）」", platformSub: "⏰ 10:00集合（和崎先生 / 柿薗先生引率）",
+        equip: "山手線E235系 / 上野東京ライン", equipSub: "品川駅港南口から徒歩7〜10分",
+        images: ["images/東海道線E231.jpg", "images/山手線E235.jpg", "images/京浜東北線E233.jpg", "images/都営浅草線5500.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 東京駅（約15分）", desc: "東京駅到着後、JR山手線（5番線）・京浜東北線（6番線）・東海道線（9・10番線）へ移動。" },
+          { color: "#9acd32", badge: "JR東海道線/山手線", station: "東京駅 ➔ 品川駅（東海道線8分 / 山手線11分）", desc: "東海道線・上野東京ラインなら新橋の次が品川（わずか2駅・8分）。" },
+          { color: "#0284c7", badge: "品川駅「港南口」", station: "サウスポート品川4F（NGP） / ヤマト港南ビル2F（クロネコ）", desc: "必ず「港南口（東口・新幹線口側）」へ出ること！2社は徒歩2分の隣同士の区画にあります。" }
+        ],
+        logic: "【別ルート：新木場➔大井町➔品川も使える】\n東京駅での乗り換えを避けたい場合は「舞浜 ➔ 新木場 ➔（りんかい線）➔ 大井町 ➔（JR京浜東北線1駅）➔ 品川」でも約35分で到着します。",
+        fare: "・舞浜 ➔ 東京 ➔ 品川（JRのみ）：IC 320円（約35〜40分）",
+        trap: "🚨 品川駅の「高輪口（西口）」に出てしまうと線路の反対側で10分以上ロスします！必ず【港南口（東口）】に出ること！\n⏰ 【遅刻ゼロ出発目安】ホテル発 8:35厳守（10:00集合）。\n🛡️ 【遅延迂回】JR線が止まったら「舞浜➔八丁堀(日比谷線)➔東銀座(都営浅草線・京急直通)➔品川駅」の地下鉄ルートで品川へ到達可能！",
+        service: "・クロネコヤマトは2F総合受付で学校名を告げる、NGPはサウスポート品川4Fエレベーターを出てすぐです。",
+        nav: "クロネコヤマトミュージアム"
+      },
+      {
+        id: "dk_route_kasai", mode: "tokyo", subCat: "dorikamu_corp", icon: "🚛",
+        name: "【菱幸運輸 葛西ロジスティック】舞浜 ➔ 葛西臨海公園駅（京葉線1駅！）",
+        tag: "🚆 ドリカム企業（江戸川区臨海町）",
+        cars: "10両編成", carsSub: "JR京葉線 わずか1駅3分！",
+        platform: "舞浜駅 2番線 ➔ 葛西臨海公園駅", platformSub: "⏰ 10:00集合（中村先生引率・徒歩15分）",
+        equip: "JR京葉線 E233系5000番台", equipSub: "※「快速」は通過するので各停に乗車！",
+        images: ["images/京葉線E233.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線（各停）", station: "舞浜駅 2番線 ➔ 葛西臨海公園駅（1駅・約3分）", desc: "舞浜駅から東京方面の「各駅停車（または武蔵野線直通）」に乗り、1駅目の葛西臨海公園駅で下車。" },
+          { color: "#059669", badge: "徒歩 / 路線バス", station: "葛西臨海公園駅 ➔ 臨海町4-3-1-10（徒歩約15分）", desc: "環七通りを北上し、駐車スペース奥の事務所入り口へ（中村先生引率）。" }
+        ],
+        logic: "【全訪問先の中でホテルから最も近い！】\n舞浜駅の隣駅（江戸川を渡ってすぐ）なので、朝の移動時間は全班の中で最も短く済みます。11:00に研修が終了するため、その後は京葉線でお台場（新木場経由）や都心へ移動して丸一日自由行動を楽しめます。",
+        fare: "・運賃：IC 146円（舞浜 ➔ 葛西臨海公園）\n・所要時間：電車3分＋徒歩15分＝約20分",
+        trap: "🚨 JR京葉線の「快速（東京行き）」は葛西臨海公園駅を通過します！必ず【各駅停車】または【武蔵野線直通】に乗ること！\n⏰ 【遅刻ゼロ出発目安】ホテル発 9:05厳守（10:00集合・徒歩15分考慮）。\n🛡️ 【遅延迂回】京葉線が強風で止まったら、舞浜駅南口から路線バス（東京ベイシティバス）で葛西臨海公園駅・葛西駅方面へ直接脱出できます。",
+        service: "・駐車スペースの奥にある事務所入り口を開けて、学校名と企業訪問に来た旨を伝えます。",
+        nav: "東京都江戸川区臨海町4-3-1-10"
+      },
+      {
+        id: "dk_route_yotsuya", mode: "tokyo", subCat: "dorikamu_corp", icon: "🛂",
+        name: "【出入国在留管理庁（FRESC）】舞浜 ➔ 四ツ谷駅（10:00集合・四ッ谷タワー）",
+        tag: "🚆 ドリカム官公庁（四ツ谷・筒井先生引率）",
+        cars: "10両 10両", carsSub: "JR京葉線➔JR中央線快速",
+        platform: "舞浜 ➔ 東京 ➔ 四ツ谷駅（四ッ谷口）", platformSub: "⏰ 10:00集合（四ッ谷タワー13階）",
+        equip: "JR中央線E233系 / 丸ノ内線2000系", equipSub: "四ツ谷駅前の超高層ビル「コモレ四谷」",
+        images: ["images/中央線E233.jpg", "images/丸ノ内線2000.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 東京駅（約15分）", desc: "東京駅到着後、オレンジ色の「JR中央線（1・2番線）」または「丸ノ内線（荻窪・新宿方面）」へ乗り換え。" },
+          { color: "#f62e36", badge: "JR中央線快速", station: "東京駅 ➔ 神田 ➔ 御茶ノ水 ➔ 四ツ谷駅（約10分・3駅）", desc: "中央線快速なら東京駅から3駅約10分で四ツ谷駅に到着！" },
+          { color: "#0284c7", badge: "四ッ谷タワー13階", station: "外国人在留支援センター（FRESC）総合案内", desc: "四ツ谷口を出てすぐ目の前の「コモレ四谷（四ッ谷タワー）」13階総合案内で学校名を告げ、在留支援課総括係を呼ぶ。" }
+        ],
+        logic: "【JR中央線快速と丸ノ内線のどちらでも行ける】\n四ツ谷駅はJR中央線快速と東京メトロ丸ノ内線の両方が停車します。舞浜からJRだけで行くなら中央線快速（IC 320円）が運賃も安くホームも地上なので分かりやすいです。",
+        fare: "・舞浜 ➔ 東京 ➔ 四ツ谷（JRのみ）：IC 320円（約38分）",
+        trap: "⚠️ 四ツ谷駅は麹町口・赤坂口・四ツ谷口がありますが、地上に出てすぐ目の前の新しいガラス張り超高層ビル（コモレ四谷）が四ッ谷タワーです。\n⏰ 【遅刻ゼロ出発目安】ホテル発 8:35厳守（10:00集合）。\n🛡️ 【遅延迂回】JR中央線が人身事故で止まったら、東京駅から【東京メトロ丸ノ内線】または永田町から【東京メトロ南北線】で四ツ谷駅へ迂回可能！",
+        service: "・ビル1〜2階に飲食店・カフェが充実しており、新宿・東京・赤坂見附へも数分で移動できます。",
+        nav: "四ッ谷タワー FRESC"
+      },
+      {
+        id: "dk_route_gaienmae", mode: "tokyo", subCat: "dorikamu_corp", icon: "✨",
+        name: "【株式会社ベルタ】舞浜 ➔ 外苑前駅（10:00集合・3番出口道順ガイド）",
+        tag: "🚆 ドリカム企業（北青山・松本先生引率）",
+        cars: "10両 6両", carsSub: "京葉線➔日比谷線➔銀座線",
+        platform: "舞浜 ➔ 八丁堀 ➔ 銀座 ➔ 外苑前駅", platformSub: "⏰ 10:00集合（青山ビル5階）",
+        equip: "銀座線1000系（レモンイエロー）", equipSub: "外苑前駅「3番出口」から徒歩3分",
+        images: ["images/銀座線1000.jpg", "images/日比谷線13000.jpg", "images/半蔵門線18000.jpg", "images/半蔵門線8000.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 八丁堀駅（約13分）", desc: "八丁堀駅で日比谷線（中目黒方面）に乗り換え。" },
+          { color: "#b5b5ac", badge: "日比谷線➔銀座線", station: "八丁堀駅 ➔ 銀座駅（約4分） ➔ 外苑前駅（約11分）", desc: "銀座駅でオレンジ色の「東京メトロ銀座線（渋谷行き）」に乗り換え、外苑前駅下車。" },
+          { color: "#ff9500", badge: "3番出口からの道順", station: "外苑前3番出口 ➔ 横断歩道渡る ➔ 青山グランドホテル右折 ➔ アクタス5階", desc: "右側に家具屋「ACTUS（アクタス）」がある青山ビルの5階エレベーター前で「橋口」様を呼び出す。" }
+        ],
+        logic: "【銀座駅での日比谷線➔銀座線乗換は超スムーズ】\n東京駅経由（丸ノ内線➔赤坂見附➔銀座線）でも行けますが、八丁堀➔銀座➔外苑前の方が歩く距離が少なく、銀座線の改札も分かりやすいです。",
+        fare: "・舞浜 ➔ 八丁堀 ➔ 銀座 ➔ 外苑前：IC 440円（約38分）",
+        trap: "⚠️ 住所（北青山2-12-28）をGoogleマップに入れると関連会社の「ベビレンタ」と表示されますが、同じビルですのでそのまま5階へ上がってください。\n⏰ 【遅刻ゼロ出発目安】ホテル発 8:35厳守（10:00集合）。\n🛡️ 【遅延迂回】東京メトロ銀座線「外苑前駅」のほか、半蔵門線・大江戸線「青山一丁目駅」からも徒歩5分で到着できます。",
+        service: "・外苑前からは原宿・表参道・渋谷まで歩いて行ける距離です（松本先生引率）。",
+        nav: "東京都港区北青山2-12-28"
+      },
+
+      // =======================================================================
+      // 3. 午前 ➔ 午後「訪問先ハシゴ移動」専用ルート（4パターン）
+      // =======================================================================
+      {
+        id: "relay_to_hongo", mode: "tokyo", subCat: "relay", isRelay: true,
+        name: "🔄 【ハシゴ移動①】午前の都心研修 ➔ 午後の日立製作所（東大ラボ・13:00）",
+        tag: "🔄 午前→午後 企業間移動",
+        cars: "6両 / 8両", carsSub: "丸ノ内線 / 南北線 / 大江戸線",
+        platform: "東京・大手町・赤坂見附・四ツ谷 ➔ 本郷三丁目", platformSub: "⏰ 12:35には赤門・正門に到着すること！",
+        equip: "丸ノ内線2000系 / 南北線9000系", equipSub: "丸ノ内線1本で東大本郷へ直通",
+        images: ["images/丸ノ内線2000.jpg", "images/南北線9000.jpg"],
+        steps: [
+          { color: "#f62e36", badge: "丸ノ内線ルート", station: "丸の内(東京)・日本橋(大手町)・四ツ谷・赤坂見附 ➔ 本郷三丁目駅", desc: "東京メトロ丸ノ内線（池袋行き）に乗れば乗り換えなしで本郷三丁目駅へ直行（約9〜15分）。" },
+          { color: "#00ac9b", badge: "南北線ルート", station: "四ツ谷・永田町・飯田橋・赤羽岩淵 ➔ 東大前駅", desc: "四ツ谷（出入国在留管理庁）や赤羽（UR）から向かう場合は、南北線「東大前駅」が工学部3号館に最も近い！" },
+          { color: "#0284c7", badge: "昼食＆入構", station: "12:15までに昼食完了 ➔ 東京大学工学部3号館103号室（13:00）", desc: "東大構内が広いため、本郷三丁目駅周辺で早めにランチを済ませ12:40にはキャンパスへ入ること。" }
+        ],
+        logic: "【午後の日立製作所（13:00集合）への鉄則】\n午前の研修が11:30〜12:00に終わってから昼食をとると時間がタイトになります。移動先の「本郷三丁目駅」または「東大前駅」まで先に移動してから、駅前のファストフードや学食で昼食をとるのが遅刻ゼロの鉄則です。",
+        fare: "・東京・大手町・四ツ谷 ➔ 本郷三丁目/東大前：IC 178円（約9〜15分）",
+        trap: "⚠️ 南北線「東大前駅」の1番出口を出ると、工学部3号館のすぐ裏の農学部・正門エリアに出られるため、本郷三丁目駅よりも徒歩時間が半分で済みます！",
+        service: "・13:00〜15:00の研修終了後は、上野・秋葉原・東京ドームシティへ徒歩や地下鉄で10分以内に移動できます。",
+        nav: "東京大学工学部3号館"
+      },
+      {
+        id: "relay_to_subaru", mode: "tokyo", subCat: "relay", isRelay: true,
+        name: "🔄 【ハシゴ移動②】午前の都心研修 ➔ 午後のSUBARU（三鷹・13:00集合）",
+        tag: "🔄 午前→午後 企業間移動",
+        cars: "10両 ＋ バス", carsSub: "JR中央線快速＋小田急バス",
+        platform: "東京・御茶ノ水・四ツ谷・新宿 ➔ 三鷹駅南口バス", platformSub: "🚨 12:10には三鷹駅南口バス停に並ぶ！",
+        equip: "JR中央線E233系 / 小田急バス", equipSub: "三鷹駅南口からバス約18分",
+        images: ["images/中央線E233.jpg", "images/小田急バス.jpg"],
+        steps: [
+          { color: "#f62e36", badge: "JR中央線快速", station: "東京・神田・御茶ノ水・四ツ谷・新宿 ➔ 三鷹駅（約14〜30分）", desc: "午前の研修が終わったら即座にJR中央線快速（立川・高尾方面）へ飛び乗る！新宿から三鷹までは特別快速で10分、快速で14分。" },
+          { color: "#059669", badge: "三鷹駅南口バス", station: "12:10発前後の小田急バス ➔ 「富士重工前」下車（12:35頃着）", desc: "三鷹駅南口のバス乗り場（調布駅北口行き・榊原記念病院行き等）から乗車。13:00に事務本館1階エントランス集合。" }
+        ],
+        logic: "【午前の都心➔午後のSUBARUは全ハシゴパターン中最難関】\n午前の研修が12:00に終わる場合、東京駅から三鷹駅まで電車で30分＋バスで20分＝移動だけで最低55分かかります！ゆっくりお店に入ってランチを食べる時間はないため、駅ナカでおにぎり・サンドイッチを買って電車待ちや移動の合間に食べるのが現実的です。",
+        fare: "・東京 ➔ 三鷹（JR）：IC 406円 ＋ 小田急バス IC 230円 ＝ 636円",
+        trap: "🚨 【最優先警告】12:00に午前の企業を出たら1分も無駄にせず中央線快速に乗ること！三鷹駅南口バス停に12:15までに着かないと13:00集合に間に合わなくなるリスクがあります。",
+        service: "・京王線「調布駅」北口からも「富士重工前」行きの小田急バス（約15分）が出ています。",
+        nav: "三鷹駅 南口"
+      },
+      {
+        id: "relay_to_ochiai", mode: "tokyo", subCat: "relay", isRelay: true,
+        name: "🔄 【ハシゴ移動③】午前の都心研修 ➔ 午後の歌野晶午さん（上落合・13:00）",
+        tag: "🔄 午前→午後 企業間移動",
+        cars: "10両 / 8両", carsSub: "東西線 / 大江戸線 / 総武線",
+        platform: "大手町・九段下・新宿 ➔ 落合駅 / 中井駅", platformSub: "⏰ 13:00集合（インターホン203号室）",
+        equip: "東西線15000系 / 大江戸線12-600形", equipSub: "落合駅・中井駅どちらからも徒歩5分",
+        images: ["images/東西線15000.jpg", "images/大江戸線12600.jpg", "images/総武線E231.jpg"],
+        steps: [
+          { color: "#009bbf", badge: "東西線ルート", station: "日本橋・大手町・竹橋・九段下・飯田橋・高田馬場 ➔ 落合駅（約15分）", desc: "東京駅・日本橋・丸の内エリアからなら大手町駅・日本橋駅から東西線1本で落合駅へ。" },
+          { color: "#b6007a", badge: "大江戸線ルート", station: "汐留・大門・六本木・新宿西口・東中野 ➔ 中井駅（約15分）", desc: "新橋・汐留・六本木・新宿エリアからなら都営大江戸線1本で中井駅へ。" },
+          { color: "#f9c700", badge: "JR総武線ルート", station: "秋葉原・御茶ノ水・四ツ谷・新宿 ➔ 東中野駅（徒歩約9分）", desc: "JR総武線各駅停車（黄色い電車）の「東中野駅」西口からも北へ徒歩約9分で到着します。" }
+        ],
+        logic: "【3路線（東西線・大江戸線・JR総武線）に囲まれた好アクセス地】\n上落合2丁目は3つの路線が使えるため、都心のどこで午前の研修を受けていても20〜30分で移動可能です。",
+        fare: "・都心各駅 ➔ 落合 / 中井 / 東中野：IC 167円〜220円（約15〜25分）",
+        trap: "⚠️ 13:00ちょうどに203号室のインターホンを押すため、12:50にはマンション前に着いて質問メモの最終確認をしておきましょう。",
+        service: "・高田馬場駅・中野駅・東中野駅周辺には学生向けの安くて早いランチ店が豊富です。",
+        nav: "東京都新宿区上落合2-26-29"
+      },
+      {
+        id: "relay_to_central_pm", mode: "tokyo", subCat: "relay", isRelay: true,
+        name: "🔄 【ハシゴ移動④】午前の研修 ➔ 午後の明治安田・中外・スケブ・ミツイ",
+        tag: "🔄 午前→午後 企業間移動",
+        cars: "6両〜11両", carsSub: "山手線 / 銀座線 / 三田線 / 日比谷線",
+        platform: "都心各駅 ➔ 東京・三越前・秋葉原・御成門", platformSub: "⏰ 明治安田12:40 / 他3社13:00集合",
+        equip: "山手線E235系 / 銀座線1000系", equipSub: "都心ループ移動（所要10〜20分）",
+        images: ["images/山手線E235.jpg", "images/銀座線1000.jpg"],
+        steps: [
+          { color: "#0284c7", badge: "➔ 明治安田(12:40)", station: "東京駅・二重橋前駅 ➔ 明治安田生命ビル1階受付", desc: "研修開始20分前の【12:40集合】なので、11:30〜12:15の間に昼食を済ませて丸の内へ向かうこと。" },
+          { color: "#ff9500", badge: "➔ 中外製薬(13:00)", station: "銀座線・半蔵門線「三越前駅」直結 ➔ 日本橋三井タワー12階", desc: "新橋・外苑前・渋谷方面からなら銀座線1本で三越前駅に直結します。" },
+          { color: "#b5b5ac", badge: "➔ スケブ(13:00)", station: "JR山手線・京浜東北線・日比谷線「秋葉原駅」徒歩2分", desc: "上野・東京・品川・新橋・大崎からJR1本で秋葉原駅へ。北東の黒いドアから1910号室へ。" },
+          { color: "#006ab6", badge: "➔ ミツイ(13:00)", station: "都営三田線「御成門駅」A4徒歩2分 / JR「新橋駅」徒歩9分", desc: "セブンイレブン御成門駅北店に13:00集合。" }
+        ],
+        logic: "【都心4社への午後移動は「移動15分＋ランチ45分」が黄金比】\nいずれも山手線・銀座線・日比谷線の圏内にあるため移動時間は10〜20分程度です。午前の訪問先周辺または午後の最寄り駅周辺で、12:30頃までに昼食を終えるスケジュールを組めば余裕で到着できます。",
+        fare: "・都心区間移動：IC 146円〜209円（約10〜20分）",
+        trap: "🚨 午後の明治安田生命だけは集合時間が【12:40】です（他の13:00集合企業より20分早いので要注意！）。",
+        service: "・4社とも15:00に研修が終了するため、終了後はそのまま渋谷・原宿・浅草・東京駅などで自由行動を楽しめます。",
+        nav: "東京駅"
+      },
+
+      // =======================================================================
+      // 4. ドリカム研修【先生引率6コース】アクセス（既存維持）
+      // =======================================================================
+      {
+        id: "dori1", mode: "tokyo", subCat: "dorikamu_course", icon: "🐟",
+        name: "ドリカムコース①：豊洲市場（食・物流コース / 牟田先生）", tag: "🚆 ドリカム引率コース",
+        cars: "6両 10両", carsSub: "有楽町線・ゆりかもめ", platform: "舞浜 ➔ 新木場 ➔ 豊洲 ➔ 市場前", platformSub: "所要時間約35分（9:30〜11:30）",
+        equip: "ゆりかもめ7300系/7500系", equipSub: "全自動無人運転・展望席あり",
+        images: ["images/ゆりかもめ7300.jpg", "images/ゆりかもめ7500.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 新木場駅（約6分）", desc: "東京方面の電車に乗り、2駅目の新木場駅で下車。" },
+          { color: "#c1a470", badge: "有楽町線", station: "新木場駅 ➔ 豊洲駅（約5分）", desc: "東京メトロ有楽町線（和光市方面）に乗り換え、2駅目の豊洲駅で下車。" },
+          { color: "#00a0e9", badge: "ゆりかもめ", station: "豊洲駅 ➔ 市場前駅（約3分）", desc: "一度地上デッキへ上がり、ゆりかもめ（新橋行き）で2駅目の「市場前駅」へ。改札から市場デッキ直結。" }
+        ],
+        carsDetail: [], fare: "・運賃: 約420円（ICカード）\n・所要時間: 約35分",
+        trap: "⚠️ 豊洲駅での「東京メトロ有楽町線 ➔ ゆりかもめ」の乗り換えは一度改札を出て地上ペデストリアンデッキへ上がります。",
+        service: "・ゆりかもめは先頭車両が展望席になっており、東京湾の景色が見渡せます。",
+        nav: "豊洲市場"
+      },
+      {
+        id: "dori2", mode: "tokyo", subCat: "dorikamu_course", icon: "🏛️",
+        name: "ドリカムコース②：国会議事堂・迎賓館（政治・外交 / 吉田先生）", tag: "🚆 ドリカム引率コース",
+        cars: "10両 6両", carsSub: "JR京葉線➔丸ノ内線", platform: "舞浜 ➔ 東京 ➔ 国会議事堂前・四ツ谷", platformSub: "所要時間約45分（9:30〜13:00）",
+        equip: "丸ノ内線2000系/02系", equipSub: "赤い車体・サインウェーブ",
+        images: ["images/丸ノ内線2000.jpg", "images/丸ノ内線02.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 東京駅（約15分）", desc: "終点の東京駅（地下4階京葉ホーム）まで乗車。" },
+          { color: "#f62e36", badge: "丸ノ内線", station: "東京駅 ➔ 国会議事堂前駅 / 四ツ谷駅", desc: "丸ノ内線（荻窪・新宿方面）に乗り換え。国会議事堂前は4駅（約7分）、迎賓館最寄りの四ツ谷は6駅（約11分）。" }
+        ],
+        carsDetail: [], fare: "・運賃: 約440円（ICカード）\n・所要時間: 約45分（東京駅での徒歩移動含む）",
+        trap: "⚠️ 東京駅の京葉線から丸ノ内線への乗り換えは徒歩約15分！頭上の「赤いMマーク（丸ノ内線）」だけを追いかけて早歩きで移動すること。",
+        service: "・国会議事堂・迎賓館ともに空港並みの金属探知機・手荷物検査があります。",
+        nav: "迎賓館赤坂離宮"
+      },
+      {
+        id: "dori3", mode: "tokyo", subCat: "dorikamu_course", icon: "🚀",
+        name: "ドリカムコース③：JAXA筑波宇宙センター（宇宙科学 / 鈴木先生）", tag: "🚆 ドリカム引率コース",
+        cars: "6両 10両", carsSub: "つくばエクスプレス(TX)", platform: "八丁堀 ➔ 秋葉原 ➔ つくば駅", platformSub: "所要時間約1時間20分（17:30東京駅帰着）",
+        equip: "TX-3000系/TX-2000系", equipSub: "最高時速130km高速運転",
+        images: ["images/TX3000.jpg", "images/TX2000.jpg"],
+        steps: [
+          { color: "#b5b5ac", badge: "日比谷線", station: "舞浜 ➔ 八丁堀 ➔ 秋葉原駅", desc: "八丁堀駅で日比谷線に乗り換え、秋葉原駅へ。" },
+          { color: "#003399", badge: "つくばエクスプレス", station: "秋葉原駅 ➔ つくば駅（快速45分）", desc: "TX秋葉原駅（地下深いホーム）から必ず【快速】に乗車し、終点つくば駅へ。" },
+          { color: "#059669", badge: "路線バス", station: "つくばセンター ➔ 物質材料研究機構", desc: "駅前のバスターミナルから路線バスで約10分（鈴木先生引率）。" }
+        ],
+        carsDetail: [], fare: "・運賃: 約1,650円\n・所要時間: 約1時間20分",
+        trap: "⚠️ つくばエクスプレスは必ず「快速」に乗ること！普通列車に乗ると20分以上遅れます。帰りは17:30東京駅帰着予定で各自夕食後にホテル帰着。",
+        service: "・TX車内フリーWi-Fi完備。昼食は筑波大学の学食を利用します。",
+        nav: "JAXA筑波宇宙センター"
+      },
+      {
+        id: "dori4", mode: "tokyo", subCat: "dorikamu_course", icon: "💴",
+        name: "ドリカムコース④：貨幣博物館・東証（経済・金融 / 梅田先生）", tag: "🚆 ドリカム引率コース",
+        cars: "10両 7両", carsSub: "JR京葉線➔日比谷線", platform: "舞浜 ➔ 八丁堀 ➔ 茅場町", platformSub: "所要時間約30分（9:30〜12:30）",
+        equip: "メトロ13000系/東武70000型", equipSub: "日比谷線（7両4ドア統一車両）",
+        images: ["images/日比谷線13000.jpg", "images/東武70000.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 八丁堀駅（約13分）", desc: "東京駅の1つ手前「八丁堀駅」で下車。" },
+          { color: "#b5b5ac", badge: "日比谷線", station: "八丁堀駅 ➔ 茅場町駅（1駅・2分）", desc: "日比谷線（北千住方面）で1駅の茅場町駅下車。東京証券取引所まで徒歩約3分。" }
+        ],
+        carsDetail: [], fare: "・運賃: 約390円\n・所要時間: 約30分",
+        trap: "💡 東京駅まで行かず「八丁堀駅」で日比谷線に乗り換えた方が歩く距離が1/10で済みます！※日本銀行の内部見学はできません。",
+        service: "・東証から貨幣博物館（日本橋）までは徒歩約10分です。",
+        nav: "東京証券取引所"
+      },
+      {
+        id: "dori5", mode: "tokyo", subCat: "dorikamu_course", icon: "🦖",
+        name: "ドリカムコース⑤：国立科学博物館（上野 / 岩村先生）", tag: "🚆 ドリカム引率コース",
+        cars: "10両 7両", carsSub: "JR京葉線➔日比谷線", platform: "舞浜 ➔ 八丁堀 ➔ 上野駅", platformSub: "所要時間約35分（9:30〜12:00）",
+        equip: "メトロ13000系/東武70090型", equipSub: "日比谷線上野駅5番出口",
+        images: ["images/日比谷線13000_2.jpg", "images/東武70090.jpg"],
+        steps: [
+          { color: "#c9242f", badge: "JR京葉線", station: "舞浜駅 ➔ 八丁堀駅（約13分）", desc: "八丁堀駅で下車し、日比谷線ホームへ移動。" },
+          { color: "#b5b5ac", badge: "日比谷線", station: "八丁堀駅 ➔ 上野駅（約12分）", desc: "日比谷線（北千住方面）で上野駅下車。「5番出口」を出ると目の前が上野恩賜公園の入口です。" }
+        ],
+        carsDetail: [], fare: "・運賃: 約440円\n・所要時間: 約35分",
+        trap: "💡 上野駅は非常に広いですが、東京メトロ日比谷線の「5番出口」を目指せば地上に出てすぐ公園です。",
+        service: "・12:00終了後は徒歩すぐのアメ横や、銀座線で浅草（5分）へ移動できます。",
+        nav: "国立科学博物館"
+      },
+      {
+        id: "d4_dori6", mode: "tokyo", subCat: "dorikamu_course", icon: "📚",
+        name: "ドリカムコース⑥：角川武蔵野ミュージアム（所沢 / 河野先生）", tag: "🚆 ドリカム引率コース",
+        cars: "8両編成", carsSub: "JR武蔵野線直通", platform: "舞浜 ➔ 東所沢駅（直通）", platformSub: "所要時間約1時間15分（10:00〜12:00）",
+        equip: "E231系/209系500番台", equipSub: "オレンジ帯の武蔵野線",
+        images: ["images/武蔵野線E231.jpg", "images/武蔵野線209.jpg"],
+        steps: [
+          { color: "#f15a22", badge: "JR武蔵野線", station: "舞浜駅 1番線 ➔ 東所沢駅（乗り換えなし直通）", desc: "「府中本町行き」または「東所沢行き」の武蔵野線直通電車に乗れば、東京の北側を大きく回って1本で到着。" },
+          { color: "#059669", badge: "徒歩", station: "東所沢駅 ➔ ところざわサクラタウン（徒歩約10分）", desc: "駅を出て大通りをまっすぐ進むと特徴的な岩の建築が見えてきます。" }
+        ],
+        carsDetail: [], fare: "・運賃: 約740円\n・所要時間: 約1時間15分",
+        trap: "⚠️ 武蔵野線は荒川などの長い鉄橋を渡るため強風で遅延しやすい路線です。遅延時は東京駅経由（中央線＋西武線）に切り替えを。",
+        service: "・直通電車なら座って移動できるチャンスが高いです。",
+        nav: "角川武蔵野ミュージアム"
+      },
+
+      // =======================================================================
+      // 5. 北海道・貸切バス・航空（1〜3日目・5日目帰還）（6件）
+      // =======================================================================
+      {
+        id: "otaru", mode: "hokkaido", subCat: "bus", icon: "🚌",
+        name: "1日目 B団・C団 貸切バス1〜6号車（新千歳空港 ➔ 小樽 ➔ ホテル）", tag: "🚌 1日目 小樽貸切バス",
+        cars: "大型観光バス6台", carsSub: "1〜6号車（クラス・号車指定）", platform: "新千歳空港 貸切バス駐車場", platformSub: "14:45出発 ➔ 15:45小樽着",
+        equip: "貸切観光バス（1〜6号車）", equipSub: "札樽自動車道経由（約60分）",
+        images: ["images/北都交通バス.jpg"],
+        isLed: true, ledData: ["【城南高校 B団・C団専用】小樽直行貸切バス（1〜6号車）", "行程：14:45空港発 ➔ 15:45小樽散策 ➔ 18:30小樽発 ➔ 19:30ホテル着", "厳守：小樽での再集合は【貸切バス駐車場（18:20頃）】へ！"],
+        fare: "・行程：新千歳空港 14:45発 ➔ 小樽 15:45着（自由散策約2時間45分）➔ 小樽 18:30発 ➔ シャトレーゼガトーキングダム 19:30着",
+        trap: "🚨 小樽組（B団①・B団②・C団）はJRではなく【貸切バス1〜6号車】での移動です！勝手にJRの切符を買わないこと。\n⚠️ 降車時に必ず「貸切バス駐車場」の場所をスマホ地図でピン留めしてから散策に出ること！",
+        service: "・1号車(校長・中野) / 2号車(牟田・松本) / 3号車(古賀) / 4号車(藤上・河野) / 5号車(梅田) / 6号車(筒井)\n・ホテル到着後は直接夕食会場（3F大宴会場「シャルドネ」20:00〜21:00）へ移動します。",
+        nav: "小樽運河"
+      },
+      {
+        id: "maruyama", mode: "hokkaido", subCat: "train", icon: "🚇",
+        name: "1日目 札幌市営地下鉄東西線（大通 ➔ 円山公園・宮の沢）", tag: "🚇 1日目 札幌地下鉄",
+        cars: "7両編成", carsSub: "専用車あり", platform: "大通駅 東西線ホーム", platformSub: "宮の沢方面行き",
+        equip: "8000形", equipSub: "案内軌条式ゴムタイヤ地下鉄",
+        images: ["images/8000形.jpg"],
+        carsDetail: [], fare: "・運賃: 210〜290円\n・所要時間: 大通〜円山公園 約5分 / 宮の沢 約15分",
+        trap: "💡 円山動物園へは「円山公園駅」、白い恋人パークへは終点の「宮の沢駅」で下車します。",
+        service: "・全国の交通系ICカード（Suica / nimoca / SUGOCA等）がそのまま利用可能です。",
+        nav: "大通駅"
+      },
+      {
+        id: "horse", mode: "hokkaido", subCat: "bus", icon: "🚌",
+        name: "1日目 A団・B団② 貸切バス（空港 ➔ ノーザンホース ➔ 時計台 ➔ ホテル）", tag: "🚌 1日目 ノーザンホース貸切バス",
+        cars: "大型観光バス", carsSub: "1号車ほか（A団・B団②合流）", platform: "新千歳空港 貸切バス乗り場", platformSub: "14:00空港発 ➔ 14:20着",
+        equip: "貸切観光バス", equipSub: "更衣室利用可・札幌市時計台経由",
+        images: ["images/北都交通バス.jpg"],
+        isLed: true, ledData: ["【城南高校 A団・B団②専用】ノーザンホースパーク・時計台コース", "行程：14:00空港発 ➔ 14:20ノーザンホース ➔ 16:00発 ➔ 17:00時計台", "ホテル着：18:10時計台発 ➔ 18:45シャトレーゼガトーキングダム着"],
+        fare: "・行程：新千歳空港 14:00発 ➔ ノーザンホースパーク(14:20〜16:00) ➔ 札幌市時計台(17:00〜18:10) ➔ ホテル 18:45着",
+        trap: "⚠️ B団②（13:35新千歳着）は到着後、誘導に従いA団（12:45着）との合流場所へ速やかに移動すること！\n⚠️ ノーザンホースパークで着替えをする生徒は所定の更衣場所を利用し、16:00発に遅れないこと。",
+        service: "・ホテル到着（18:45）後、部屋に荷物を置いて19:30〜21:00に3F大宴会場「シャルドネ」で夕食です。",
+        nav: "ノーザンホースパーク"
+      },
+      {
+        id: "escon", mode: "hokkaido", subCat: "bus", icon: "⚾",
+        name: "2日目 全員一斉隊列バス（7:00ホテル発 ➔ エスコン ➔ 13:00空港へ）", tag: "🚌 2日目 全11台隊列バス",
+        cars: "11台一斉隊列", carsSub: "1〜11号車（各クラス1台）", platform: "シャトレーゼ正面 / エスコン駐車場", platformSub: "⏰ 7:00ホテル発 / 12:30退場・乗車",
+        equip: "大型観光バス全11台", equipSub: "車中昼食弁当・搭乗券配布あり",
+        images: ["images/エスコン隊列バス.jpg"],
+        isLed: true, ledData: ["【城南高校 TEAM JONAN大運動会】全11台隊列バス", "往路：7:00ホテル発 ➔ 8:00エスコン着（バス内でユニフォーム配布・着用）", "復路：12:30退場・バス乗車 ➔ 13:00全車出発（13:15発予定）➔ 14:00新千歳空港着"],
+        fare: "・行程：7:00ホテル発 ➔ 8:00エスコン着（8:00〜12:45大運動会・自由時間）➔ 12:30退場・乗車 ➔ 13:00〜13:15出発 ➔ 14:00新千歳空港着",
+        trap: "🚨 【朝7:00出発】5:30起床・6:00朝食（荷物を持って会場へ、食事後は部屋に戻らずそのままバスへ乗車）！\n🚨 【帰りのバス】11:30に買い物終了・グラウンド点呼、12:30退場・乗車 ➔ 13:00全車出発厳守！車内でお弁当の昼食＆飛行機のチケットを受け取ります。\n⚠️ エスコン球場内は【完全キャッシュレス（現金不可）】のため交通系ICやPayPay等の残高確認必須！",
+        service: "・レフト側から人文字の隊列で入場します。手荷物は最小限にし、貴重品（とモバイルバッテリー）は必ず携行すること。",
+        nav: "エスコンフィールドHOKKAIDO"
+      },
+      {
+        id: "disney", mode: "hokkaido", subCat: "bus", icon: "🏰",
+        name: "2日目夜 貸切リレーバス（羽田空港 ➔ シェラトン舞浜）", tag: "🚌 2日目 舞浜直行バス",
+        cars: "大型バス11台", carsSub: "到着便ごとに順次出発", platform: "羽田空港 貸切バス乗り場", platformSub: "シェラトン・グランデ・トーキョーベイ直行",
+        equip: "貸切観光バス", equipSub: "首都高湾岸線経由",
+        images: ["images/ディズニーリレーバス.jpg"],
+        isLed: true, ledData: ["【城南高校専用】舞浜ホテル直行便", "経由：羽田空港 ➔ 首都高速湾岸線 ➔ 舞浜", "注意：車内で翌日のディズニーアプリ準備を完了せよ"],
+        fare: "・所要時間: 首都高速湾岸線経由で約35〜45分",
+        trap: "⚠️ 羽田空港到着後、手荷物受取所で自分のスーツケースを確実に取り、クラスごとの集合場所へ急ぐこと。",
+        service: "・舞浜の宿泊ホテル（シェラトン・グランデ・トーキョーベイ）玄関まで直行します。",
+        nav: "シェラトン・グランデ・トーキョーベイ・ホテル"
+      },
+      // =======================================================================
+      // 5.5 空港・フライト・機材・保安検査攻略（全団・1日目/2日目/5日目）
+      // =======================================================================
+      {
+        id: "airport_survival", mode: "hokkaido", subCat: "flight", icon: "🚨",
+        name: "🚨 【空港利用ガイド】保安検査の注意点＆1組男女別ターミナル確認（全員必読）", tag: "🚨 空港ルール・保安検査",
+        cars: "出発20分前搭乗開始", carsSub: "5日目 14:15羽田集合厳守",
+        platform: "羽田 第1T(JAL) / 第2T(ANA・ADO)", platformSub: "帰りはA団(1組女)第1T / B団(1組男)第2T",
+        equip: "保安検査・手荷物ルール", equipSub: "モバイルバッテリーは手元に！",
+        images: ["images/東京モノレール10000.jpg", "images/東京モノレール2000.jpg", "images/京急2100.jpg", "飛行機画像/JAL350.jpg", "飛行機画像/ANA787.jpg", "飛行機画像/ADO767.jpg"],
+        steps: [
+          { color: "#dc2626", badge: "① 預け入れNG（手元に持つ）", station: "モバイルバッテリー・リチウム電池機器は預け入れ荷物厳禁！", desc: "発火の恐れがあるため法律で預け入れ禁止。必ず機内持ち込み用バッグ（手元）へ入れること。機内に持ち込めるバッグは原則1個のみ。" },
+          { color: "#ea580c", badge: "② 機内持ち込みNG（没収）", station: "ハサミ・カッター・眉剃り・爪切り（ナイフ付）は持ち込み不可", desc: "筆箱やポーチに入れっぱなしのハサミ・カッターは保安検査場で没収されます。11/28(土)発送の旅行用バッグ（または5日目朝の自宅発送荷物）に入れること。" },
+          { color: "#0284c7", badge: "③ 1日目 羽田乗り継ぎの鉄則", station: "到着ロビー（外）に出ず誘導に従って次の搭乗口へ移動！", desc: "1日目の羽田乗り継ぎでは、誘導に従い次の搭乗口へ移動して点呼を受けます。A団・B団は第2T内、C団は第1T内でそのまま移動すること。" },
+          { color: "#059669", badge: "④ 5日目 羽田14:15集合＆1組男女別の罠", station: "A団（7〜11組＋1組女子）＝第1T(JAL) / B団（2〜6組＋1組男子）＝第2T(ANA)", desc: "5日目は14:15に羽田空港2F出発ロビー前集合！特に【1組は男子が第2T・女子が第1T】に分かれるため、同じクラスの友達に釣られて逆のターミナルへ行かないよう要注意！" }
+        ],
+        logic: "【424名規模の修学旅行で一番トラブルが起きるのが「保安検査」と「ターミナル間違い」】\n・1日目は福岡空港北側1F到着口前集合（A団6:30 / B団7:00 / C団8:00）、5日目は羽田空港2F出発ロビー前集合（A団・B団とも14:15点呼完了）です。\n・出発の20分前には搭乗開始となるため、保安検査場・お土産購入・トイレは余裕を持って済ませること。",
+        fare: "・機内持ち込み手荷物：原則として手荷物用バッグ1つのみ\n・最終日（5日目）の朝、大きな荷物はホテルから自宅へ発送します。",
+        trap: "🚨 【超重要トラップ：1組の男女別便】\n・2日目帰り・5日目帰りは全11クラスがA団・B団の2便に分かれます。\n  - A団（第1T・JAL）：7・8・9・10・11組＋【1組女子】\n  - B団（第2T・ANA）：2・3・4・5・6組＋【1組男子】\n・モノレールや京急は「第1ターミナル」と「第2ターミナル」で降車駅・出口が分かれるので要注意！",
+        service: "・機内ではシートベルトを着用し、座席の移動は禁止。離陸後アナウンスがあるまでテーブル使用禁止。\n・スマホは指示があった場合・緊急連絡・カメラ記録・決済のみ許可（移動中の音楽・ゲーム・SNS投稿は生徒心得で禁止）。",
+        nav: "羽田空港"
+      },
+      {
+        id: "flight_group1", mode: "hokkaido", subCat: "flight", icon: "✈️",
+        name: "✈️ 【A団フライト】ANA242 ➔ AIRDO021 / 帰り JAL325（7〜11組＋1組女子）", tag: "✈️ A団 搭乗便＆機材",
+        cars: "2-3-2 / 3-3-3", carsSub: "B767-300ER / A350-900",
+        platform: "行き：羽田第2T / 帰り：羽田第1T", platformSub: "1日目 7:45福岡発 / 5日目 15:50羽田発",
+        equip: "ANA767 / ADO767 / JAL350", equipSub: "朝6:30福岡空港集合・トップバッター便！",
+        images: ["飛行機画像/ANA767.jpg", "飛行機画像/ADO767.jpg", "飛行機画像/JAL350.jpg"],
+        steps: [
+          { color: "#00469b", badge: "1日目 行き①", station: "ANA242便（福岡 7:45 ➔ 羽田 9:25）［6:30福岡空港集合］", desc: "朝7:45発のトップバッター便！B767は「2-3-2」の座席配置が特徴で、窓側が2席並びになっているため隣同士で座りやすいレイアウト。" },
+          { color: "#0085ca", badge: "1日目 行き②", station: "AIRDO 021便（羽田 11:15 ➔ 新千歳 12:45）［10:35搭乗口再集合］", desc: "羽田第2T内で乗り継ぎ（搭乗券と機内で食べる昼食を受け取る）。「北海道の翼」AIRDOの機内ドリンク『ほたてスープ』『オニオンスープ』は絶品！" },
+          { color: "#cc0000", badge: "5日目 帰り", station: "JAL325便（羽田 15:50 ➔ 福岡 17:55）［14:15 第1T 2F集合］", desc: "A団（7・8・9・10・11組＋1組女子）は羽田【第1ターミナル（赤のJAL）】2F出発ロビー前に14:15集合！15:25搭乗口前再集合。" }
+        ],
+        logic: "【A団の最大注意点：行きと帰りで羽田のターミナルが変わる！】\n・1日目の乗り継ぎは「第2ターミナル（ANA・AIRDO）」ですが、2日目復路（JAL514便）と5日目帰り（JAL325便）は「第1ターミナル（JAL）」です。\n・特に5日目は1組の男子（B団・第2T）と別行動になるため、1組女子は必ず【第1ターミナル】へ向かってください。",
+        fare: "・1日目集合：6:30福岡空港国内線北側1F到着口前（7:20搭乗口再集合）\n・5日目集合：14:15羽田空港第1ターミナル2F出発ロビー前（15:25搭乗口前再集合）",
+        trap: "🚨 5日目の羽田空港集合は【14:15・第1ターミナル（JAL）】です！B団（第2ターミナル）と間違えないこと！\n⚠️ 1日目新千歳到着（12:45）後は13:35まで自由行動（コース別研修・ノーザンホースパーク①は14:00バス発）。",
+        service: "・2日目の復路もA団（7〜11組＋1組女子）はJAL514便（新千歳 15:10発 ➔ 羽田 16:55着）を利用します。",
+        nav: "羽田空港 第1ターミナル"
+      },
+      {
+        id: "flight_group2", mode: "hokkaido", subCat: "flight", icon: "✈️",
+        name: "✈️ 【B団フライト】ANA244 ➔ ANA063・ADO023 / 帰り ANA261（2〜6組＋1組男子）", tag: "✈️ B団 搭乗便＆機材",
+        cars: "3-3-3 / 3-4-3", carsSub: "B787 / B767 / B777-200ER",
+        platform: "行き・帰り共通：羽田 第2ターミナル", platformSub: "1日目 8:20福岡発 / 5日目 15:45羽田発",
+        equip: "ANA787 / ADO767 / ANA777", equipSub: "朝7:00福岡空港集合・第2T統一！",
+        images: ["飛行機画像/ANA787.jpg", "飛行機画像/ADO767.jpg", "飛行機画像/ANA777.jpg"],
+        steps: [
+          { color: "#00469b", badge: "1日目 行き①", station: "ANA244便（福岡 8:20 ➔ 羽田 10:00）［7:00福岡空港集合］", desc: "7:00福岡空港北側1F到着口前集合（7:55搭乗口再集合）。ハイテク機B787の「電子シェード（電子カーテン）」や主翼の反り上がりは注目ポイント！" },
+          { color: "#0085ca", badge: "1日目 行き②", station: "B団①：ANA063便(12:00発-13:35着) / B団②：ADO023便(12:50発-14:25着)", desc: "羽田第2T内で乗り継ぎ（昼食を受け取り、B団①は11:20、B団②は12:10に搭乗口再集合）。新千歳到着後、14:45発の貸切バス（1〜6号車）で小樽へ（一部ノーザンホース②合流）。" },
+          { color: "#00469b", badge: "5日目 帰り", station: "ANA261便（羽田 15:45 ➔ 福岡 17:45）［14:15 第2T 2F集合］", desc: "B団（2・3・4・5・6組＋1組男子）は羽田【第2ターミナル（青のANA）】2F出発ロビー前に14:15集合！15:20搭乗口前再集合。" }
+        ],
+        logic: "【B団のメリット：羽田は行きも帰りも「第2ターミナル」で統一！】\n・1日目の乗り継ぎも、2日目復路（ANA68便）も、5日目帰り（ANA261便）もすべて「羽田空港 第2ターミナル（青のANA）」です。\n・ただしA団（7〜11組＋1組女子＝第1ターミナル）とは集合場所が別なので、5日目はA団に釣られて第1ターミナルへ行かないよう注意してください。",
+        fare: "・1日目集合：7:00福岡空港国内線北側1F到着口前\n・5日目集合：14:15羽田空港第2ターミナル2F出発ロビー前（15:20搭乗口前再集合）",
+        trap: "🚨 5日目の羽田空港集合は【14:15・第2ターミナル（ANA）】です！1組男子は女子（第1T）と別ターミナルなので要注意！\n⚠️ B787の窓には日よけブラインドがなく、窓下の丸いボタンでガラスの明るさを5段階で調光します。",
+        service: "・2日目の復路もB団（2〜6組＋1組男子）はANA68便（新千歳 15:30発 ➔ 羽田 17:10着）を利用します。",
+        nav: "羽田空港 第2ターミナル"
+      },
+      {
+        id: "flight_group3", mode: "hokkaido", subCat: "flight", icon: "✈️",
+        name: "✈️ 【C団フライト】JAL306 ➔ JAL515（1日目往路・小樽コース）", tag: "✈️ C団 1日目往路＆機材",
+        cars: "3-3-3配列", carsSub: "Airbus A350-900 / B787-8",
+        platform: "1日目行き：羽田 第1ターミナル", platformSub: "1日目 9:20福岡発（8:00空港集合）",
+        equip: "JAL350 / JAL787", equipSub: "往復JAL最新鋭機＆スカイタイム！",
+        images: ["飛行機画像/JAL350.jpg", "飛行機画像/JAL787.jpg"],
+        steps: [
+          { color: "#cc0000", badge: "1日目 行き①", station: "JAL306便（福岡 9:20 ➔ 羽田 10:55）［8:00福岡空港集合］", desc: "C団は朝8:00福岡空港集合のゆったりスタート（8:55搭乗口再集合）。A350はエンジン音が静かで、全席モニター・USB・AC電源完備！" },
+          { color: "#cc0000", badge: "1日目 行き②", station: "JAL515便（羽田 12:35 ➔ 新千歳 14:10）［11:55搭乗口再集合］", desc: "羽田第1ターミナル内で乗り継ぎ（昼食を受け取る）。新千歳到着（14:10）後、誘導に従いバス停車場へ移動し14:45発の貸切バスで小樽へ！" },
+          { color: "#0284c7", badge: "2日目・5日目", station: "2日目・5日目はクラスごとにA団(JAL)またはB団(ANA)へ合流！", desc: "2日目復路・5日目帰りはC団という区分はなくなり、2〜6組＋1組男子はB団（ANA・第2T）、7〜11組＋1組女子はA団（JAL・第1T）として搭乗します。" }
+        ],
+        logic: "【C団の重要ポイント：2日目・5日目はA団・B団に分かれて搭乗！】\n・1日目の行きはC団専用便（JAL306 ➔ JAL515）ですが、2日目の新千歳➔羽田および5日目の羽田➔福岡は、自分のクラスの所属する団（A団＝JAL・第1T / B団＝ANA・第2T）の便に乗ります。",
+        fare: "・1日目集合：8:00福岡空港国内線北側1F到着口前（8:55搭乗口再集合）\n・1日目新千歳着：14:10着 ➔ 14:45小樽行き貸切バス乗車",
+        trap: "🚨 5日目の羽田空港集合（14:15）は自分のクラスがA団（第1T・JAL）かB団（第2T・ANA）かを必ず確認すること！\n⚠️ 機内モニターで映画や音楽を楽しむなら「有線イヤホン（3.5mmプラグ）」を持参すると快適です。",
+        service: "・JAL機内ドリンクはオリジナルの『スカイタイム（ももとぶどう）』が大人気です。",
+        nav: "羽田空港 第1ターミナル"
+      },
+      {
+        id: "flight_day2_and_specs", mode: "hokkaido", subCat: "flight", icon: "🛫",
+        name: "🛫 【2日目 復路A団・B団＆機内テク】新千歳➔羽田 夕焼け絶景＆機材比較", tag: "🛫 2日目復路＆機内活用術",
+        cars: "全4機種比較", carsSub: "A350 / B787 / B777 / B767",
+        platform: "新千歳 15:10(A団) / 15:30(B団)発", platformSub: "JAL514便(15:10) / ANA68便(15:30)",
+        equip: "JAL350 / ANA787 / ANA777 / ADO767", equipSub: "USB Type-Aケーブル＆耳抜き対策",
+        images: ["飛行機画像/JAL350.jpg", "飛行機画像/ANA787.jpg", "飛行機画像/ANA777.jpg", "飛行機画像/ADO767.jpg"],
+        steps: [
+          { color: "#cc0000", badge: "2日目 A団復路", station: "JAL514便（新千歳 15:10 ➔ 羽田 16:55）［7〜11組＋1組女子］", desc: "新千歳14:00着・14:45搭乗口再集合。飛行中にちょうど「夕焼け（マジックアワー）」に突入し、羽田着陸前には東京湾・ディズニーの夜景が見えます！" },
+          { color: "#00469b", badge: "2日目 B団復路", station: "ANA68便（新千歳 15:30 ➔ 羽田 17:10）［2〜6組＋1組男子］", desc: "新千歳14:00着・15:05搭乗口再集合。羽田到着後、貸切リレーバス（1〜11号車）でシェラトン・グランデ・トーキョーベイ（18:20着）へ直行！" },
+          { color: "#0284c7", badge: "機材スペック比較", station: "A350(3-3-3/モニター・電源・機外カメラ) / B787(電子シェード・乾燥しにくい)", desc: "B777-200ER(3-4-3/横10列の国内線最大級巨体) / B767-300ER(2-3-2/窓側2席並び・モニターなし・AIRDOポータルのみ)。" },
+          { color: "#059669", badge: "充電・乾燥対策", station: "座席のUSBは「USB Type-A（四角い端子）」が主流！", desc: "両端がUSB-Cの最新ケーブルは挿さらない機体が多いため『USB-A ➔ USB-C / Lightning』ケーブルを手荷物に入れること！機内は湿度20%以下と乾燥するためマスク・のど飴も推奨。" }
+        ],
+        logic: "【2日目の空港〜ホテル移動の流れ】\n・14:00に新千歳空港へ到着後、A団（11→10→9→8→7→1組女子）とB団（6→5→4→3→2→1組男子）に分かれて保安検査を通過します。\n・羽田到着後はクラスごとの貸切バス（1〜11号車）に乗車し、バス車内でルームキーを受け取って18:00〜18:20頃にシェラトンへ到着します。",
+        fare: "・【窓側席の絶景ポイント】\n  - 1日目 福岡 ➔ 羽田：進行方向「左側（A席）」で静岡上空の富士山が見える！\n  - 2日目 新千歳 ➔ 羽田：着陸ルート次第で東京タワー・スカイツリー・ディズニーの夜景が見える！",
+        trap: "⚠️ Bluetoothイヤホンは機内モニターに原則繋がりません（有線イヤホン3.5mmプラグ持参推奨）。\n⚠️ 生徒心得により、機内・移動中のスマホは音楽・ゲーム・SNS投稿が禁止されています（カメラ記録・緊急連絡・決済のみ可）。",
+        service: "・2日目シェラトン到着後は、荷物を持ってそのまま1F大宴会場「Fuji-BC」（18:30〜夕食）へ移動します。",
+        nav: "新千歳空港"
+      },
+
+      {
+        id: "disney_day3_move", mode: "hokkaido", subCat: "train", icon: "🚝",
+        name: "3日目 東京ディズニーリゾート移動（シェラトン ⇔ ランド・シー）", tag: "🚝 3日目 ディズニー移動",
+        cars: "6両編成", carsSub: "ディズニーリゾートライン",
+        platform: "ベイサイド・ステーション ➔ ランド / シー", platformSub: "運賃：大人300円（交通系ICカード利用可）",
+        equip: "リゾートライナー（Type C）", equipSub: "ミッキー型のつり革＆窓のモノレール",
+        images: ["images/リゾートライナーTypeC.jpg", "images/リゾートライナー10.jpg"],
+        steps: [
+          { color: "#00a0e9", badge: "ホテル ➔ 駅", station: "シェラトン正面玄関 ➔ ベイサイド・ステーション（徒歩約2〜3分）", desc: "ホテルの正面道路を渡ってすぐ目の前がモノレールの駅（無料シャトルバス「ディズニーリゾートクルーザー」も運行）。" },
+          { color: "#f59e0b", badge: "ディズニーシーへ", station: "ベイサイド・ステーション ➔ 東京ディズニーシー・ステーション（1駅・約4分）", desc: "ディズニーシーへ行く場合は1駅目ですぐ到着！徒歩だと約15〜20分かかるためモノレールが圧倒的に楽です。" },
+          { color: "#ec4899", badge: "ディズニーランドへ", station: "ベイサイド・ステーション ➔ リゾートゲートウェイ ➔ ディズニーランド（約7分）", desc: "時計回りの一方通行のため2駅目でランド到着。JR舞浜駅（イクスピアリ）へ行く場合も1駅目のリゾートゲートウェイ・ステーションで下車。" }
+        ],
+        carsDetail: [],
+        fare: "・運賃：大人 300円（1乗車均一・Suica / PASMO / nimoca / SUGOCA等そのまま利用可能）\n・運行間隔：約4〜13分間隔（朝夕のピーク時は約4分間隔）",
+        trap: "⚠️ リゾートラインは「時計回りの一方通行（ループ線）」です！反対方向の電車は来ないので、来た電車にそのまま乗ればOK。\n⚠️ 閉園時間（21:00前後）は駅が大混雑します。ホテルの点呼時間に遅れないよう余裕を持って退園すること。",
+        service: "・車両の窓やつり革がミッキーの形になっており、移動中もディズニーの世界観を楽しめます。",
+        nav: "ベイサイド・ステーション"
+      },
+      {
+        id: "day4_return_deadline", mode: "tokyo", subCat: "network", isNetwork: true,
+        name: "🌙 【4日目 夜】都心自由行動 ➔ シェラトン舞浜 帰着デッドライン", tag: "🌙 4日目 門限・帰着目安",
+        cars: "10両編成", carsSub: "JR京葉線・武蔵野線直通",
+        platform: "東京・新木場・八丁堀 ➔ 舞浜駅（1番線着）", platformSub: "⚠️ 東京駅の京葉線ホームまで徒歩15分を見込むこと！",
+        equip: "JR京葉線 E233系5000番台", equipSub: "夜は強風遅延に備えて早めの帰還を！",
+        images: ["images/京葉線E233.jpg", "images/日比谷線13000.jpg"],
+        steps: [
+          { color: "#9acd32", badge: "渋谷・原宿・新宿・池袋", station: "JR埼京線・りんかい線直通 ➔ 新木場駅 ➔ JR京葉線 ➔ 舞浜駅（約40〜45分）", desc: "新宿・渋谷・大崎からは「りんかい線直通（新木場行き）」に乗れば、東京駅の長い地下通路を歩かずに新木場乗換で舞浜へ直行できます。" },
+          { color: "#b5b5ac", badge: "上野・秋葉原・銀座", station: "東京メトロ日比谷線 ➔ 八丁堀駅 ➔ JR京葉線 ➔ 舞浜駅（約30〜35分）", desc: "上野・秋葉原・銀座エリアからは日比谷線で八丁堀駅へ出れば、乗り換え徒歩2分で京葉線に乗れます。" },
+          { color: "#00a0e9", badge: "お台場エリア", station: "東京テレポート駅（りんかい線） ➔ 新木場駅（6分） ➔ 舞浜駅（6分）", desc: "お台場からは合計わずか15〜20分で舞浜駅へ戻れます。" },
+          { color: "#c9242f", badge: "舞浜駅 ➔ ホテル", station: "舞浜駅南口 ➔ リゾートゲートウェイ ➔ ベイサイド・ステーション ➔ シェラトン", desc: "舞浜駅到着後、リゾートライン（約5分＋徒歩3分）または無料シャトルバスでシェラトンへ。" }
+        ],
+        logic: "【夜の京葉線で一番多い遅刻パターン】\n・「東京駅に着いたのに、京葉線ホームまで15分かかって予定の電車に乗れなかった」というケースが毎年多発します。\n・東京駅を使う場合は、目標電車の【20分前】にはJR東京駅の改札を通過してください。",
+        fare: "・新宿・渋谷 ➔ 新木場 ➔ 舞浜：IC 約670〜740円\n・秋葉原・上野 ➔ 八丁堀 ➔ 舞浜：IC 約390〜440円",
+        trap: "🚨 夜は東京湾の風が強くなり京葉線が速度規制（5〜15分遅れ）になることがあります。門限・点呼の【30分前】には舞浜駅に着くスケジュールで動くこと！",
+        service: "・舞浜駅前の「イクスピアリ」やコンビニ（NewDays）で夜食・飲み物を買う場合は、門限時間を逆算して行動してください。",
+        nav: "シェラトン・グランデ・トーキョーベイ・ホテル"
+      },
+
+    ];
+
+    // 検索用ひらがな・別名辞書（企業名・駅名・路線名・車両名どれでもヒット）
+    const transitAliasMap = {
+      delay_emergency_survival: "ちえん 遅延 じんしんじこ 人身事故 きょうふう 強風 うかい 迂回 うんてんみあわせ 運転見合わせ まいはま 舞浜 うらやす 浦安 とうざいせん 東西線 ちこく 遅刻",
+      delay_corp_bypass_matrix: "ちえん 遅延 うかい 迂回 ほうもんさき 訪問先 いちらん 一覧 けいおうせん 京王線 ちょうふ 調布 ちよだせん 千代田線",
+      tokyo_net_master: "とうきょう 鉄道網 やまのてせん 山手線 ちゅうおうせん 中央線 ぎんざせん 銀座線 ひびやせん 日比谷線 すいか Suica ぱすも PASMO",
+      tokyo_keiyo_hack: "けいようせん 京葉線 ばいぱす バイパス しんきば 新木場 はっちょうぼり 八丁堀 にしふなばし 西船橋 むさしのせん 武蔵野線",
+      tokyo_shinjuku_shibuya: "しんじゅく 新宿 しぶや 渋谷 しながわ 品川 おおてまち 大手町 けいきゅう 京急 れんらくかいさつ 連絡改札",
+      dk_route_kitakashiwa: "けいせい 敬誠 あびこ 我孫子 きたかしわ 北柏 じょうばん 常磐 ちよだ 千代田 しんまつど 新松戸",
+      dk_route_kameari: "ねおくれすと ネオクレスト かめあり 亀有 かつしか 葛飾 ちよだ 千代田 きたせんじゅ 北千住",
+      dk_route_ochiai: "うたの 歌野 しょうご 晶午 おちあい 落合 なかい 中井 ひがしなかの 東中野 とうざい 東西 おおえど 大江戸",
+      dk_route_marunouchi: "めいじやすだ 明治安田 とーまつ トーマツ まるのうち 丸の内 にじゅうばしまえ 二重橋前",
+      dk_route_nihonbashi: "ちゅうがい 中外 せいやく 製薬 にしにほんしてぃ 西日本シティ にほんばし 日本橋 みつこしまえ 三越前 かやばちょう 茅場町",
+      dk_route_hongo: "ひたち 日立 とうだい 東大 きょうだい 京大 ほんごうさんちょうめ 本郷三丁目 とうだいまえ 東大前 まるのうちせん 丸ノ内線",
+      dk_route_subaru: "すばる スバル subaru みたか 三鷹 おおさわ 大沢 おだきゅうばす 小田急バス ふじじゅうこう 富士重工 ちょうふ 調布",
+      dk_route_skeb: "すけぶ スケブ skeb あきはばら 秋葉原 くろいどあ 黒いドア",
+      dk_route_shimbashi: "みつい ミツイ しょうぼう 消防 おなりもん 御成門 うちさいわいちょう 内幸町 しんばし 新橋 みたせん 三田線",
+      dk_route_akabane: "ゆーあーる UR まちとくらし あかばね 赤羽 うえのとうきょうらいん 上野東京ライン",
+      dk_route_osaki: "とうようせいかん 東洋製罐 おおさき 大崎 ごたんだ 五反田 りんかいせん りんかい線 しんきば 新木場",
+      dk_route_shinagawa: "やまと ヤマト くろねこ クロネコ えぬじーぴー NGP しながわ 品川 こうなんぐち 港南口",
+      dk_route_kasai: "りょうこう 菱幸 かさいりんかいこうえん 葛西臨海公園",
+      dk_route_yotsuya: "しゅつにゅうこく 出入国 にゅうかん 入管 ふれすく FRESC よつや 四ツ谷 こもれ四谷",
+      dk_route_gaienmae: "べるた ベルタ がいえんまえ 外苑前 きたあおやま 北青山 ぎんざせん 銀座線",
+      relay_to_hongo: "はしご ハシゴ ごご 午後 ひたち 日立 とうだい 東大 ほんごう 本郷",
+      relay_to_subaru: "はしご ハシゴ ごご 午後 すばる スバル みたか 三鷹",
+      relay_to_ochiai: "はしご ハシゴ ごご 午後 うたの 歌野 おちあい 落合 なかい 中井",
+      relay_to_central_pm: "はしご ハシゴ ごご 午後 めいじやすだ 明治安田 ちゅうがい 中外 すけぶ スケブ みつい ミツイ",
+      dori1: "とよすしじょう 豊洲市場 しじょうまえ 市場前 ゆりかもめ ゆりかもめ むた 牟田",
+      dori2: "こっかいぎじどう 国会議事堂 げいひんかん 迎賓館 よしだ 吉田",
+      dori3: "じゃくさ JAXA つくば 筑波 つくばえくすぷれす TX すずき 鈴木",
+      dori4: "かへいはくぶつかん 貨幣博物館 とうしょう 東証 かやばちょう 茅場町 うめだ 梅田",
+      dori5: "こくりつかがくはくぶつかん 国立科学博物館 うえの 上野 いわむら 岩村",
+      d4_dori6: "かどかわむさしの 角川武蔵野 ところざわ 所沢 ひがしところざわ 東所沢 こうの 河野",
+      otaru: "おたる 小樽 かしきりばす 貸切バス しんちとせ 新千歳 1号車 2号車 3号車 4号車 5号車 6号車 B団 C団",
+      maruyama: "さっぽろ 札幌 ちかてつ 地下鉄 とうざいせん 東西線 まるやま 円山 みやのさわ 宮の沢 8000形",
+      horse: "のーざんほーすぱーく ノーザンホースパーク かしきりばす 貸切バス ほくとこうつう 北都交通",
+      escon: "えすこんふぃーるど エスコンフィールド たいれつばす 隊列バス きたひろしま 北広島",
+      disney: "でぃずにー ディズニー しぇらとん シェラトン まいはま 舞浜 りれーばす リレーバス",
+      airport_survival: "くうこう 空港 ほあんけんさ 保安検査 にもつ 荷物 もばいるばってりー モバイルバッテリー へああいろん ヘアアイロン たーみなる ターミナル 第1 第2",
+      flight_group1: "Aだん A団 えーだん 1だん 1団 一団 1組女子 ひこうき 飛行機 えあどぅ エアドゥ AIRDO ほたてすーぷ ANA242 ADO21 JAL325 B767 A350",
+      flight_group2: "Bだん B団 びーだん 2だん 2団 二団 1組男子 ひこうき 飛行機 どりーむらいなー ドリームライナー でんししゃーど 電子シェード ANA244 ANA063 ADO023 ANA261 B787 B777",
+      flight_group3: "Cだん C団 しーだん 3だん 3団 三団 ひこうき 飛行機 すかいたいむ スカイタイム JAL306 JAL515 JAL325 A350 B787",
+      flight_day2_and_specs: "2にちめ 2日目 ふくろ 復路 ゆうやけ 夕焼け やけい 夜景 きざい 機材 すぺっく スペック わいふぁい Wi-Fi JAL514 ANA68",
+      disney_day3_move: "でぃずにー ディズニー りぞーとらいん リゾートライン べいさいど ベイサイド しぇらとん シェラトン らんど ランド しー シー 3にちめ 3日目",
+      day4_return_deadline: "よる 夜 もんげん 門限 きちゃく 帰着 じゆうこうどう 自由行動 まいはま 舞浜 しぇらとん シェラトン 4にちめ 4日目"
+    };
+
+    let currentMode = 'all';
+    let currentSubFilter = 'all';
+    let currentSelectedId = null;
+    let searchDebounceTimer = null;
+    let imgSlideshowTimer = null;
+
+    function selectMode(mode) {
+      currentMode = mode;
+      currentSubFilter = 'all';
+      document.getElementById('search-input').value = '';
+      const cb = document.getElementById('search-clear-btn');
+      if (cb) cb.style.display = 'none';
+
+      document.getElementById('tab-all').className = 'mode-btn' + (mode === 'all' ? ' active-all' : '');
+      document.getElementById('tab-tokyo').className = 'mode-btn' + (mode === 'tokyo' ? ' active-tokyo' : '');
+      document.getElementById('tab-hokkaido').className = 'mode-btn' + (mode === 'hokkaido' ? ' active-hokkaido' : '');
+
+      renderSubFilters();
+      renderList();
+    }
+
+    function renderSubFilters() {
+      const bar = document.getElementById('sub-filter-bar');
+      bar.innerHTML = '';
+
+      let filters = [];
+      const cnt = (m, sc) => transitData.filter(d => (!m || d.mode === m) && (!sc || d.subCat === sc)).length;
+      if (currentMode === 'all') {
+        filters = [
+          { id: 'all', label: `全ルート表示 (${cnt(null, null)}件)` },
+          { id: 'network', label: `🚨 遅延対策＆鉄道網ロジック (${cnt(null, 'network')}件)` },
+          { id: 'dorikamu_corp', label: `🏢 ドリカム企業・官公庁13エリア (${cnt(null, 'dorikamu_corp')}件)` },
+          { id: 'relay', label: `🔄 午前→午後ハシゴ移動 (${cnt(null, 'relay')}件)` },
+          { id: 'dorikamu_course', label: `🎓 引率6コース (${cnt(null, 'dorikamu_course')}件)` }
+        ];
+      } else if (currentMode === 'tokyo') {
+        filters = [
+          { id: 'all', label: `東京・ドリカムすべて (${cnt('tokyo', null)}件)` },
+          { id: 'network', label: `🚨 遅延迂回・鉄道網の骨格 (${cnt('tokyo', 'network')}件)` },
+          { id: 'dorikamu_corp', label: `🏢 企業・官公庁13エリア (${cnt('tokyo', 'dorikamu_corp')}件)` },
+          { id: 'relay', label: `🔄 午前→午後ハシゴ移動 (${cnt('tokyo', 'relay')}件)` },
+          { id: 'dorikamu_course', label: `🎓 引率6コース (${cnt('tokyo', 'dorikamu_course')}件)` }
+        ];
+      } else if (currentMode === 'hokkaido') {
+        filters = [
+          { id: 'all', label: `北海道・バス・空港・フライトすべて (${cnt('hokkaido', null)}件)` },
+          { id: 'bus', label: `🚌 貸切バス・小樽・エスコン・舞浜直行 (${cnt('hokkaido', 'bus')}件)` },
+          { id: 'train', label: `🚇 札幌市営地下鉄東西線 (${cnt('hokkaido', 'train')}件)` },
+          { id: 'flight', label: `✈️ 空港攻略・A/B/C団フライト・機材 (${cnt('hokkaido', 'flight')}件)` }
+        ];
+      }
+
+      filters.forEach(f => {
+        const btn = document.createElement('button');
+        btn.className = `filter-chip ${currentSubFilter === f.id ? 'active' : ''}`;
+        btn.textContent = f.label;
+        btn.onclick = () => {
+          currentSubFilter = f.id;
+          renderSubFilters();
+          renderList();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function normalizeText(str) {
+      return (str || '')
+        .toLowerCase()
+        .replace(/[！-～]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0xFEE0))
+        .replace(/[ァ-ヶ]/g, ch => String.fromCharCode(ch.charCodeAt(0) - 0x60))
+        .replace(/　/g, ' ');
+    }
+
+    function getMatchedRoutes(rawQuery) {
+      const query = normalizeText((rawQuery || '').trim());
+      const keywords = query ? query.split(/\s+/).filter(Boolean) : [];
+      if (keywords.length === 0) return [];
+      return transitData.filter(d => {
+        const alias = transitAliasMap[d.id] || '';
+        const stepText = d.steps ? d.steps.map(s => s.station + ' ' + s.desc).join(' ') : '';
+        const hay = normalizeText([d.name, d.tag, d.equip, d.equipSub, d.platform, d.platformSub, d.fare, d.trap, d.service || '', d.logic || '', stepText, alias].join(' '));
+        return keywords.every(kw => hay.includes(kw));
+      });
+    }
+
+    function renderSuggestions(rawQuery) {
+      const box = document.getElementById('search-suggest-box');
+      if (!box) return;
+      const trimmed = (rawQuery || '').trim();
+      if (!trimmed) {
+        box.style.display = 'none';
+        box.innerHTML = '';
+        return;
+      }
+      const matches = getMatchedRoutes(trimmed);
+      if (matches.length === 0) {
+        box.innerHTML = '<div class="suggest-header">候補なし</div><div class="suggest-item"><div class="suggest-meta">別のひらがな・企業名・駅名・路線名で試してください</div></div>';
+        box.style.display = 'block';
+        return;
+      }
+      let htmlStr = `<div class="suggest-header">💡 ヒットした候補（${matches.length}件）— タップで即表示</div>`;
+      matches.slice(0, 10).forEach(item => {
+        htmlStr += `
+          <div class="suggest-item" onmousedown="pickSuggestion('${item.id}')">
+            <div class="suggest-title">${item.name}</div>
+            <div class="suggest-meta">${item.platform}（${item.equip}）</div>
+          </div>
+        `;
+      });
+      box.innerHTML = htmlStr;
+      box.style.display = 'block';
+    }
+
+    function showSuggestions() {
+      const val = document.getElementById('search-input').value;
+      if (val.trim()) renderSuggestions(val);
+    }
+
+    function pickSuggestion(itemId) {
+      const found = transitData.find(d => d.id === itemId);
+      if (!found) return;
+      const box = document.getElementById('search-suggest-box');
+      if (box) box.style.display = 'none';
+
+      currentMode = found.mode;
+      currentSubFilter = 'all';
+      document.getElementById('tab-all').className = 'mode-btn' + (currentMode === 'all' ? ' active-all' : '');
+      document.getElementById('tab-tokyo').className = 'mode-btn' + (currentMode === 'tokyo' ? ' active-tokyo' : '');
+      document.getElementById('tab-hokkaido').className = 'mode-btn' + (currentMode === 'hokkaido' ? ' active-hokkaido' : '');
+
+      document.getElementById('search-input').value = '';
+      const cb = document.getElementById('search-clear-btn');
+      if (cb) cb.style.display = 'none';
+
+      renderSubFilters();
+      renderList(found.id);
+    }
+
+    document.addEventListener('click', (e) => {
+      const wrap = document.getElementById('search-wrap');
+      const box = document.getElementById('search-suggest-box');
+      if (wrap && box && !wrap.contains(e.target)) {
+        box.style.display = 'none';
+      }
+    });
+
+    function handleSearchInput() {
+      const val = document.getElementById('search-input').value;
+      const cb = document.getElementById('search-clear-btn');
+      if (cb) cb.style.display = val.length > 0 ? 'flex' : 'none';
+      renderSuggestions(val);
+      if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+      searchDebounceTimer = setTimeout(() => {
+        renderList(null, true);
+      }, 100);
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      input.value = '';
+      if (searchDebounceTimer) clearTimeout(searchDebounceTimer);
+      const cb = document.getElementById('search-clear-btn');
+      if (cb) cb.style.display = 'none';
+      const box = document.getElementById('search-suggest-box');
+      if (box) box.style.display = 'none';
+      renderList(null, true);
+      input.focus();
+    }
+
+    function renderList(focusId, isSearchUpdate = false) {
+      const listEl = document.getElementById('route-list');
+      const rawQuery = document.getElementById('search-input').value.trim();
+
+      const filtered = rawQuery
+        ? getMatchedRoutes(rawQuery)
+        : transitData.filter(d => {
+            if (currentMode !== 'all' && d.mode !== currentMode) return false;
+            if (currentSubFilter !== 'all' && d.subCat !== currentSubFilter) return false;
+            return true;
+          });
+
+      document.getElementById('list-count-badge').textContent = `全${filtered.length}件 ↕ スクロール可`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div style="padding:20px; text-align:center; color:#94a3b8; font-size:13px;">該当する路線・ルートが見つかりませんでした。</div>';
+        return;
+      }
+
+      const prevSelectedId = currentSelectedId;
+      const keepCurrent = !focusId && prevSelectedId && filtered.some(d => d.id === prevSelectedId);
+      const activeId = focusId ? focusId : (keepCurrent ? prevSelectedId : filtered[0].id);
+
+      const frag = document.createDocumentFragment();
+      let targetItem = filtered[0];
+
+      filtered.forEach((data) => {
+        const card = document.createElement('div');
+        card.id = `card-${data.id}`;
+
+        let extraClass = '';
+        if (data.mode === 'deadline') extraClass = ' deadline-item';
+        if (data.isNetwork) extraClass = ' network-item';
+        if (data.isRelay) extraClass = ' relay-item';
+        if (data.isDelayAlert) extraClass = ' delay-alert-item';
+
+        const isSelected = (data.id === activeId);
+        if (isSelected) targetItem = data;
+
+        card.className = `route-card${extraClass}${isSelected ? ' active' : ''}`;
+        card.innerHTML = `
+          <div class="route-tag">${data.tag}</div>
+          <div class="route-name">${data.name}</div>
+          <div class="route-sub">${data.platform}（${data.equip}）</div>
+        `;
+
+        card.addEventListener('click', () => {
+          document.querySelectorAll('.route-card').forEach(c => c.classList.remove('active'));
+          card.classList.add('active');
+          showDetail(data);
+        });
+        frag.appendChild(card);
+      });
+
+      listEl.innerHTML = '';
+      listEl.appendChild(frag);
+
+      if (focusId) {
+        const activeCard = document.getElementById(`card-${focusId}`);
+        if (activeCard) {
+          setTimeout(() => activeCard.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 30);
+        }
+      }
+
+      if (targetItem && (!isSearchUpdate || targetItem.id !== prevSelectedId)) {
+        showDetail(targetItem);
+      }
+    }
+
+    function showDetail(data) {
+      currentSelectedId = data.id;
+      const headerCard = document.getElementById('header-card');
+      headerCard.className = 'header-card';
+      if (data.mode === 'deadline') headerCard.classList.add('deadline-card');
+      if (data.subCat === 'flight') headerCard.classList.add('flight-card');
+      if (data.subCat === 'bus') headerCard.classList.add('bus-card');
+      if (data.isNetwork) headerCard.classList.add('network-card');
+      if (data.isRelay) headerCard.classList.add('relay-card');
+      if (data.isDelayAlert) headerCard.classList.add('delay-alert-card');
+
+      document.getElementById('det-tag').textContent = data.tag;
+      document.getElementById('det-title').textContent = data.name;
+
+      document.getElementById('det-box-cars').textContent = data.cars;
+      document.getElementById('det-box-cars-sub').textContent = data.carsSub;
+
+      document.getElementById('det-box-platform').textContent = data.platform;
+      document.getElementById('det-box-platform-sub').textContent = data.platformSub;
+
+      document.getElementById('det-box-equip').textContent = data.equip;
+      document.getElementById('det-box-equip-sub').textContent = data.equipSub;
+
+      // 車両画像スライドショー（存在しない画像は自動スキップ＆切り替え時の残留バグ完全防止）
+      if (imgSlideshowTimer) {
+        clearInterval(imgSlideshowTimer);
+        imgSlideshowTimer = null;
+      }
+      if (window.imgFadeTimeout) {
+        clearTimeout(window.imgFadeTimeout);
+        window.imgFadeTimeout = null;
+      }
+      const renderSeq = (window._detailRenderSeq = (window._detailRenderSeq || 0) + 1);
+      const imgContainer = document.getElementById('equip-img-container');
+      const imgEl = document.getElementById('equip-img');
+
+      // 前回のonerrorが誤作動しないようリセット
+      imgEl.onerror = null;
+      imgEl.onload = null;
+
+      if (data.images && data.images.length > 0) {
+        // 配列に指定されたJPGファイルをそのまま直接参照する
+        Promise.all(
+          data.images.map(src => new Promise(resolve => {
+            const probe = new Image();
+            probe.onload = () => resolve(src);
+            probe.onerror = () => resolve(null);
+            probe.src = src;
+          }))
+        ).then(results => {
+          // 読み込み完了前に別の路線がクリックされていたら何もしない（関係ない車両が表示される原因を防止）
+          if (window._detailRenderSeq !== renderSeq) return;
+
+          const validImages = results.filter(Boolean);
+          if (validImages.length === 0) {
+            imgContainer.style.display = 'none';
+            imgEl.removeAttribute('src');
+            return;
+          }
+
+          imgContainer.style.display = 'flex';
+          let imgIndex = 0;
+          imgEl.src = validImages[0];
+          imgEl.style.opacity = '1';
+
+          if (validImages.length > 1) {
+            imgSlideshowTimer = setInterval(() => {
+              if (window._detailRenderSeq !== renderSeq) {
+                clearInterval(imgSlideshowTimer);
+                return;
+              }
+              imgEl.style.opacity = '0';
+              window.imgFadeTimeout = setTimeout(() => {
+                if (window._detailRenderSeq !== renderSeq) return;
+                imgIndex = (imgIndex + 1) % validImages.length;
+                imgEl.src = validImages[imgIndex];
+                imgEl.style.opacity = '1';
+              }, 450);
+            }, 3000);
+          }
+        });
+      } else {
+        imgContainer.style.display = 'none';
+        imgEl.removeAttribute('src');
+      }
+
+      // 乗り換えステップ図（スーツ交通風構造図）
+      const diagramBox = document.getElementById('route-diagram-box');
+      const stepContainer = document.getElementById('step-flow-container');
+      if (data.steps && data.steps.length > 0) {
+        diagramBox.style.display = 'block';
+        stepContainer.innerHTML = '';
+        data.steps.forEach((st, i) => {
+          const isLast = (i === data.steps.length - 1);
+          const node = document.createElement('div');
+          node.className = 'step-node';
+          node.innerHTML = `
+            <div class="step-line-col">
+              <div class="step-dot" style="background:${st.color};"></div>
+              ${!isLast ? `<div class="step-bar" style="background:${st.color};"></div>` : ''}
+            </div>
+            <div class="step-content">
+              <div class="step-station"><span class="line-badge" style="background:${st.color};">${st.badge}</span>${st.station}</div>
+              <div class="step-desc">${st.desc}</div>
+            </div>
+          `;
+          stepContainer.appendChild(node);
+        });
+      } else {
+        diagramBox.style.display = 'none';
+      }
+
+      // 鉄道網ロジック解説
+      const logicBlock = document.getElementById('logic-block');
+      if (data.logic) {
+        logicBlock.style.display = 'block';
+        document.getElementById('det-logic').textContent = data.logic;
+      } else {
+        logicBlock.style.display = 'none';
+      }
+
+      document.getElementById('det-fare').textContent = data.fare;
+      document.getElementById('det-trap').textContent = data.trap;
+      document.getElementById('det-service').textContent = data.service;
+
+      // 列車編成＆LED方向幕
+      const trainBox = document.getElementById('train-visual-box');
+      const carsGrid = document.getElementById('cars-grid');
+      const carsNote = document.getElementById('cars-note');
+      const ledBoard = document.getElementById('led-board');
+
+      if (data.isLed) {
+        trainBox.style.display = 'none';
+        ledBoard.style.display = 'block';
+        document.getElementById('led-line1').textContent = data.ledData[0];
+        document.getElementById('led-line2').textContent = data.ledData[1];
+        document.getElementById('led-line3').textContent = data.ledData[2];
+      } else {
+        ledBoard.style.display = 'none';
+        if (data.carsDetail && data.carsDetail.length > 0) {
+          trainBox.style.display = 'block';
+          carsGrid.innerHTML = '';
+          data.carsDetail.forEach(c => {
+            const unit = document.createElement('div');
+            unit.className = `car-unit ${c.isUseat ? 'useat' : ''} ${c.isBest ? 'best' : ''}`;
+            unit.innerHTML = `<div>${c.num}</div><div style="font-size:10px; opacity:0.85;">${c.label}</div><div style="font-size:9.5px; color:#fbbf24; margin-top:2px;">${c.note}</div>`;
+            carsGrid.appendChild(unit);
+          });
+          carsNote.textContent = data.carsNote || '';
+        } else {
+          trainBox.style.display = 'none';
+        }
+      }
+
+      const routeEndpoints = {
+        delay_emergency_survival: { from: "舞浜", to: "東京" },
+        delay_corp_bypass_matrix: { from: "舞浜", to: "大手町" },
+        tokyo_net_master: { from: "舞浜", to: "新宿" },
+        tokyo_keiyo_hack: { from: "舞浜", to: "新木場" },
+        tokyo_shinjuku_shibuya: { from: "渋谷", to: "品川" },
+        dk_route_kitakashiwa: { from: "舞浜", to: "北柏" },
+        dk_route_kameari: { from: "舞浜", to: "亀有" },
+        dk_route_ochiai: { from: "大手町(東京都)", to: "落合(東京都)" },
+        dk_route_marunouchi: { from: "舞浜", to: "二重橋前" },
+        dk_route_nihonbashi: { from: "舞浜", to: "三越前" },
+        dk_route_hongo: { from: "舞浜", to: "本郷三丁目" },
+        dk_route_subaru: { from: "舞浜", to: "三鷹" },
+        dk_route_skeb: { from: "舞浜", to: "秋葉原" },
+        dk_route_shimbashi: { from: "舞浜", to: "御成門" },
+        dk_route_akabane: { from: "舞浜", to: "赤羽" },
+        dk_route_osaki: { from: "舞浜", to: "大崎" },
+        dk_route_shinagawa: { from: "舞浜", to: "品川" },
+        dk_route_kasai: { from: "舞浜", to: "葛西臨海公園" },
+        dk_route_yotsuya: { from: "舞浜", to: "四ツ谷" },
+        dk_route_gaienmae: { from: "舞浜", to: "外苑前" },
+        relay_to_hongo: { from: "東京", to: "本郷三丁目" },
+        relay_to_subaru: { from: "東京", to: "三鷹" },
+        relay_to_ochiai: { from: "大手町(東京都)", to: "落合(東京都)" },
+        relay_to_central_pm: { from: "東京", to: "秋葉原" },
+        dori1: { from: "舞浜", to: "市場前" },
+        dori2: { from: "舞浜", to: "国会議事堂前" },
+        dori3: { from: "舞浜", to: "つくば" },
+        dori4: { from: "舞浜", to: "茅場町" },
+        dori5: { from: "舞浜", to: "上野" },
+        d4_dori6: { from: "舞浜", to: "東所沢" },
+        otaru: { from: "新千歳空港", to: "小樽" },
+        maruyama: { from: "大通", to: "円山公園" },
+        horse: { from: "新千歳空港", to: "南千歳" },
+        escon: { from: "札幌", to: "北広島" },
+        disney: { from: "羽田空港第1・第2ターミナル(京急)", to: "舞浜" },
+        airport_survival: { from: "品川", to: "羽田空港第1・第2ターミナル(京急)" },
+        flight_group1: { from: "博多", to: "福岡空港" },
+        flight_group2: { from: "博多", to: "福岡空港" },
+        flight_group3: { from: "博多", to: "福岡空港" },
+        flight_day2_and_specs: { from: "札幌", to: "新千歳空港" },
+      };
+
+      const ep = routeEndpoints[data.id] || { from: "舞浜", to: (data.nav || "").replace(/駅.*$/, "") || "東京" };
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const dd = String(now.getDate()).padStart(2, '0');
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mi = String(now.getMinutes()).padStart(2, '0');
+      const ekispertUrl = `https://roote.ekispert.net/result?dep=${encodeURIComponent(ep.from)}&arr=${encodeURIComponent(ep.to)}&yyyymmdd=${yyyy}${mm}${dd}&hhmm=${hh}${mi}&type=dep&sort=time&tick=ic`;
+      const yahooUrl = `https://transit.yahoo.co.jp/search/result?from=${encodeURIComponent(ep.from)}&to=${encodeURIComponent(ep.to)}&y=${yyyy}&m=${mm}&d=${dd}&hh=${hh}&m1=${mi[0]}&m2=${mi[1]}&type=1&ticket=ic&s=0`;
+
+      const ekiBtn = document.getElementById('btn-ekispert');
+      if (ekiBtn) {
+        ekiBtn.href = ekispertUrl;
+        ekiBtn.textContent = `🚆 駅すぱあと（${ep.from}→${ep.to}）`;
+      }
+      const yahooBtn = document.getElementById('btn-yahoo-transit');
+      if (yahooBtn) {
+        yahooBtn.href = yahooUrl;
+        yahooBtn.textContent = `🚃 Yahoo!乗換（${ep.from}→${ep.to}）`;
+      }
+      document.getElementById('btn-gmap').href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(data.nav || data.name)}`;
+    }
+
+    // URLパラメータ・ハッシュ連携（?id= / #id / ?cat= / ?mode= に対応）
+    function loadFromUrl() {
+      const urlParams = new URLSearchParams(window.location.search);
+      const hashId = window.location.hash ? window.location.hash.replace(/^#/, '') : '';
+      const targetCat = urlParams.get('cat') || urlParams.get('mode');
+      const targetId = urlParams.get('id') || hashId;
+
+      if (targetId) {
+        const found = transitData.find(d => d.id === targetId);
+        if (found) {
+          pickSuggestion(found.id);
+          return;
+        }
+      }
+      if (targetCat && ['all', 'tokyo', 'hokkaido'].includes(targetCat)) {
+        selectMode(targetCat);
+      } else {
+        selectMode('all');
+      }
+    }
+    loadFromUrl();
+    window.addEventListener('hashchange', loadFromUrl);
+  </script>
+</body>
+</html>

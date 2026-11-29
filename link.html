@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>便利リンク集｜城南高校 修学旅行 2026</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Hiragino Kaku Gothic ProN", "メイリオ", sans-serif; }
+    body, html { width: 100%; min-height: 100%; background: #f7f7f5; color: #17191c; transition: background 0.25s, color 0.25s; }
+
+    #app-container {
+      display: flex; flex-direction: column; min-height: 100vh; max-width: 960px; margin: 0 auto;
+    }
+
+    /* ヘッダー */
+    .main-header {
+      background: rgba(255,255,255,.94);
+      border-bottom: 1px solid #d8d9d6;
+      padding: 14px 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .brand-area { display: flex; align-items: center; gap: 8px; }
+    .badge-year { background: #202522; color: #fff; font-size: 10px; font-weight: 500; padding: 5px 8px; letter-spacing: .08em; }
+    .site-title { font-size: 15.5px; font-weight: 600; color: #17191c; }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .nav-btn {
+      padding: 8px 11px; font-size: 11px; font-weight: 600; text-decoration: none;
+      cursor: pointer; border: 1px solid transparent; transition: all 0.15s; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .btn-back { background: #ffffff; color: #17191c; border-color: #94a3b8; }
+    .btn-back:hover { background: #f1f5f9; }
+    .btn-home { background: #0284c7; color: #ffffff; }
+    .btn-theme { background: #1e293b; color: #e2e8f0; border-color: #475569; }
+
+    /* メイン領域 */
+    .main-body {
+      padding: 18px 14px 36px; display: flex; flex-direction: column; gap: 18px; flex: 1;
+    }
+
+    .intro-bar {
+      background: #ffffff; border: 1px solid #d8d9d6; padding: 12px 14px;
+      font-size: 12px; color: #4a514c; line-height: 1.5;
+    }
+
+    /* ジャンルセクション */
+    .genre-card {
+      background: #ffffff; border: 1px solid #dedfdb; padding: 16px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .genre-title {
+      font-size: 14.5px; font-weight: 700; color: #26332c;
+      border-bottom: 1px solid #e5e6e2; padding-bottom: 8px;
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    .link-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px;
+    }
+
+    .link-item {
+      display: flex; flex-direction: column; justify-content: space-between; gap: 4px;
+      background: #f8f8f5; border: 1px solid #d4d7d1; padding: 11px 13px;
+      text-decoration: none; color: #17191c; transition: all 0.15s;
+    }
+    .link-item:hover, .link-item:active {
+      border-color: #0284c7; background: #f0f9ff; transform: translateY(-1px);
+    }
+    .link-name {
+      font-size: 13px; font-weight: 700; color: #0369a1;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
+    }
+    .link-arrow { font-size: 11px; color: #64748b; font-weight: normal; }
+    .link-desc { font-size: 11.5px; color: #525854; line-height: 1.4; }
+
+    .main-footer {
+      text-align: center; padding: 14px; font-size: 11px; color: #64748b; border-top: 1px solid #d8d9d6; background: #ffffff;
+    }
+
+    /* ダークモード */
+    body.dark-mode { background: #060913; color: #f1f5f9; }
+    body.dark-mode .main-header { background: rgba(15, 23, 42, 0.94); border-bottom-color: #1e293b; }
+    body.dark-mode .badge-year { background: #0284c7; }
+    body.dark-mode .site-title { color: #f8fafc; }
+    body.dark-mode .btn-back { background: #0f172a; color: #f8fafc; border-color: #475569; }
+    body.dark-mode .intro-bar { background: #0b1120; border-color: #1e293b; color: #cbd5e1; }
+    body.dark-mode .genre-card { background: #0b1120; border-color: #1e293b; }
+    body.dark-mode .genre-title { color: #38bdf8; border-bottom-color: #1e293b; }
+    body.dark-mode .link-item { background: #0f172a; border-color: #334155; color: #f8fafc; }
+    body.dark-mode .link-item:hover, body.dark-mode .link-item:active { background: #0c2438; border-color: #38bdf8; }
+    body.dark-mode .link-name { color: #7dd3fc; }
+    body.dark-mode .link-arrow { color: #94a3b8; }
+    body.dark-mode .link-desc { color: #cbd5e1; }
+    body.dark-mode .main-footer { background: #060913; border-top-color: #1e293b; color: #64748b; }
+
+    /* スマホ対応（1カラム） */
+    @media (max-width: 640px) {
+      .link-grid { grid-template-columns: 1fr; }
+      .site-title { font-size: 14px; }
+      .link-item { padding: 12px 13px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app-container">
+    <header class="main-header">
+      <div class="brand-area">
+        <span class="badge-year">62期生</span>
+        <span class="site-title">🔗 便利リンク集</span>
+      </div>
+      <div class="nav-links">
+        <button type="button" class="nav-btn btn-back" onclick="goBack()">← 戻る</button>
+        <a href="index.html" class="nav-btn btn-home">🏠 ホーム</a>
+        <button type="button" class="nav-btn btn-theme" id="theme-toggle-btn" onclick="toggleTheme()">🌙 ダーク</button>
+      </div>
+    </header>
+
+    <main class="main-body">
+      <div class="intro-bar">
+        修学旅行中にすぐ使う乗換・天気・観光・お得なサイトを厳選してまとめました。タップで開きます。
+      </div>
+
+      <!-- 1. 交通・乗換・マップ -->
+      <section class="genre-card">
+        <h2 class="genre-title">🚆 交通・乗換・マップ</h2>
+        <div class="link-grid">
+          <a href="https://www.elesite4.jp/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">えれさいと4（駅出口・構内案内）<span class="link-arrow">↗</span></div>
+            <div class="link-desc">首都圏の駅構内図・改札・エレベーター・出口位置検索</div>
+          </a>
+          <a href="https://transit.yahoo.co.jp/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">Yahoo!乗換案内<span class="link-arrow">↗</span></div>
+            <div class="link-desc">電車の経路・運賃・発着番線・遅延情報の定番検索</div>
+          </a>
+          <a href="https://roote.ekispert.net/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">駅すぱあと for web<span class="link-arrow">↗</span></div>
+            <div class="link-desc">鉄道・バスの乗換案内、終電・始発検索</div>
+          </a>
+          <a href="https://www.google.com/maps" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">Google マップ<span class="link-arrow">↗</span></div>
+            <div class="link-desc">徒歩ナビ・現在地からのルート・周辺のお店検索</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. 天気・運行情報 -->
+      <section class="genre-card">
+        <h2 class="genre-title">☀️ 天気・運行情報</h2>
+        <div class="link-grid">
+          <a href="https://tenki.jp/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">tenki.jp（日本気象協会）<span class="link-arrow">↗</span></div>
+            <div class="link-desc">札幌・小樽・東京・舞浜の1時間ごとの天気・気温・服装指数</div>
+          </a>
+          <a href="https://weathernews.jp/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">ウェザーニュース<span class="link-arrow">↗</span></div>
+            <div class="link-desc">雨雲レーダー・ピンポイント天気予報</div>
+          </a>
+          <a href="https://transit.yahoo.co.jp/diainfo/area/4" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">Yahoo!路線情報（関東の遅延・運休）<span class="link-arrow">↗</span></div>
+            <div class="link-desc">JR京葉線・山手線・メトロなどのリアルタイム運行情報</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 3. 北海道 観光（1〜2日目） -->
+      <section class="genre-card">
+        <h2 class="genre-title">⛄ 北海道 観光（1〜2日目）</h2>
+        <div class="link-grid">
+          <a href="https://otaru.gr.jp/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">小樽観光協会「おたるぽーたる」<span class="link-arrow">↗</span></div>
+            <div class="link-desc">小樽運河・堺町通り・グルメ・お土産マップ公式</div>
+          </a>
+          <a href="https://www.northern-horsepark.jp/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">ノーザンホースパーク 公式<span class="link-arrow">↗</span></div>
+            <div class="link-desc">園内マップ・体験アクティビティ案内</div>
+          </a>
+          <a href="https://www.city.sapporo.jp/zoo/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">札幌市円山動物園 公式<span class="link-arrow">↗</span></div>
+            <div class="link-desc">園内マップ・展示案内</div>
+          </a>
+          <a href="https://www.shiroikoibitopark.jp/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">白い恋人パーク 公式<span class="link-arrow">↗</span></div>
+            <div class="link-desc">館内案内・限定スイーツ・ショップ情報</div>
+          </a>
+          <a href="https://www.new-chitose-airport.jp/ja/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">新千歳空港 公式<span class="link-arrow">↗</span></div>
+            <div class="link-desc">お土産ショップ・グルメ・搭乗口フロアマップ</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. ディズニー（3日目） -->
+      <section class="genre-card">
+        <h2 class="genre-title">🏰 東京ディズニーリゾート（3日目）</h2>
+        <div class="link-grid">
+          <a href="https://www.tokyodisneyresort.jp/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">東京ディズニーリゾート 公式サイト<span class="link-arrow">↗</span></div>
+            <div class="link-desc">運営時間・パレード・ショー・休止情報</div>
+          </a>
+          <a href="https://www.tokyodisneyresort.jp/tdl/guide/app_service.html" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">公式アプリ 案内ページ<span class="link-arrow">↗</span></div>
+            <div class="link-desc">待ち時間確認・パス取得・モバイルオーダー</div>
+          </a>
+          <a href="https://www.tokyodisneyresort.jp/tdl/map.html" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">ディズニーランド 園内マップ<span class="link-arrow">↗</span></div>
+            <div class="link-desc">アトラクション・レストラン・トイレの場所</div>
+          </a>
+          <a href="https://www.tokyodisneyresort.jp/tds/map.html" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">ディズニーシー 園内マップ<span class="link-arrow">↗</span></div>
+            <div class="link-desc">ファンタジースプリングス含む園内マップ</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. 首都圏 観光（4〜5日目） -->
+      <section class="genre-card">
+        <h2 class="genre-title">🗼 首都圏 観光（4〜5日目）</h2>
+        <div class="link-grid">
+          <a href="https://www.gotokyo.org/jp/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">GO TOKYO（東京観光公式）<span class="link-arrow">↗</span></div>
+            <div class="link-desc">渋谷・原宿・浅草・お台場など都内エリアガイド</div>
+          </a>
+          <a href="https://www.welcome.city.yokohama.jp/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">横浜観光情報 公式<span class="link-arrow">↗</span></div>
+            <div class="link-desc">みなとみらい・赤レンガ倉庫・中華街ガイド</div>
+          </a>
+          <a href="https://www.trip-kamakura.com/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">鎌倉観光公式ガイド<span class="link-arrow">↗</span></div>
+            <div class="link-desc">鶴岡八幡宮・小町通り・江ノ電沿線ガイド</div>
+          </a>
+          <a href="https://www.seaparadise.co.jp/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">横浜・八景島シーパラダイス 公式<span class="link-arrow">↗</span></div>
+            <div class="link-desc">ショー時間・園内マップ</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- 6. おトク・便利ツール -->
+      <section class="genre-card">
+        <h2 class="genre-title">🎟️ おトク・便利ツール</h2>
+        <div class="link-grid">
+          <a href="https://www.tokyometro.jp/ticket/value/travel/index.html" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">東京メトロ 24時間券（700円）<span class="link-arrow">↗</span></div>
+            <div class="link-desc">4日目の自主研修でメトロに4回以上乗るならおトク</div>
+          </a>
+          <a href="https://www.jreast.co.jp/tickets/info.aspx?GoodsCd=2485" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">JR東日本 都区内パス（760円）<span class="link-arrow">↗</span></div>
+            <div class="link-desc">東京23区内のJR線普通列車が1日乗り降り自由</div>
+          </a>
+          <a href="https://www.hotpepper.jp/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">ホットペッパーグルメ<span class="link-arrow">↗</span></div>
+            <div class="link-desc">飲食店のクーポン検索・現在地からお店探し</div>
+          </a>
+          <a href="https://tabelog.com/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">食べログ<span class="link-arrow">↗</span></div>
+            <div class="link-desc">小樽・東京・横浜・鎌倉のグルメ検索</div>
+          </a>
+          <a href="https://coinlocker-navi.com/" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">コインロッカーなび<span class="link-arrow">↗</span></div>
+            <div class="link-desc">駅構内や観光地周辺のコインロッカー検索</div>
+          </a>
+          <a href="https://www.navitime.co.jp/poi?category=02011" target="_blank" rel="noopener" class="link-item">
+            <div class="link-name">近くのコンビニ・ATM検索<span class="link-arrow">↗</span></div>
+            <div class="link-desc">ICカードチャージや飲み物調達に便利</div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      FUKUOKA PREFECTURAL JONAN HIGH SCHOOL 62nd — USEFUL LINKS 2026
+    </footer>
+  </div>
+
+  <script>
+    function goBack() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = 'index.html';
+      }
+    }
+
+    function applyTheme(isDark) {
+      const btn = document.getElementById('theme-toggle-btn');
+      if (isDark) {
+        document.body.classList.add('dark-mode');
+        if (btn) btn.textContent = '☀️ ライト';
+      } else {
+        document.body.classList.remove('dark-mode');
+        if (btn) btn.textContent = '🌙 ダーク';
+      }
+    }
+    function toggleTheme() {
+      const nextDark = !document.body.classList.contains('dark-mode');
+      localStorage.setItem('jonan_trip_light_mode', nextDark ? 'false' : 'true');
+      applyTheme(nextDark);
+    }
+    if (localStorage.getItem('jonan_trip_light_mode') === 'false') {
+      applyTheme(true);
+    } else {
+      applyTheme(false);
+    }
+  </script>
+</body>
+</html>

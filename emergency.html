@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🆘 緊急・迷子SOSナビ｜城南高校 修学旅行 2026</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Hiragino Kaku Gothic ProN", "メイリオ", sans-serif; }
+    body, html { width: 100%; min-height: 100%; background: #14080a; color: #f8fafc; }
+
+    #app-container {
+      display: flex; flex-direction: column; min-height: 100vh; max-width: 960px; margin: 0 auto;
+    }
+
+    /* ヘッダー：ホームへ戻る導線＆本部直通 */
+    .sos-header {
+      background: #7f1d1d;
+      border-bottom: 3px solid #fca5a5;
+      padding: 12px 16px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      position: sticky; top: 0; z-index: 50;
+    }
+    .sos-title { font-size: 16px; font-weight: bold; color: #ffffff; display: flex; align-items: center; gap: 6px; }
+    .header-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hq-header-btn {
+      background: #059669; color: #ffffff; border: 1.5px solid #6ee7b7;
+      padding: 8px 12px; border-radius: 8px; font-size: 12.5px; font-weight: bold; text-decoration: none;
+    }
+    .back-home-btn {
+      background: #0f172a; color: #ffffff; border: 1.5px solid #7dd3fc;
+      padding: 8px 13px; border-radius: 8px; font-size: 12.5px; font-weight: bold; text-decoration: none;
+    }
+
+    .sos-banner {
+      background: #991b1b; border-bottom: 2px solid #f87171; padding: 12px 16px;
+      font-size: 13px; font-weight: bold; color: #fef2f2; line-height: 1.5;
+    }
+
+    .main-body {
+      padding: 16px; display: flex; flex-direction: column; gap: 16px; flex: 1;
+    }
+
+    .sos-card {
+      background: #1c1917; border: 2px solid #ef4444; border-radius: 12px; padding: 16px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .sos-card.blue { border-color: #38bdf8; background: #0f172a; }
+    .sos-card.amber { border-color: #f59e0b; background: #1c1917; }
+    .sos-card.green { border-color: #10b981; background: #081c18; }
+
+    .card-head { font-size: 15px; font-weight: bold; color: #fca5a5; border-bottom: 1px solid #451a1a; padding-bottom: 8px; }
+    .sos-card.blue .card-head { color: #7dd3fc; border-bottom-color: #1e293b; }
+    .sos-card.amber .card-head { color: #fcd34d; border-bottom-color: #451a03; }
+    .sos-card.green .card-head { color: #6ee7b7; border-bottom-color: #064e3b; }
+
+    /* 本部直通＆関係機関クイック発信 */
+    .tel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tel-card-btn {
+      background: #0f172a; border: 1.5px solid #334155; border-radius: 10px; padding: 12px;
+      text-decoration: none; color: #f8fafc; display: flex; flex-direction: column; gap: 3px;
+    }
+    .tel-card-btn.primary { background: #dc2626; border-color: #fca5a5; grid-column: 1 / -1; }
+    .tel-card-btn .t-top { font-size: 14.5px; font-weight: bold; }
+    .tel-card-btn.primary .t-top { font-size: 16px; }
+    .tel-card-btn .t-sub { font-size: 11.5px; color: #cbd5e1; line-height: 1.35; }
+    .tel-card-btn.primary .t-sub { color: #fee2e2; }
+
+    /* GPS一発帰還ボタン群 */
+    .gps-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gps-btn {
+      background: #2563eb; color: #ffffff; border: 2px solid #93c5fd; border-radius: 10px;
+      padding: 14px 12px; text-decoration: none; display: flex; flex-direction: column; gap: 3px;
+    }
+    .gps-btn.green { background: #059669; border-color: #6ee7b7; }
+    .gps-btn.red { background: #dc2626; border-color: #fca5a5; }
+    .gps-btn.recommended { box-shadow: 0 0 0 3px #fde047; }
+    .gps-btn .g-top { font-size: 14px; font-weight: bold; }
+    .gps-btn .g-sub { font-size: 11.5px; opacity: 0.94; line-height: 1.35; }
+
+    /* マイ登録済みの緊急連絡先自動表示 */
+    .dori-sos-stack { display: flex; flex-direction: column; gap: 10px; }
+    .my-sos-box {
+      background: #0f172a; border: 1.5px solid #38bdf8; border-radius: 10px; padding: 13px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .my-sos-box.pm { border-color: #c084fc; }
+    .slot-pill {
+      font-size: 11px; font-weight: bold; background: #0284c7; color: #fff;
+      padding: 2px 8px; border-radius: 4px; width: fit-content;
+    }
+    .my-sos-box.pm .slot-pill { background: #7e22ce; }
+    .call-big-btn {
+      background: #dc2626; color: #fff; padding: 12px 16px; border-radius: 10px;
+      font-size: 14.5px; font-weight: bold; text-decoration: none; text-align: center;
+      border: 2px solid #fca5a5; display: block;
+    }
+
+    /* トラブル別 30秒即決フロー */
+    .trouble-list { display: flex; flex-direction: column; gap: 10px; }
+    .tr-item {
+      background: #0f172a; border-left: 5px solid #f59e0b; border-radius: 0 8px 8px 0; padding: 12px 14px;
+    }
+    .tr-title { font-size: 14px; font-weight: bold; color: #fde047; margin-bottom: 4px; }
+    .tr-body { font-size: 13px; color: #f1f5f9; line-height: 1.6; }
+
+    /* 定型文ワンタップコピー */
+    .msg-template {
+      background: #020617; border: 1.5px dashed #38bdf8; border-radius: 8px; padding: 11px 12px;
+      font-size: 12.5px; color: #e2e8f0; line-height: 1.55; white-space: pre-line;
+    }
+    .copy-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .copy-btn {
+      background: #0284c7; color: #fff; border: none; padding: 10px 14px; border-radius: 8px;
+      font-size: 13px; font-weight: bold; cursor: pointer;
+    }
+    .copy-status { font-size: 12px; color: #6ee7b7; font-weight: bold; }
+
+    /* タクシー運転手提示用デカ文字カード */
+    .taxi-card {
+      background: #ffffff; color: #0f172a; border: 3px solid #f59e0b; border-radius: 10px; padding: 14px;
+    }
+    .taxi-label { font-size: 11px; font-weight: bold; color: #b45309; }
+    .taxi-dest { font-size: 18px; font-weight: bold; color: #0f172a; margin: 3px 0; }
+    .taxi-addr { font-size: 13.5px; font-weight: bold; color: #334155; }
+
+    .main-footer {
+      text-align: center; padding: 14px; font-size: 11px; color: #94a3b8; border-top: 1px solid #451a1a;
+    }
+
+    @media (max-width: 768px) {
+      .gps-grid { grid-template-columns: 1fr; }
+      .tel-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Quiet editorial direction: generous spacing, restrained color, and crisp type. */
+    :root {
+      color-scheme: dark;
+      --ink: #f5f2ec;
+      --muted: #b7b2aa;
+      --line: rgba(235, 225, 209, .16);
+      --warm: #d7b98a;
+      --canvas: #111416;
+    }
+    * { font-family: "Inter", "Noto Sans JP", "Hiragino Kaku Gothic ProN", "メイリオ", sans-serif; }
+    html, body { background: var(--canvas); color: var(--ink); }
+    body {
+      background:
+        radial-gradient(ellipse at 88% 4%, rgba(116, 87, 67, .23), transparent 34rem),
+        radial-gradient(ellipse at 4% 32%, rgba(45, 70, 72, .19), transparent 38rem),
+        linear-gradient(155deg, #171a1c 0%, #101315 58%, #171514 100%);
+      font-weight: 400;
+      letter-spacing: .015em;
+    }
+    #app-container { max-width: 1040px; }
+    .sos-header {
+      min-height: 78px; padding: 18px clamp(20px, 5vw, 58px);
+      background: rgba(17, 20, 22, .9); border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(16px); gap: 16px;
+    }
+    .sos-title { font-size: 15px; font-weight: 500; letter-spacing: .08em; }
+    .header-btns { gap: 10px; }
+    .hq-header-btn, .back-home-btn {
+      border-radius: 999px; padding: 10px 17px; font-size: 12px; font-weight: 500;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .hq-header-btn { background: linear-gradient(120deg, #a87955, #775840); border: 1px solid rgba(238, 203, 163, .42); }
+    .back-home-btn { background: rgba(255,255,255,.035); border: 1px solid var(--line); }
+    a:hover, button:hover { transform: translateY(-2px); }
+    .sos-banner {
+      padding: 20px clamp(20px, 5vw, 58px); background: linear-gradient(100deg, rgba(103, 55, 48, .72), rgba(72, 48, 43, .48));
+      border-bottom: 1px solid rgba(220, 160, 143, .25); color: #f1dfd7; font-weight: 400; line-height: 1.8;
+    }
+    .main-body { padding: clamp(30px, 6vw, 68px) clamp(20px, 5vw, 58px); gap: 24px; }
+    .sos-card {
+      position: relative; overflow: hidden; gap: 20px; padding: clamp(22px, 4vw, 34px);
+      border: 1px solid rgba(220, 191, 157, .28); border-radius: 20px;
+      background: linear-gradient(145deg, rgba(39, 39, 36, .88), rgba(25, 28, 29, .94));
+      box-shadow: 0 18px 55px rgba(0, 0, 0, .15);
+    }
+    .sos-card::after { content: ""; position: absolute; width: 180px; height: 180px; right: -100px; top: -110px; border: 1px solid rgba(215,185,138,.12); border-radius: 50%; pointer-events: none; }
+    .sos-card.blue, .sos-card.green, .sos-card.amber { background: linear-gradient(145deg, rgba(34, 39, 40, .96), rgba(22, 27, 29, .96)); }
+    .sos-card.blue { border-color: rgba(137, 183, 190, .34); }
+    .sos-card.green { border-color: rgba(154, 187, 157, .34); }
+    .sos-card.amber { border-color: rgba(215, 185, 138, .36); }
+    .card-head {
+      padding: 0 0 15px; color: #e6c9a0; border-bottom: 1px solid var(--line);
+      font-size: 16px; font-weight: 500; letter-spacing: .035em; line-height: 1.55;
+    }
+    .sos-card.blue .card-head { color: #b5d5d7; border-bottom-color: var(--line); }
+    .sos-card.green .card-head { color: #c1d5c2; border-bottom-color: var(--line); }
+    .sos-card.amber .card-head { color: #e6c9a0; border-bottom-color: var(--line); }
+    .tel-grid, .gps-grid { gap: 12px; }
+    .tel-card-btn, .gps-btn {
+      border-radius: 14px; padding: 18px; border: 1px solid var(--line);
+      background: linear-gradient(135deg, rgba(48, 54, 55, .82), rgba(28, 33, 35, .9));
+      transition: transform .2s ease, border-color .2s ease, filter .2s ease;
+    }
+    .tel-card-btn.primary, .gps-btn.red { background: linear-gradient(125deg, #9b5b4e, #713f3a); border-color: rgba(239, 177, 158, .45); }
+    .gps-btn { background: linear-gradient(125deg, #435f79, #293d51); border-color: rgba(164, 196, 218, .4); }
+    .gps-btn.green { background: linear-gradient(125deg, #456c5e, #294b41); border-color: rgba(158, 203, 178, .4); }
+    .gps-btn.recommended { box-shadow: 0 0 0 2px #e3c88f, 0 10px 30px rgba(0,0,0,.2); }
+    .tel-card-btn .t-top, .gps-btn .g-top { font-size: 14px; font-weight: 500; line-height: 1.55; }
+    .tel-card-btn.primary .t-top { font-size: 15px; }
+    .tel-card-btn .t-sub, .gps-btn .g-sub { color: rgba(245,242,236,.72); font-size: 12px; line-height: 1.65; }
+    .my-sos-box { padding: 18px; gap: 12px; border-radius: 14px; background: linear-gradient(135deg, #202b30, #172126); border: 1px solid rgba(137,183,190,.34); }
+    .my-sos-box.pm { border-color: rgba(188, 160, 204, .4); }
+    .slot-pill { padding: 5px 10px; border-radius: 999px; background: #426d79; font-size: 10px; letter-spacing: .04em; }
+    .my-sos-box.pm .slot-pill { background: #70577b; }
+    .call-big-btn { border-radius: 999px; padding: 13px 18px; background: linear-gradient(110deg, #a45d50, #78443f); border: 1px solid rgba(239,177,158,.45); font-weight: 500; }
+    .tr-item { padding: 17px 19px; border-left: 2px solid #c59c63; border-radius: 0 12px 12px 0; background: rgba(255,255,255,.035); }
+    .tr-title { color: #e1c18f; font-size: 13px; font-weight: 500; letter-spacing: .02em; }
+    .tr-body { color: #d5d3ce; font-weight: 400; line-height: 1.8; }
+    .msg-template { background: rgba(7, 12, 14, .56); border: 1px solid rgba(137,183,190,.35); border-radius: 12px; padding: 17px; color: #e0e5e3; line-height: 1.8; }
+    .copy-btn { border-radius: 999px; padding: 12px 18px; background: linear-gradient(110deg, #477b88, #355c68); font-weight: 500; }
+    .taxi-card { border: 1px solid #ddc69f; border-radius: 14px; padding: 20px; background: linear-gradient(145deg, #f8f5ee, #e9e3d8); }
+    .taxi-label { color: #806442; letter-spacing: .035em; }
+    .taxi-dest { margin: 8px 0; font-size: 20px; font-weight: 500; letter-spacing: .01em; }
+    .taxi-addr { color: #4c5354; font-weight: 400; }
+    .main-footer { padding: 26px 16px; color: #8d918f; border-top: 1px solid var(--line); letter-spacing: .14em; }
+    @media (max-width: 768px) {
+      .sos-header { padding: 14px 18px; }
+      .main-body { padding: 26px 16px; gap: 18px; }
+      .sos-banner { padding: 17px 18px; }
+      .sos-card { border-radius: 16px; }
+    }
+
+    /* Minimal editorial system: light by default, with an optional dark canvas. */
+    :root {
+      color-scheme: light;
+      --canvas: #f7f6f2;
+      --surface: rgba(255, 255, 255, .82);
+      --surface-alt: #f0eee8;
+      --ink: #202321;
+      --muted: #656a66;
+      --line: rgba(32, 35, 33, .16);
+      --accent: #795d43;
+      --accent-soft: #e8dfd2;
+    }
+    body.theme-dark {
+      color-scheme: dark;
+      --canvas: #111416;
+      --surface: rgba(30, 34, 34, .88);
+      --surface-alt: #242927;
+      --ink: #f3f1eb;
+      --muted: #b7b9b3;
+      --line: rgba(235, 231, 220, .18);
+      --accent: #d7b98a;
+      --accent-soft: #37332d;
+    }
+    *, *::before, *::after { border-radius: 0 !important; }
+    * { border-left: 0 !important; }
+    html, body { background: var(--canvas); color: var(--ink); }
+    body {
+      background:
+        radial-gradient(ellipse at 92% 3%, rgba(201, 176, 143, .18), transparent 34rem),
+        radial-gradient(ellipse at 6% 38%, rgba(180, 203, 194, .18), transparent 40rem),
+        linear-gradient(145deg, var(--canvas), var(--surface-alt));
+      font-weight: 400;
+      letter-spacing: .01em;
+      transition: background .3s ease, color .3s ease;
+    }
+    #app-container { max-width: 1080px; }
+    .sos-header {
+      min-height: 84px;
+      padding: 18px clamp(20px, 5vw, 64px);
+      background: color-mix(in srgb, var(--canvas) 90%, transparent);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(18px);
+      gap: 16px;
+    }
+    .sos-title { color: var(--ink); font-size: 14px; font-weight: 500; letter-spacing: .1em; }
+    .header-btns { align-items: center; gap: 8px; }
+    .hq-header-btn, .back-home-btn, .theme-toggle {
+      min-height: 40px;
+      padding: 10px 15px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: .04em;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+    }
+    .hq-header-btn { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .theme-toggle { font-family: inherit; }
+    a:hover, button:hover { transform: none; filter: brightness(.94); }
+    .sos-banner {
+      padding: 22px clamp(20px, 5vw, 64px);
+      background: linear-gradient(105deg, rgba(164, 112, 91, .13), rgba(212, 192, 160, .18), transparent);
+      border-bottom: 1px solid var(--line);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 400;
+      line-height: 1.9;
+    }
+    .main-body { padding: clamp(32px, 7vw, 78px) clamp(20px, 5vw, 64px); gap: clamp(20px, 3vw, 30px); }
+    .sos-card {
+      gap: 22px;
+      padding: clamp(22px, 4vw, 38px);
+      background: linear-gradient(145deg, var(--surface), color-mix(in srgb, var(--surface-alt) 64%, transparent));
+      border: 1px solid var(--line);
+      box-shadow: 0 18px 54px rgba(35, 32, 25, .055);
+    }
+    .sos-card::after { width: 220px; height: 220px; right: -120px; top: -135px; border-color: color-mix(in srgb, var(--accent) 18%, transparent); }
+    .sos-card.blue, .sos-card.green, .sos-card.amber { background: linear-gradient(145deg, var(--surface), color-mix(in srgb, var(--surface-alt) 70%, transparent)); }
+    .sos-card.blue, .sos-card.green, .sos-card.amber { border-color: var(--line); }
+    .card-head, .sos-card.blue .card-head, .sos-card.green .card-head, .sos-card.amber .card-head {
+      padding: 0 0 16px;
+      color: var(--accent);
+      border-bottom: 1px solid var(--line);
+      font-size: clamp(15px, 2vw, 17px);
+      font-weight: 500;
+      letter-spacing: .025em;
+      line-height: 1.65;
+    }
+    .tel-grid, .gps-grid { gap: 12px; }
+    .tel-card-btn, .gps-btn {
+      min-height: 88px;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--surface), var(--surface-alt));
+      border: 1px solid var(--line);
+      color: var(--ink);
+      transition: background .2s ease, border-color .2s ease;
+    }
+    .tel-card-btn.primary, .gps-btn.red, .gps-btn.green, .gps-btn {
+      background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 20%, var(--surface)), var(--surface-alt));
+      border-color: color-mix(in srgb, var(--accent) 42%, var(--line));
+      color: var(--ink);
+    }
+    .gps-btn.recommended { box-shadow: inset 0 -2px 0 var(--accent), 0 10px 30px rgba(35, 32, 25, .08); }
+    .tel-card-btn .t-top, .gps-btn .g-top { font-size: 14px; font-weight: 500; line-height: 1.65; }
+    .tel-card-btn .t-sub, .gps-btn .g-sub { color: var(--muted); font-size: 11.5px; line-height: 1.7; }
+    .my-sos-box { padding: 20px; gap: 13px; background: linear-gradient(135deg, var(--surface), var(--surface-alt)); border: 1px solid var(--line); }
+    .my-sos-box.pm { border-color: var(--line); }
+    .slot-pill, .my-sos-box.pm .slot-pill { padding: 5px 9px; background: var(--accent-soft); color: var(--ink); font-size: 10px; font-weight: 500; letter-spacing: .04em; }
+    .call-big-btn {
+      padding: 12px 14px;
+      background: var(--accent);
+      color: #fff;
+      border: 1px solid var(--accent);
+      font-size: 12px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+    .tr-item { padding: 18px 20px; border: 1px solid var(--line); border-left: 0 !important; background: color-mix(in srgb, var(--surface-alt) 78%, transparent); }
+    .tr-title { color: var(--accent); font-size: 13px; font-weight: 600; }
+    .tr-body { color: var(--ink); font-size: 12.5px; line-height: 1.85; }
+    .msg-template { background: var(--surface-alt); border: 1px solid var(--line); color: var(--ink); padding: 19px; line-height: 1.9; }
+    .copy-btn { padding: 12px 17px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 500; }
+    .copy-status { color: var(--accent); }
+    .taxi-card { border: 1px solid var(--line); padding: 22px; background: linear-gradient(145deg, #fff, #f0ede6); }
+    .taxi-label { color: #795d43; font-size: 10px; letter-spacing: .05em; }
+    .taxi-dest { font-size: clamp(18px, 3vw, 22px); font-weight: 500; line-height: 1.5; }
+    .taxi-addr { font-size: 12px; }
+    .main-footer { padding: 30px 16px; color: var(--muted); border-top: 1px solid var(--line); font-size: 9px; letter-spacing: .16em; }
+    body.theme-dark .taxi-card { background: linear-gradient(145deg, #f2efe7, #ded8cb); color: #202321; }
+    @media (max-width: 768px) {
+      .sos-header { padding: 14px 18px; }
+      .header-btns { width: 100%; }
+      .header-btns > * { flex: 1; text-align: center; }
+      .main-body { padding: 30px 16px; gap: 18px; }
+      .sos-banner { padding: 18px; }
+      .sos-card { padding: 22px 18px; }
+      .gps-grid, .tel-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-container">
+    <header class="sos-header">
+      <div class="sos-title">🆘 城南高校 緊急・迷子SOSナビ</div>
+      <div class="header-btns">
+        <a href="tel:08097103636" class="hq-header-btn">📞 本部携帯へ電話</a>
+        <a href="index.html" class="back-home-btn">🏠 ホームへ戻る</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" onclick="toggleTheme()">黒背景に切替</button>
+      </div>
+    </header>
+
+    <div class="sos-banner">
+      ⚠️ 焦らない・走らない・勝手に別ルートへ突っ込まない！<br>
+      迷ったり遅れそうになったら、まず下のボタンから「現在地ルート検索」と「本部・担当者への連絡」を行ってください。
+    </div>
+
+    <main class="main-body">
+      <!-- ① 本部携帯・宿泊ホテル・病院ワンタップ発信（しおりP.2〜3準拠） -->
+      <section class="sos-card green">
+        <div class="card-head">📞 1. 本部携帯・宿泊ホテル・関係病院 ワンタップ発信</div>
+        <div class="tel-grid">
+          <a href="tel:08097103636" class="tel-card-btn primary">
+            <span class="t-top">🚨 城南高校 修学旅行 本部携帯：080-9710-3636</span>
+            <span class="t-sub">遅刻・迷子・体調不良・事故発生時は最優先でここへ電話（しおり全日程共通）</span>
+          </a>
+          <a href="tel:0117732211" class="tel-card-btn">
+            <span class="t-top">🏨 札幌：ガトーキングダム サッポロ</span>
+            <span class="t-sub">TEL: 011-773-2211（1泊目 12/1）</span>
+          </a>
+          <a href="tel:0473555555" class="tel-card-btn">
+            <span class="t-top">🏨 舞浜：シェラトン・グランデ</span>
+            <span class="t-sub">TEL: 047-355-5555（2〜4泊目 12/2〜4）</span>
+          </a>
+          <a href="tel:0927528002" class="tel-card-btn">
+            <span class="t-top">🏢 JTB福岡支店（旅行業者）</span>
+            <span class="t-sub">TEL: 092-752-8002（福岡市中央区長浜1-1-35）</span>
+          </a>
+          <div class="tel-card-btn" style="cursor:default;">
+            <span class="t-top">🏥 関係医療機関（しおりP.3）</span>
+            <span class="t-sub">北海道：札幌優翔館病院（北区東茨戸2条2-8-25）<br>東京：順天堂大学医学部附属浦安病院（浦安市富岡2-1-1）</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ② 現在地（GPS）から一発帰還ナビ（しおり5日目14:15集合・クラス別ターミナル自動強調） -->
+      <section class="sos-card blue">
+        <div class="card-head" id="gps-card-head">📍 2. 今いる場所（GPS）から集合先へ一発ナビ</div>
+        <div class="gps-grid">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=シェラトン・グランデ・トーキョーベイ・ホテル&travelmode=transit" target="_blank" class="gps-btn">
+            <span class="g-top">🏨 舞浜ホテルへ帰る（2〜4泊目）</span>
+            <span class="g-sub">現在地 ➔ シェラトン・グランデ・トーキョーベイ（3日目20:40〜21:00 / 4日目20:00帰着）</span>
+          </a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=シャトレーゼ+ガトーキングダム+サッポロ&travelmode=transit" target="_blank" class="gps-btn green">
+            <span class="g-top">🏨 札幌ホテルへ帰る（1泊目）</span>
+            <span class="g-sub">現在地 ➔ ガトーキングダム サッポロ（札幌市北区東茨戸132）</span>
+          </a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=羽田空港第1ターミナル&travelmode=transit" target="_blank" class="gps-btn red" id="btn-haneda-t1">
+            <span class="g-top">✈️ 羽田空港【第1ターミナル】へ</span>
+            <span class="g-sub">A団（1組女子・7〜11組｜JAL325便）5日目 14:15第1T集合厳守</span>
+          </a>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=羽田空港第2ターミナル&travelmode=transit" target="_blank" class="gps-btn red" id="btn-haneda-t2">
+            <span class="g-top">✈️ 羽田空港【第2ターミナル】へ</span>
+            <span class="g-sub">B団（1組男子・2〜6組｜ANA261便）5日目 14:15第2T集合厳守</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ③ マイ設定で登録済みの12/4ドリカム緊急連絡先を自動表示（午前・午後2枠対応） -->
+      <section class="sos-card">
+        <div class="card-head">🏢 3. 登録済み 12/4ドリカム訪問先の住所・電話番号</div>
+        <div class="dori-sos-stack" id="sos-dorikamu-box"></div>
+      </section>
+
+      <!-- ④ 連絡用定型文ワンタップコピー（マイクラス自動反映） -->
+      <section class="sos-card blue">
+        <div class="card-head">💬 4. 先生・班員への緊急報告メッセージ（コピー用）</div>
+        <div class="msg-template" id="sos-msg-text"></div>
+        <div class="copy-row">
+          <button class="copy-btn" onclick="copySosMsg()">📋 この報告文をコピーする</button>
+          <span class="copy-status" id="copy-status"></span>
+        </div>
+      </section>
+
+      <!-- ⑤ トラブル別 30秒即決マニュアル -->
+      <section class="sos-card amber">
+        <div class="card-head">⚡ 5. トラブル別 30秒即決フロー</div>
+        <div class="trouble-list">
+          <div class="tr-item">
+            <div class="tr-title">🚃 電車に乗り遅れた・逆方向に乗った</div>
+            <div class="tr-body">① 次の駅で必ず降りてホームのベンチに立つ（走りながらスマホを見ない）。<br>② 上の「現在地から一発ナビ」で到着時刻を確認。<br>③ 1分でも遅れそうなら即座に班長・本部携帯（080-9710-3636）またはドリカム担当者へ連絡する。</div>
+          </div>
+          <div class="tr-item">
+            <div class="tr-title">🔋 スマホの電池が10%以下になった</div>
+            <div class="tr-body">① 今すぐ下の「タクシー提示カード」と「乗換ルート画面」をスクリーンショット撮影する。<br>② 画面の明るさを最小にし、低電力モードにする。<br>③ コンビニ（セブン・ローソン・ファミマ）の「ChargeSPOT」でモバイルバッテリーを借りる。</div>
+          </div>
+          <div class="tr-item">
+            <div class="tr-title">👛 財布・ICカード・スマホを落とした</div>
+            <div class="tr-body">① 駅構内なら改札の駅員室へ、ディズニー内なら「メインストリート・ハウス（ランド）」または「ゲストリレーション（シー）」へ即届出。<br>② すぐに本部携帯（080-9710-3636）または引率の先生へ連絡し、指示を仰ぐ。</div>
+          </div>
+          <div class="tr-item">
+            <div class="tr-title">🤒 体調不良・気分が悪くなった（保険証・受診ルール）</div>
+            <div class="tr-body">① 無理に電車に乗らず、その場のベンチや商業施設の休憩スペースで座る。<br>② 班員1名は必ず付き添い、もう1名が本部携帯（080-9710-3636）へ電話連絡する。<br>③ 受診時はマイナンバーカード（保険証利用登録済）・資格確認証・マイナポータル資格情報印刷物のいずれかを提示（友人間での薬のやり取りは厳禁）。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ⑥ 最終手段：タクシー運転手提示用デカ文字カード -->
+      <section class="sos-card amber">
+        <div class="card-head">🚕 6. タクシー運転手さん提示用カード（最終手段）</div>
+        <div class="taxi-card">
+          <div class="taxi-label">▼ 2・3・4泊目（東京・舞浜）宿泊先 ／ TEL: 047-355-5555</div>
+          <div class="taxi-dest">シェラトン・グランデ・トーキョーベイ・ホテル</div>
+          <div class="taxi-addr">住所：千葉県浦安市舞浜1-9（東京ディズニーリゾート内）</div>
+        </div>
+        <div class="taxi-card">
+          <div class="taxi-label">▼ 1泊目（北海道・札幌）宿泊先 ／ TEL: 011-773-2211</div>
+          <div class="taxi-dest">シャトレーゼ ガトーキングダム サッポロ</div>
+          <div class="taxi-addr">住所：北海道札幌市北区東茨戸132番地</div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="main-footer">
+      JONAN HIGH SCHOOL 62nd TRIP 2026 — EMERGENCY SOS GUIDE
+    </footer>
+  </div>
+
+  <script>
+    const classLabels = {
+      c1m: { name: "1組（男子）", group: "B団", term: "t2" },
+      c1f: { name: "1組（女子）", group: "A団", term: "t1" },
+      c2:  { name: "2組", group: "B団", term: "t2" },
+      c3:  { name: "3組", group: "B団", term: "t2" },
+      c4:  { name: "4組", group: "B団", term: "t2" },
+      c5:  { name: "5組", group: "B団", term: "t2" },
+      c6:  { name: "6組", group: "B団", term: "t2" },
+      c7:  { name: "7組", group: "A団", term: "t1" },
+      c8:  { name: "8組", group: "A団", term: "t1" },
+      c9:  { name: "9組", group: "A団", term: "t1" },
+      c10: { name: "10組", group: "A団", term: "t1" },
+      c11: { name: "11組", group: "A団", term: "t1" }
+    };
+
+    const dorikamuMap = {
+      keisei: { name: "敬誠株式会社", addr: "千葉県我孫子市台田4丁目11番42号", place: "地下鉄千代田線「北柏」駅南口階段下", tel: "080-9706-6366", staff: "菊地恵輔", teacher: "生徒のみ" },
+      utano: { name: "歌野晶午さん（同窓生作家）", addr: "東京都新宿区上落合2-26-29 Glanz T1 203号室", place: "インターホンで203号室を呼び出し", tel: "090-2210-0619", staff: "歌野博史", teacher: "生徒のみ" },
+      meiji_am: { name: "明治安田生命保険相互会社", addr: "東京都千代田区丸の内2-1-1 明治安田生命ビル", place: "明治安田生命ビル1階受付", tel: "070-7136-6941", staff: "北門徹", teacher: "大森先生" },
+      meiji_pm: { name: "明治安田生命保険相互会社", addr: "東京都千代田区丸の内2-1-1 明治安田生命ビル", place: "明治安田生命ビル1階受付", tel: "070-7136-6941", staff: "北門徹", teacher: "生徒のみ" },
+      chugai_am: { name: "中外製薬株式会社", addr: "東京都中央区日本橋室町2-1-1 日本橋三井タワー12階", place: "日本橋三井タワー12階 中外製薬 受付", tel: "090-6797-1419", staff: "樋口雅義", teacher: "生徒のみ" },
+      chugai_pm: { name: "中外製薬株式会社", addr: "東京都中央区日本橋室町2-1-1 日本橋三井タワー12階", place: "日本橋三井タワー12階 中外製薬 受付", tel: "090-6797-1419", staff: "樋口雅義", teacher: "生徒のみ" },
+      hitachi_am: { name: "株式会社日立製作所（日立東大ラボ）", addr: "東京都文京区本郷7丁目3 東京大学工学部3号館", place: "東京大学工学部3号館 103号室 日立東大ラボ", tel: "070-1076-6157", staff: "古屋聡一", teacher: "生徒のみ" },
+      hitachi_pm: { name: "株式会社日立製作所（日立東大ラボ）", addr: "東京都文京区本郷7丁目3 東京大学工学部3号館", place: "東京大学工学部3号館 103号室 日立東大ラボ", tel: "070-1076-6157", staff: "古屋聡一", teacher: "生徒のみ" },
+      tohmatsu: { name: "有限責任監査法人トーマツ", addr: "東京都千代田区丸の内3-2-3 丸の内二重橋ビルディング", place: "丸の内二重橋ビルディング 1階受付", tel: "080-3465-4332", staff: "米田秀二", teacher: "生徒のみ" },
+      ncbank: { name: "西日本シティ銀行", addr: "東京都中央区日本橋1-13-1 日鉄日本橋ビル4階", place: "日鉄日本橋ビル4階 受付の電話で東京事務所を呼出", tel: "080-8969-1624", staff: "釘本温史", teacher: "生徒のみ" },
+      subaru_am: { name: "株式会社SUBARU", addr: "東京都三鷹市大沢3-9-6", place: "東京事業所 事務本館1階エントランス", tel: "070-4317-3697", staff: "村上充", teacher: "生徒のみ" },
+      subaru_pm: { name: "株式会社SUBARU", addr: "東京都三鷹市大沢3-9-6", place: "東京事業所 事務本館1階エントランス", tel: "070-4317-3697", staff: "村上充", teacher: "生徒のみ" },
+      skeb_am: { name: "株式会社スケブ", addr: "東京都千代田区神田練塀町300", place: "グランヴィスタ神田練塀町 1910号室", tel: "080-5408-0774", staff: "喜田一成", teacher: "生徒のみ" },
+      skeb_pm: { name: "株式会社スケブ", addr: "東京都千代田区神田練塀町300", place: "グランヴィスタ神田練塀町 1910号室", tel: "080-5408-0774", staff: "喜田一成", teacher: "生徒のみ" },
+      mitsui_am: { name: "合同会社ミツイ", addr: "東京都港区新橋6丁目16-10", place: "セブンイレブン御成門駅北店", tel: "090-8624-2659", staff: "三井となみ", teacher: "生徒のみ" },
+      mitsui_pm: { name: "合同会社ミツイ", addr: "東京都港区新橋6丁目16-10", place: "セブンイレブン御成門駅北店", tel: "090-8624-2659", staff: "三井となみ", teacher: "生徒のみ" },
+      ur: { name: "URまちとくらしのミュージアム", addr: "東京都北区赤羽台1丁目4-50", place: "ミュージアム受付", tel: "03-3905-7550", staff: "見学担当 清水", teacher: "生徒のみ" },
+      toyo: { name: "東洋製罐グループHD", addr: "東京都品川区東五反田2-18-1", place: "大崎フォレストビルディング1階 ミュージアム正面", tel: "03-4531-4446", staff: "中条典彦・加藤徹郎", teacher: "新原先生" },
+      fire: { name: "NPO法人 消防環境ネットワーク", addr: "東京都港区西新橋2-18-2 NKKビル4階", place: "NKKビル4階", tel: "03-5404-2180", staff: "事務局長 柴田弘幸", teacher: "古賀先生" },
+      isa: { name: "出入国在留管理庁", addr: "東京都新宿区四谷1丁目6番1号", place: "四ッ谷タワー13階 外国人在留支援センター(FRESC)", tel: "03-5363-3008", staff: "在留支援課 濱田", teacher: "筒井先生" },
+      neocrest: { name: "株式会社ネオクレスト", addr: "東京都葛飾区亀有4-33-19", place: "本社受付", tel: "03-5875-7586", staff: "人事部・総務部 金子", teacher: "藤上先生" },
+      yamato: { name: "クロネコヤマトミュージアム", addr: "東京都港区港南2-13-26", place: "ヤマト港南ビル 2F総合受付", tel: "03-6756-7222", staff: "吉村", teacher: "和崎先生" },
+      ngp: { name: "株式会社NGP", addr: "東京都港区港南2-12-32 サウスポート品川4F", place: "サウスポート品川 4F", tel: "03-6705-1212", staff: "企画部 根津", teacher: "柿薗先生" },
+      ryoko: { name: "菱幸運輸 葛西ロジスティックセンター", addr: "東京都江戸川区臨海町4丁目3-1-10", place: "駐車スペース奥の事務所入り口", tel: "03-6456-0266", staff: "センター長 中込", teacher: "中村先生" },
+      belta: { name: "株式会社ベルタ", addr: "東京都港区北青山2-12-28 青山ビル5階", place: "青山ビル5階 エレベーター前受付", tel: "03-5413-5225", staff: "橋口", teacher: "松本先生" },
+      c1: { name: "コース①：食・物流（豊洲市場）", addr: "東京都江東区豊洲6丁目", place: "豊洲市場（引率同行）", tel: "080-9710-3636", staff: "引率：牟田先生（本部携帯へ連絡）", teacher: "牟田先生" },
+      c2: { name: "コース②：政治・外交（国会議事堂・迎賓館）", addr: "東京都港区元赤坂2-1-1", place: "国会議事堂・迎賓館赤坂離宮（引率同行）", tel: "080-9710-3636", staff: "引率：吉田先生（本部携帯へ連絡）", teacher: "吉田先生" },
+      c3: { name: "コース③：宇宙科学（JAXA筑波宇宙センター）", addr: "茨城県つくば市千現2-1-1", place: "JAXA筑波宇宙センター・食と農の科学館", tel: "080-9710-3636", staff: "引率：鈴木先生（本部携帯へ連絡）", teacher: "鈴木先生" },
+      c4: { name: "コース④：経済・金融（貨幣博物館・東証）", addr: "東京都中央区日本橋兜町2-1", place: "貨幣博物館・東京証券取引所", tel: "080-9710-3636", staff: "引率：梅田先生（本部携帯へ連絡）", teacher: "梅田先生" },
+      c5: { name: "コース⑤：国立科学博物館（上野）", addr: "東京都台東区上野公園7-20", place: "国立科学博物館", tel: "080-9710-3636", staff: "引率：岩村先生（本部携帯へ連絡）", teacher: "岩村先生" },
+      c6: { name: "コース⑥：コンテンツ産業（角川武蔵野ミュージアム）", addr: "埼玉県所沢市東所沢和田3-31-3", place: "角川武蔵野ミュージアム", tel: "080-9710-3636", staff: "引率：河野先生（本部携帯へ連絡）", teacher: "河野先生" },
+      pm_free: { name: "班別自主研修（企業訪問なし・都内自由研修）", addr: "東京都千代田区丸の内1-9-1 東京駅", place: "都内各エリア（班別行動）", tel: "080-9710-3636", staff: "ツアーデスク帰着報告", teacher: "本部携帯へ連絡" }
+    };
+
+    function buildSosCard(d) {
+      if (!d) return '';
+      const mapQuery = encodeURIComponent(d.addr || d.name);
+      return `
+        <div class="my-sos-box">
+          <span class="slot-pill">🏢 ホーム画面で登録済みの訪問先</span>
+          <div style="font-size:15.5px; font-weight:bold; color:#ffffff;">${d.name}</div>
+          <div style="font-size:13px; color:#e2e8f0; line-height:1.55;">
+            📮 <strong>住所：</strong>${d.addr}<br>
+            📍 <strong>集合：</strong>${d.place}（担当：${d.staff}／引率：${d.teacher}）<br>
+            ☎️ <strong>電話：</strong>${d.tel}
+          </div>
+          <div style="display:grid; grid-template-columns: 1fr 1fr; gap:8px; margin-top:2px;">
+            <a href="tel:${d.tel.replace(/[^0-9]/g, '')}" class="call-big-btn" style="padding:11px 10px; font-size:13.5px;">📞 電話（${d.tel}）</a>
+            <a href="https://www.google.com/maps/search/?api=1&query=${mapQuery}" target="_blank" rel="noopener" class="call-big-btn" style="background:linear-gradient(110deg,#2563eb,#1d4ed8); border-color:#93c5fd; padding:11px 10px; font-size:13.5px;">🗺️ 住所を地図で開く</a>
+          </div>
+        </div>
+      `;
+    }
+
+    function initSosPage() {
+      // 1. マイクラスの反映（羽田ターミナル強調＆定型文）
+      const clsKey = localStorage.getItem('jonan_my_class') || 'c1m';
+      const cls = classLabels[clsKey] || classLabels.c1m;
+
+      document.getElementById('gps-card-head').textContent =
+        `📍 2. 今いる場所（GPS）から集合先へ一発ナビ（${cls.name}・${cls.group}）`;
+
+      if (cls.term === 't1') {
+        document.getElementById('btn-haneda-t1').classList.add('recommended');
+        document.getElementById('btn-haneda-t1').querySelector('.g-top').textContent =
+          `⭐ あなたの便：羽田【第1ターミナル】へ`;
+      } else {
+        document.getElementById('btn-haneda-t2').classList.add('recommended');
+        document.getElementById('btn-haneda-t2').querySelector('.g-top').textContent =
+          `⭐ あなたの便：羽田【第2ターミナル】へ`;
+      }
+
+      // 2. index_4.html の保存キー `jonan_my_dori` のみを参照（古い2枠キーの残骸は削除）
+      localStorage.removeItem('jonan_my_dori_am');
+      localStorage.removeItem('jonan_my_dori_pm');
+      localStorage.removeItem('jonan_my_dorikamu');
+
+      const doriKey = localStorage.getItem('jonan_my_dori');
+      const doriObj = doriKey ? dorikamuMap[doriKey] : null;
+
+      const box = document.getElementById('sos-dorikamu-box');
+      if (!doriObj) {
+        box.innerHTML = `<div style="font-size:13px; color:#cbd5e1; line-height:1.6;">※ホーム画面（index.html）で「12/4 ドリカム訪問先」を選択すると、ここに登録済み企業の<strong>住所・電話番号</strong>が自動表示されます。<br><a href="index.html" style="color:#7dd3fc; font-weight:bold;">👉 ホーム画面で訪問先を登録する</a></div>`;
+      } else {
+        box.innerHTML = buildSosCard(doriObj);
+      }
+
+      // 3. 定型文にクラス名を自動セット
+      document.getElementById('sos-msg-text').textContent = `【緊急連絡・遅延報告】
+城南高校 ${cls.name}（${cls.group}） ＿＿番 氏名：＿＿＿＿＿＿
+現在地：＿＿＿＿駅（＿＿＿＿付近）
+状況：電車の乗り間違い（または混雑）のため、集合予定時刻に約＿＿分遅れる見込みです。
+現在の乗換案内では＿＿時＿＿分に到着予定です。指示をお願いします。`;
+    }
+
+    function copySosMsg() {
+      const txt = document.getElementById('sos-msg-text').textContent;
+      const status = document.getElementById('copy-status');
+      navigator.clipboard.writeText(txt).then(() => {
+        status.textContent = '✅ コピーしました！LINEやメールに貼り付けてください';
+        setTimeout(() => { status.textContent = ''; }, 4000);
+      });
+    }
+
+    function toggleTheme() {
+      const isDark = document.body.classList.toggle('theme-dark');
+      const button = document.getElementById('theme-toggle');
+      button.setAttribute('aria-pressed', String(isDark));
+      button.textContent = isDark ? '白背景に切替' : '黒背景に切替';
+    }
+
+    initSosPage();
+  </script>
+</body>
+</html>
